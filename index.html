@@ -1835,7 +1835,7 @@
   .w2-cb { position: absolute; right: 10px; top: 40px; background: rgba(14,22,32,.7); color: #fff; border-radius: 10px; padding: 4px 9px; font-size: 11.5px; max-width: 60%; }
   .w2-cb.low { background: rgba(180,40,40,.8); }
   .w2-say { margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1.35; background: none !important; }
-  .w2-say.v-go { color: #2EAE72; } .w2-say.v-careful { color: #C8912C; } .w2-say.v-avoid { color: #E5584F; } .w2-say.v-night { color: var(--ink-soft); }
+  .w2-say.v-go { color: var(--say-go); } .w2-say.v-careful { color: var(--say-careful); } .w2-say.v-avoid { color: var(--say-avoid); } .w2-say.v-night { color: var(--ink-soft); }
   .w2-cards { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 6px; }
   .w2-c { background: var(--card); border-radius: 14px; padding: 9px 9px; display: flex; flex-direction: column; gap: 2px; text-align: left; color: var(--ink); }
   .w2-c small, .w2-s small, .w2-best small, .w2-cbc small { font-size: 9.5px; font-weight: 800; letter-spacing: .07em; color: var(--green-ink); }
@@ -1897,8 +1897,9 @@
 
   /* ===== 2.0 CALM PASS (25.11.2026) ===== one bar, one main action, neutral cards, the same gaps and buttons everywhere */
   :root { --cta: #14794A; --on-cta: #fff; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --cta: #21A67A; --on-cta: #06140E; } }
-  :root[data-theme="dark"] { --cta: #21A67A; --on-cta: #06140E; }
+  :root { --say-go: #12784B; --say-careful: #8A5A00; --say-avoid: #B3261E; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --cta: #21A67A; --on-cta: #06140E; --say-go: #2EAE72; --say-careful: #E0A840; --say-avoid: #FF7B72; } }
+  :root[data-theme="dark"] { --cta: #21A67A; --on-cta: #06140E; --say-go: #2EAE72; --say-careful: #E0A840; --say-avoid: #FF7B72; }
   .submit-btn, .primary-btn, .r2-start, .r2-go2, .r2-eb, .r2-qj, .r2-send, .go-r button, .ab-x .ab-go { background: var(--cta); color: var(--on-cta); font-weight: 700; }
   .submit-btn, .r2-go2, .r2-start { min-height: 48px; font-size: 16px; border-radius: 999px; }
   .rp-link, .r2-link, .more-menu .mm-new { color: var(--green-ink); }
@@ -8845,10 +8846,11 @@ if (window.CW_FRAME) {
     var out = [["ECMWF", "wind_gusts_10m_ecmwf_ifs025"], ["GFS", "wind_gusts_10m_gfs_seamless"], ["ICON", "wind_gusts_10m_icon_seamless"]].map(function (m) { var a = wx2m.hourly[m[1]]; return a ? { m: m[0], g: a[i] } : null; }).filter(function (x) { return x && x.g != null; });
     return out.length ? out : null;
   }
+  // one gust number everywhere: the highest any forecast gives for that hour
+  function topGust(i) { var g = hv(wx2[0], "wind_gusts_10m", i) || 0, mg = modelGusts(i); return mg ? Math.max(g, Math.max.apply(null, mg.map(function (x) { return x.g; }))) : g; }
   function verdictAt(i) {
     var S = wx2[0], E = wx2[1], why = [];
-    var w = hv(S, "wind_speed_10m", i), g = hv(S, "wind_gusts_10m", i), dir = hv(S, "wind_direction_10m", i), mg = modelGusts(i);
-    if (mg) g = Math.max(g, Math.max.apply(null, mg.map(function (x) { return x.g; })));
+    var w = hv(S, "wind_speed_10m", i), g = topGust(i), dir = hv(S, "wind_direction_10m", i);
     var gap = g - w, rain = hv(S, "precipitation_probability", i) || 0, pr = hv(S, "precipitation", i) || 0, code = hv(S, "weather_code", i), cape = hv(S, "cape", i) || 0, li = hv(S, "lifted_index", i);
     var cb = cloudBase(i), rel = relWind(dir, WX2.sw.face), relSE = relWind(hv(E, "wind_direction_10m", i), WX2.se.face), storm = stormLevel(cape, li == null ? 5 : li, code);
     if (!hv(S, "is_day", i)) return { v: "night", why: ["It's dark."], w: w, g: g, dir: dir, rel: rel, relSE: relSE, cb: cb, storm: storm };
@@ -8909,10 +8911,10 @@ if (window.CW_FRAME) {
   var sockFrame = 0;
   setInterval(function () { if (currentTab !== "weather" || document.hidden) return; sockFrame = (sockFrame + 1) % 4; document.querySelectorAll(".w2-sock").forEach(function (s) { s.querySelectorAll(".w2-sf").forEach(function (g, k) { g.style.display = k === sockFrame ? "" : "none"; }); }); }, 260);
   function w2Art(i, dayMode, opts) {
-    opts = opts || {}; var S = wx2[0], L = wx2[2], code = hv(S, "weather_code", i), night = !hv(S, "is_day", i) && !dayMode;
+    opts = opts || {}; var S = wx2[0], L = wx2[2], code = opts.code != null ? opts.code : hv(S, "weather_code", i), night = !hv(S, "is_day", i) && !dayMode;
     var mood = code >= 61 ? "rain" : code >= 45 && code < 50 ? "fog" : code >= 3 ? "overcast" : code >= 2 ? "cloudy" : "clear";
     var dirTo = (hv(S, "wind_direction_10m", i) + 180) % 360, dirToL = (hv(L, "wind_direction_10m", i) + 180) % 360;
-    var num = opts.num || (windNum(hv(S, "wind_speed_10m", i)) + '<small>g' + windNum(hv(S, "wind_gusts_10m", i)) + '</small>');
+    var num = opts.num || (windNum(hv(S, "wind_speed_10m", i)) + '<small>g' + windNum(topGust(i)) + '</small>');
     return '<div class="w2-art m-' + mood + (night ? " night" : "") + (opts.slice ? " slice" : "") + '"><img class="w2-base" src="art/wx-takeoff.webp" alt="The view from Billing take-off over the Bir valley">' +
       (mood === "rain" ? '<i class="w2-rain"></i>' : "") + (mood === "fog" || mood === "overcast" ? '<i class="w2-mist"></i>' : "") +
       wxSock(dirTo, hv(S, "wind_speed_10m", i)) + wxCompass(47, 83, 118, dirTo, num, false, "SW TAKE-OFF") + (opts.noLanding ? "" : wxCompass(68, 61, 58, dirToL, windNum(hv(L, "wind_speed_10m", i)), true, "LANDING")) +
@@ -8942,7 +8944,7 @@ if (window.CW_FRAME) {
     var S = wx2[0], L = wx2[2], cb = cloudBase(i), above = Math.round((cb - WX2.sw.elev) / 100) * 100;
     var chips = '<div class="w2-vd v-' + v.v + '">' + VWORD[v.v] + '</div><div class="w2-tl">Now · ' + clock(new Date()) + '</div>';
     var mg = modelGusts(i), spread = mg && (Math.max.apply(null, mg.map(function (x) { return x.g; })) - Math.min.apply(null, mg.map(function (x) { return x.g; }))) > 8;
-    var gShow = mg ? Math.max(hv(S, "wind_gusts_10m", i), Math.max.apply(null, mg.map(function (x) { return x.g; }))) : hv(S, "wind_gusts_10m", i);
+    var gShow = topGust(i);
     var dS = hv(S, "wind_direction_10m", i), dL = hv(L, "wind_direction_10m", i);
     var out = w2Art(i, false, { chips: chips }) + '<p class="w2-say v-' + v.v + '">' + escapeHtml(verdictLine(v)) + '</p>';
     out += '<div class="w2-cards">' +
@@ -8972,12 +8974,12 @@ if (window.CW_FRAME) {
     if (goH.length) { var a = goH[0].h, b = a; while (goH.some(function (x) { return x.h === b + 1; })) b++; best = clock(new Date(S.hourly.time[a] + ":00+05:30")) + " – " + clock(new Date(new Date(S.hourly.time[b] + ":00+05:30").getTime() + 3600000)); }
     var bar = '<div class="w2-bar">' + vs.map(function (x) { return '<i class="v-' + x.v.v + (x.h === i ? " now" : "") + '" title="' + S.hourly.time[x.h].slice(11, 16) + '"></i>'; }).join("") + '</div><div class="w2-barl">' + vs.filter(function (x, k) { return k % 2 === 0; }).map(function (x) { return '<span>' + (+S.hourly.time[x.h].slice(11, 13) % 12 || 12) + '</span>'; }).join("") + '</div>';
     var peak = function (k) { var m = -1, at = null; hrs.forEach(function (h) { var x = hv(S, k, h) || 0; if (x > m) { m = x; at = h; } }); return { v: m, at: at }; };
-    var rain = peak("precipitation_probability"), gust = peak("wind_gusts_10m"), capeP = peak("cape");
+    var rain = peak("precipitation_probability"), gust = { v: Math.max.apply(null, hrs.map(topGust)) }, capeP = peak("cape");
     var stormFrom = null; hrs.forEach(function (h) { if (!stormFrom && stormLevel(hv(S, "cape", h) || 0, hv(S, "lifted_index", h) == null ? 5 : hv(S, "lifted_index", h), hv(S, "weather_code", h)) !== "Low") stormFrom = h; });
     var out = '<div class="w2-today"><div class="w2-tmap" id="wxRadar"><div class="map-loading">Loading the rain radar…</div></div>' +
-      '<div class="w2-vd v-' + nowV.v + ' sm">' + VWORD[nowV.v] + (goH.length && nowV.v === "go" ? " · till " + best.split(" – ")[1] : "") + '</div>' + bar + '<div class="cb-key"><span><i class="v-go"></i>Go Fly</span><span><i class="v-careful"></i>Careful</span><span><i class="v-avoid"></i>Avoid</span><span><i class="v-night"></i>Dark</span></div></div>';
+      '<div class="w2-vd v-' + nowV.v + ' sm">' + VWORD[nowV.v] + (goH.length && nowV.v === "go" ? " · till " + best.split(" – ")[1] : "") + '</div>' + bar + '<div class="cb-key"><span><i class="v-go"></i>Go Fly</span><span><i class="v-careful"></i>Careful</span><span><i class="v-avoid"></i>Avoid</span><span><i class="v-night"></i>Night</span></div></div>';
     out += '<div class="w2-best"><small>Best time to fly today</small><b class="' + (best ? "" : "none") + '">' + (best || (careH.length ? "Careful hours only, till " + clock(new Date(new Date(S.hourly.time[careH[careH.length - 1].h] + ":00+05:30").getTime() + 3600000)) : "No flying hours left today")) + '</b>' + (best || careH.length ? '' : '<span>Tomorrow is under Later.</span>') + (best ? '<span>' + escapeHtml(verdictLine(verdictAt(goH[goH.length - 1].h + 1 < S.hourly.time.length ? goH[goH.length - 1].h + 1 : goH[0].h)).replace(/^Flyable, but with /, "after that: ")) + '</span>' : '') + '</div>';
-    out += '<div class="w2-small three"><div class="w2-s"><small>Rain</small><b>' + rain.v + '%</b><span>' + (rain.at != null ? "at " + clock(new Date(S.hourly.time[rain.at] + ":00+05:30")) : "") + '</span></div>' +
+    out += '<div class="w2-small three"><div class="w2-s"><small>Rain</small><b>' + rain.v + '%</b><span>' + (rain.v > 0 ? "at " + clock(new Date(S.hourly.time[rain.at] + ":00+05:30")) : "") + '</span></div>' +
       '<div class="w2-s"><small>Storm risk</small><b>' + (stormFrom ? "from " + clock(new Date(S.hourly.time[stormFrom] + ":00+05:30")) : "Low") + '</b></div>' +
       '<div class="w2-s"><small>Top gust</small><b>' + windNum(gust.v) + ' ' + windUnit() + '</b><span>at take-off</span></div></div>';
     // cloud base through the day against the take-off and landing heights, with pilots' reports
@@ -9020,7 +9022,7 @@ if (window.CW_FRAME) {
       var sk = skyWord(d.weather_code[k], 1), agree = wxAgree(d.time[k]);
       var summary = sk[1].charAt(0).toUpperCase() + sk[1].slice(1) + " · wind " + windNum(lo) + "–" + windNum(hi) + " " + windUnit() + " " + dirName(hv(S, "wind_direction_10m", h));
       var head = '<div class="w2-cal"><b>' + ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"][date.getUTCDay()] + '</b><i>' + d.time[k].slice(8, 10) + '</i></div><div class="w2-dt"><b>' + (k === 1 ? "Tomorrow" : ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][date.getUTCDay()]) + '</b><span>' + escapeHtml(summary) + '</span></div>';
-      if (!open) { out += '<button type="button" class="w2-day" data-wxi="day" data-k="' + k + '">' + w2Art(h, true, { slice: true, noLanding: true }) + '<div class="w2-dov">' + head + '</div></button>'; continue; }
+      if (!open) { out += '<button type="button" class="w2-day" data-wxi="day" data-k="' + k + '">' + w2Art(h, true, { slice: true, noLanding: true, code: d.weather_code[k] }) + '<div class="w2-dov">' + head + '</div></button>'; continue; }
       var cb = cloudBase(h), chips = '<div class="w2-agr">' + agree + '</div><div class="w2-cb' + (cb < WX2.sw.elev ? " low" : "") + '">Cloud base ~' + altStr(cb) + (cb < WX2.sw.elev ? " · below take-off" : "") + '</div>' +
         (rainAt != null ? '<div class="w2-rn">Rain likely from ' + clock(new Date(S.hourly.time[rainAt] + ":00+05:30")) + ' · ' + hv(S, "precipitation_probability", rainAt) + '%</div>' : '') +
         '<div class="w2-sr">Storm risk ' + stormLevel(hv(S, "cape", h) || 0, hv(S, "lifted_index", h) == null ? 5 : hv(S, "lifted_index", h), hv(S, "weather_code", h)) + ' · ☀ ' + clock(sunTimes(k).rise) + '–' + clock(sunTimes(k).set) + '</div>';
