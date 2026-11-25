@@ -1487,7 +1487,7 @@
   .info-h { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--sunset-ink); font-weight: 800; margin: 22px 0 8px; }
   .info-ps { font-style: italic; }
   /* Origin story: the painting stays put while the story slides up over it on a solid panel */
-  .story { position: relative; margin: -12px -18px 8px; }
+  .story { position: relative; margin: 0 -18px 8px; }
   .story-art { display: block; width: 100%; position: sticky; top: 0; height: calc(100svh - 64px); object-fit: cover; object-position: 50% 40%; }
   .story-body { position: relative; margin-top: calc(-1 * (100svh - 64px) + 78svh); padding: 10px 18px 6px; background: var(--card); border-radius: 22px 22px 0 0; box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.14); }
   .info-story a { color: var(--blue); font-weight: 700; }
@@ -1655,14 +1655,13 @@
   .r2-fly { position: relative; background: color-mix(in srgb, var(--green) 12%, var(--card)); border: 1px solid color-mix(in srgb, var(--green) 40%, transparent); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 7px; }
   .r2-fly > b { font-size: 16px; padding-right: 30px; } .r2-fly > span { font-size: 13px; color: var(--ink-soft); }
   .r2-fly .r2-fx { position: absolute; right: 2px; top: 2px; width: 44px; height: 44px; border-radius: 50%; background: transparent; border: 0; color: var(--ink-soft); font-size: 15px; }
-  .r2-fr { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: center; text-align: left; background: none; border: 0; border-top: 1px solid color-mix(in srgb, var(--green) 22%, transparent); border-radius: 0; padding: 9px 2px; min-height: 48px; width: 100%; }
-  .r2-fr i { font-style: normal; display: grid; place-items: center; color: var(--ink); } .r2-fr i svg { width: 20px; height: 20px; } .r2-fr b { display: block; font-size: 13.5px; color: var(--ink); } .r2-fr small { font-size: 12px; color: var(--green-ink); font-weight: 600; }
+  .r2-flr { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: center; text-align: left; background: none; border: 0; border-top: 1px solid color-mix(in srgb, var(--green) 22%, transparent); border-radius: 0; padding: 9px 2px; min-height: 48px; width: 100%; }
+  .r2-flr i { font-style: normal; display: grid; place-items: center; color: var(--ink); } .r2-flr i svg { width: 20px; height: 20px; } .r2-flr b { display: block; font-size: 13.5px; color: var(--ink); } .r2-flr small { font-size: 12px; color: var(--green-ink); font-weight: 600; }
   .r2-off { background: color-mix(in srgb, var(--amber) 10%, var(--card)); border: 1px solid color-mix(in srgb, var(--amber) 40%, transparent); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 5px; }
   .r2-off b { font-size: 15px; color: color-mix(in srgb, #D9922B 70%, var(--ink)); } .r2-off span { font-size: 13px; color: var(--ink-soft); }
   .r2-offb { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; } .r2-offb button { min-height: 44px; }
   .r2-b2 { border: 1px solid var(--line); border-radius: 999px; padding: 10px 14px; font-weight: 700; font-size: 13.5px; color: var(--ink); background: var(--card); }
   #r2List.stale .r2c { opacity: .8; } #r2List.stale .r2-time b, #r2List.stale .r2-l1 b { color: var(--ink-soft); }
-  body.r2-none-at .r2-gobtn { display: none; }
   .r2c.fx-full { border-color: var(--green); background: color-mix(in srgb, var(--green) 10%, var(--card)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 25%, transparent); transition: box-shadow .3s ease-out, background .3s ease-out; }
   .r2c.fx-full .r2d:not(.empty):last-of-type { animation: r2pop .25s cubic-bezier(.34, 1.56, .64, 1); }
   .r2c.fx-full.dim { opacity: 1; }
@@ -1697,7 +1696,6 @@
   .r2-minebar span { flex: 1; } .r2-minebar u { text-decoration: none; font-weight: 800; color: var(--ink); white-space: nowrap; }
   .r2-live { width: 9px; height: 9px; border-radius: 50%; background: var(--green); flex: none; animation: r2pulse 1.6s ease-in-out infinite; }
   @keyframes r2pulse { 50% { opacity: .35; } }
-  body:not([data-tab="now"]) .r2-gobtn, body:not([data-tab="now"]) .r2-minebar, body.art-view .r2-gobtn, body.art-view .r2-minebar { display: none !important; }
   .r2-sortm { position: absolute; z-index: 30; min-width: 190px; background: var(--card); border-radius: 12px; box-shadow: 0 14px 34px rgba(0,0,0,.3); overflow: hidden; }
   .r2-smh { font-size: 10.5px; font-weight: 800; letter-spacing: .07em; color: var(--green-ink); padding: 9px 13px 4px; }
   .r2-sortm button { display: flex; justify-content: space-between; width: 100%; background: none; padding: 10px 13px; font-size: 14px; color: var(--ink); border-top: 1px solid var(--line); border-radius: 0; text-align: left; }
@@ -1724,7 +1722,7 @@
   .fp-btns { margin-top: auto; display: flex; gap: 8px; } .fp-btns > * { flex: 1; }
   .fp-clear { background: none; border: 1px solid var(--line); border-radius: 999px; font-weight: 700; color: var(--ink); }
   /* A7: a small dot on what's new, until it's tapped once */
-  .ru-foot { padding-bottom: 150px; }
+  .ru-foot { display: none !important; }
   .r2-gobtn.new::after, [data-menu].new::after, .tab-btn.new::after { content: ""; position: absolute; width: 9px; height: 9px; border-radius: 50%; background: #F3C77A; box-shadow: 0 0 0 2px var(--card); }
   .r2-gobtn.new::after { right: 10px; top: 7px; }
   [data-menu].new { position: relative; } [data-menu].new::after { right: 2px; top: 2px; }
@@ -1896,6 +1894,69 @@
   .sos2 .hr-call { background: var(--green-bg); border-left: 1px solid var(--line); } .sos2 .hr-call svg { stroke: var(--green-ink); }
   .sos2 .help-radio { background: var(--card); color: var(--ink); margin: 0; } .sos2 .help-radio span { color: var(--ink-soft); }
   .sos2 .st-sec { color: var(--green-ink); }
+
+  /* ===== 2.0 CALM PASS (25.11.2026) ===== one bar, one main action, neutral cards, the same gaps and buttons everywhere */
+  :root { --cta: #14794A; --on-cta: #fff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --cta: #21A67A; --on-cta: #06140E; } }
+  :root[data-theme="dark"] { --cta: #21A67A; --on-cta: #06140E; }
+  .submit-btn, .primary-btn, .r2-start, .r2-go2, .r2-eb, .r2-qj, .r2-send, .go-r button, .ab-x .ab-go { background: var(--cta); color: var(--on-cta); font-weight: 700; }
+  .submit-btn, .r2-go2, .r2-start { min-height: 48px; font-size: 16px; border-radius: 999px; }
+  .rp-link, .r2-link, .more-menu .mm-new { color: var(--green-ink); }
+  /* docked bar */
+  .tabbar { left: 0; right: 0; bottom: 0; max-width: none; margin: 0; padding: 0 10px env(safe-area-inset-bottom, 0px); border-radius: 0; border: 0; border-top: 1px solid var(--line); background: var(--card); box-shadow: none; z-index: 20; }
+  .tabbar-inner { height: 64px; max-width: 560px; margin: 0 auto; gap: 2px; align-items: center; display: flex; }
+  .tab-btn, .tab-btn.active, .tab-btn.tab-sos.active { background: none; border-radius: 0; }
+  .tab-btn { flex: 1 1 0; min-width: 56px; height: 64px; justify-content: center; align-items: center; gap: 3px; color: var(--ink-soft); font-size: 11.5px; font-weight: 500; transition: transform .12s ease-out; }
+  .tab-btn:active { transform: scale(.94); }
+  .tab-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tab-btn.active { color: var(--green-ink); } .tab-btn.active .tab-label { font-weight: 800; }
+  .tab-btn.active svg .fillable { fill: currentColor; } .tab-btn.active svg .cut { stroke: var(--card); }
+  .tab-btn.tab-sos.active { color: #C0392B; }
+  .r2-gobtn, .r2-minebar { position: static; transform: none; left: auto; bottom: auto; width: auto; max-width: none; flex: 0 0 auto; margin-left: 6px; height: 48px; padding: 0 18px; border-radius: 999px; box-shadow: none; gap: 6px; font-size: 16px; white-space: nowrap; transition: transform .12s ease-out; }
+  .r2-gobtn { background: var(--cta); color: var(--on-cta); font-weight: 700; } .r2-gobtn span { margin: 0; font-size: 18px; opacity: 1; }
+  .r2-gobtn:active, .r2-minebar:active { transform: scale(.97); }
+  .r2-minebar { background: var(--green-bg); border: 1.5px solid var(--green); padding: 0 16px; } .r2-minebar span { display: flex; flex-direction: column; line-height: 1.2; text-align: left; } .r2-minebar b { font-size: 14px; } .r2-minebar small { font-size: 12px; color: var(--ink); }
+  .app { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } .r2, .wx2, .sos2, .ab-pad { padding-bottom: 20px; }
+  .tab-page.active { animation: tabIn .16s ease-out; } @keyframes tabIn { from { opacity: .4; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .tab-page.active { animation: none; } .tab-btn, .r2-gobtn, .r2-minebar { transition: none; } }
+  /* home */
+  .r2-search[hidden] { display: none; } .r2-search { box-shadow: none; } .r2-sbrow { height: 46px; } #r2QX { min-width: 44px; min-height: 44px; }
+  .r2-chips { gap: 8px; padding: 2px 0 0; } .r2-chips button { min-height: 44px; padding: 0 16px; font-size: 14.5px; }
+  .r2-chips .ic { width: 44px; padding: 0; display: grid; place-items: center; } .r2-chips .ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .r2-tchips button { min-height: 40px; padding: 0 13px; font-size: 14px; } .r2-tray small, .fp-g small, .r2-h, .st-gt, .sos-card small, .sos-sec, .pk-f small, .w2-c small, .w2-s small, .w2-best small, .w2-cbc small { font-size: 12.5px; font-weight: 600; letter-spacing: 0; color: var(--ink-soft); }
+  .r2-h { font-size: 13.5px; margin: 4px 2px 0; }
+  .r2c { background: var(--card); border: 1px solid var(--line); padding: 13px 14px; }
+  .r2c.qj { background: var(--card); border-color: var(--green); } .r2c.mine { background: var(--green-bg); border: 1.5px solid var(--green); }
+  .r2-time b { color: var(--ink); } .r2-l1 { font-size: 14.5px; } .r2-l1 b { color: var(--green-ink); } .r2c.dim .r2-l1 b { color: var(--ink-soft); }
+  .r2-time span, .r2-rw { font-weight: 500; } .go-r { background: none; border-color: var(--line); } .go-r b { color: var(--ink); } .go-r button { min-height: 44px; }
+  .r2-emp { border: 0; background: none; padding: 34px 20px; } .r2-emp b { font-size: 18px; } .r2-emp span { font-size: 15px; }
+  .r2-chipset button { min-height: 44px; padding: 0 16px; font-size: 14.5px; } .r2-fr span { font-size: 14px; } .r2-as { font-size: 14px; color: var(--ink-soft); } .r2-as b { color: var(--ink); }
+  .r2-p b { font-size: 14.5px; } .r2-b, .r2-wa { min-height: 44px; font-size: 14px; padding: 0 15px; } .r2-in { font-size: 16px; } .r2-send { min-height: 44px; border-radius: 999px; padding: 0 18px; }
+  .ru-gear { width: 44px; height: 44px; top: calc(6px + env(safe-area-inset-top, 0px)); right: 8px; } .hq { width: 32px; height: 32px; position: relative; } .hq::before { content: ""; position: absolute; inset: -7px; }
+  .more-menu button { min-height: 48px; }
+  /* weather, SOS, Around, settings: one gap, one card */
+  #wx2Body { display: flex; flex-direction: column; gap: 12px; } .w2-cards, .w2-small { gap: 10px; } .w2-small.three { grid-template-columns: repeat(3, 1fr); }
+  .w2-c, .w2-s, .w2-hrs, .w2-best, .w2-cbc, .sos-card, .ab-gh { border: 1px solid var(--line); padding: 12px; } .w2-c b, .w2-s b { font-size: 14.5px; } .w2-c span, .w2-s span { font-size: 13px; }
+  .w2-best b.none { color: var(--ink); font-size: 17px; } .w2-det summary { font-size: 14.5px; color: var(--green-ink); font-weight: 600; min-height: 44px; display: flex; align-items: center; cursor: pointer; } .w2-det summary::after { content: "⌄"; margin-left: 6px; }
+  .w2-det[open] summary::after { content: "⌃"; } .wx2-fine { font-size: 13px; } .wx2-fine a { color: var(--green-ink); } .wx2-seg button, .r2-seg button { min-height: 40px; font-size: 14.5px; } .wx2 { padding-top: 12px; }
+  .w2-hh { font-size: 12px; } .w2-hh, .w2-hr { font-size: 13.5px; } .w2-barl { font-size: 11.5px; } .w2-cbc svg { font-size: 10.5px; }
+  .sos2 { gap: 12px; padding-top: 12px; } .sos-sub { font-size: 14px; } .sos-what button { min-height: 44px; padding: 0 15px; } .sos-card button { min-height: 44px; padding: 0 18px; } .sos-card span { font-size: 13px; }
+  .ab-search input, #tab-map input { border: 0 !important; background: none !important; box-shadow: none !important; } .ab-g span { font-size: 12.5px; } .ab-g b { font-size: 15.5px; } .ab-pad { gap: 10px; }
+  .st-gn, .ab-fine, .sl-ft { font-size: 13px; } .fp-seg button { min-height: 44px; } .fp-seg.sm button { font-size: 13px; padding: 9px 2px; } .fp-clear { min-height: 48px; font-size: 16px; } .nt-list .fp-t > span, .fp-t > span { font-weight: 500; } .nt-list small { font-weight: 400; font-size: 13px; }
+  .w2-cards { grid-template-columns: repeat(3, 1fr); } .w2-c { padding: 11px 10px; }
+  .rp-friends button { color: var(--green-ink); min-width: 44px; min-height: 44px; } .pop .rp-link { min-height: 36px; }
+  .r2-top { grid-template-columns: 100px 1fr; }
+  .ab-hq { position: absolute; } .ab-g.wide { margin-top: 2px; } #ntList[hidden] { display: none; } .pf-row input[hidden] { display: none; }
+  .w2-pin { background: rgba(14,22,32,.72); border-radius: 999px; padding: 2px 8px 2px 4px; width: max-content; text-shadow: none; }
+  .ru-wx, .ru-expand.play { isolation: isolate; } .ru-wx::before, .ru-expand.play::before { content: ""; position: absolute; inset: -10px -8px; }
+  .ru-slim button { width: 44px; height: 44px; }
+  @media (max-width: 350px) { .r2-gobtn { padding: 0 12px; font-size: 14.5px; gap: 3px; } .tab-btn { min-width: 48px; font-size: 11px; } .tabbar { padding-left: 4px; padding-right: 6px; } .r2-minebar { padding: 0 10px; } }
+  .r2c.mine { background: color-mix(in srgb, var(--green) 6%, var(--card)); } .r2-acts { flex-wrap: nowrap; } .r2-acts .r2-b { flex: 1; } .r2-acts .r2-b.more { flex: 0 0 48px; padding: 0; } .r2-nbox .r2-in { min-height: 44px; box-sizing: border-box; }
+  .w2-cl { font-size: 11px; letter-spacing: .02em; text-shadow: 0 0 4px #000, 0 1px 3px #000; } .w2-num { text-shadow: 0 0 6px rgba(0,0,0,.8), 0 2px 0 rgba(0,0,0,.6); } .w2-pin.l { transform: translateY(16px); }
+  .r2-b { white-space: nowrap; } .r2-b.go { background: var(--cta); color: var(--on-cta); border-color: transparent; flex: 1.6; } .r2d.empty { border: 1.5px dashed color-mix(in srgb, var(--ink-soft) 75%, transparent); }
+  .rp-friends { align-items: center; } .rp-friends button { border: 1px solid var(--line); border-radius: 999px; } .rp-friends button.on { background: var(--green-bg); border-color: transparent; }
+  #fpSort { display: grid; grid-template-columns: 1fr 1fr; } #fpSort button { font-size: 14px; border: 0; border-left: 0; border-radius: 0; } #fpSort button:nth-child(even) { border-left: 1px solid var(--line); } #fpSort button:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .ss-tiles[hidden], .ss-farerow[hidden] { display: none; } .r2-time span, .r2-rw { font-size: 13px; }
 </style>
 </head>
 <body data-tab="now">
@@ -1908,17 +1969,16 @@
       <div class="ru-banner" id="stage">
         <div class="ru-canvas" id="stageScene"></div>
         <a class="ru-name" id="viewSpot" target="_blank" rel="noopener" aria-label="Landing Site, Bir: open in Google Maps">Landing Site - Bir</a>
-        <button class="hq ru-hq" type="button" data-open="guide:app" aria-label="Help for this page">?</button><button class="ru-gear" type="button" data-menu aria-label="More"><span aria-hidden="true">⋮</span></button>
+        <button class="ru-gear" type="button" data-menu aria-label="More"><span aria-hidden="true">⋮</span></button>
         <button class="ru-wx" id="wxUnit" type="button" aria-label="Open the Weather page"><span id="wxLine">Checking the weather…</span></button>
         <button class="ru-expand play" id="ruExpand" type="button" aria-label="Play Up the Bir Road">▶ Play</button>
         <div class="mood art-mood" id="moodLine"></div><button class="ru-artx" id="ruArtX" type="button" aria-label="Back" hidden>✕</button>
-        <div class="ru-grab" aria-hidden="true"></div>
       </div>
       <div class="ru-slim" id="ruSlimBar"><span>Ride Up</span><button type="button" data-menu aria-label="More"><span aria-hidden="true">⋮</span></button></div>
       <div class="ru-body" id="ruBody">
         <div class="r2" id="r2">
           <div class="r2-search" id="r2Search">
-            <div class="r2-sbrow"><span class="r2-ic" aria-hidden="true">⌕</span><input id="r2Q" type="search" placeholder="Search rides or pilots" autocomplete="off" enterkeyhint="search" aria-label="Search rides or pilots"><button type="button" id="r2QX" aria-label="Clear the search" hidden>✕</button></div>
+            <div class="r2-sbrow"><span class="r2-ic" aria-hidden="true">⌕</span><input id="r2Q" type="search" placeholder="A time or a pilot's name" autocomplete="off" enterkeyhint="search" aria-label="Search rides or pilots"><button type="button" id="r2QX" aria-label="Clear the search" hidden>✕</button></div>
             <div class="r2-tray" id="r2Tray" hidden></div>
           </div>
           <div class="r2-chips" id="r2Chips"></div>
@@ -1927,8 +1987,6 @@
           <div id="r2List"></div>
           <div id="r2Empty"></div>
         </div>
-        <button class="r2-gobtn" id="r2Go" type="button">＋ Going up? <span>find or start a ride</span></button>
-        <button class="r2-minebar" id="r2Mine" type="button" hidden></button>
         <div id="heroBody"></div>
         <div class="ru-start-wrap" id="startWrap"><button class="ru-start" id="openStart" type="button"><span class="ru-start-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><circle cx="16.6" cy="9" r="2.7"/><path d="M2.6 20c0-3.6 2.9-6.1 6.4-6.1s6.4 2.5 6.4 6.1z"/><path d="M14.2 20c.2-2.4-.6-4.2-2-5.3 1-.6 2.1-.9 3.4-.9 3 0 5.1 2 5.1 6.2z"/></svg></span><span class="ru-start-tx"><b data-w="startBtn">Start a ride</b><small data-w="startSub">others can join</small></span></button></div>
         <div class="ru-how" id="ruEmpty" hidden>
@@ -1943,7 +2001,7 @@
         <div id="justFull"></div>
         <div class="left-recent" id="leftRecent"></div>
         <div class="bot-card" id="botBar" hidden><p>Entries with 🤖 are not real people. Only on your phone, to show how it works.</p><button type="button" class="bc-go" id="botClear">Remove bots</button></div>
-        <div class="now-foot ru-foot" id="ruClose">“Always wave at the cows when you land in their field.”</div>
+        <div class="now-foot ru-foot" id="ruClose" hidden></div>
         <div class="thumbs-line" id="thumbsLine" hidden></div>
         <button id="howInfo" hidden></button>
       </div>
@@ -1997,10 +2055,10 @@
       <div class="pad sos2">
         <p class="sos-sub">Ride Up is not a rescue service: call first.</p>
         <div class="sos-big"><a class="sos-112" href="tel:112"><i>📞</i><b>Call 112</b><span>Police · fire · ambulance</span></a><a class="sos-res" id="sosRescue" href="tel:"><i>🪂</i><b>Call Rescue</b><span>Billing Paragliding Association</span></a></div>
-        <div class="sos-card"><div><small>MY LOCATION</small><div id="sosLocTx"><b>Tap to find where you are</b><span>GPS works without internet</span></div></div><button type="button" id="sosLocBtn">Find me</button></div>
+        <div class="sos-card"><div><small>My location</small><div id="sosLocTx"><b>Tap to find where you are</b><span>GPS works without internet</span></div></div><button type="button" id="sosLocBtn">Find me</button></div>
         <div class="help-radio"><svg class="radio-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v5"/><rect x="6" y="7" width="12" height="15" rx="2.5"/><rect x="8.5" y="9.5" width="7" height="4" rx="1"/><path d="M9 16.5h6M9 19h6"/></svg><div><b>Safety frequency: 144.500 MHz</b><span>Keep your radio on it while flying.</span></div></div>
-        <div class="sos-card"><div><small>MY EMERGENCY INFO</small><div id="sosEmTx"></div></div><button type="button" id="sosEmBtn">Edit</button></div>
-        <div class="sos-sec">WHAT TO DO</div>
+        <div class="sos-card"><div><small>My emergency info</small><div id="sosEmTx"></div></div><button type="button" id="sosEmBtn">Edit</button></div>
+        <div class="sos-sec">What to do</div>
         <div class="sos-what" id="sosWhat"><button data-wd="tree">Tree landing</button><button data-wd="hurt">Hurt after landing</button><button data-wd="out">Landed out, not hurt</button><button data-wd="missing">A friend is missing</button><button data-wd="call">When you call: what to say</button></div>
         <div class="help-list" id="helpList"></div>
       </div>
@@ -2011,9 +2069,11 @@
   <div class="bot-hint" id="botHint" hidden></div>
   <nav class="tabbar" id="dock" aria-label="Sections">
     <div class="tabbar-inner">
-      <button class="tab-btn active" data-tab="now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15l1.6-5.2A2 2 0 0 1 7.5 8.4h9a2 2 0 0 1 1.9 1.4L20 15v3a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.5" cy="14.2" r="1.2" fill="currentColor"/><circle cx="16.5" cy="14.2" r="1.2" fill="currentColor"/></svg><span class="tab-label">Ride</span></button>
-      <button class="tab-btn" data-tab="weather"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 2.5v1.5M3.5 9H2M4.6 4.6l1 1M13.4 4.6l-1 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 19h9.5a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.4 1.6A2.7 2.7 0 0 0 8 19z" fill="var(--dock-bg, #fff)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="tab-label">Weather</span></button>
-      <button class="tab-btn tab-sos" data-tab="sos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="12" y="15" font-size="7" font-weight="900" text-anchor="middle" fill="currentColor" font-family="sans-serif">SOS</text></svg><span class="tab-label">SOS</span></button>
+      <button class="tab-btn active" data-tab="now"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fillable" d="M4 15l1.6-5.2A2 2 0 0 1 7.5 8.4h9a2 2 0 0 1 1.9 1.4L20 15v3a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path class="cut" d="M7 13.6h2M15 13.6h2"/></svg><span class="tab-label">Ride</span></button>
+      <button class="tab-btn" data-tab="weather"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 3v1.4M3.6 8.6H5M4.8 5.2l1 1M11.6 5.2l-1 1"/><path d="M5.6 11.2a3 3 0 0 1 5.6-2"/><path class="fillable" d="M8 19h9.2a3.6 3.6 0 0 0 .3-7.2 5.2 5.2 0 0 0-9.9 1.4A3 3 0 0 0 8 19z"/></svg><span class="tab-label">Weather</span></button>
+      <button class="tab-btn tab-sos" data-tab="sos"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fillable" d="M12 3.5l7 2.6v5.2c0 4.5-3 7.7-7 9.2-4-1.5-7-4.7-7-9.2V6.1z"/><path class="cut" d="M12 8.6v6M9 11.6h6"/></svg><span class="tab-label">SOS</span></button>
+      <button class="r2-gobtn" id="r2Go" type="button"><span aria-hidden="true">＋</span> Going up?</button>
+      <button class="r2-minebar" id="r2Mine" type="button" hidden></button>
     </div>
   </nav>
 </div>
@@ -2040,11 +2100,12 @@
 <!-- Filters (2.0): a side panel in groups -->
 <div class="overlay hidden fp-ov" id="filterPanel">
   <div class="fp" role="dialog" aria-labelledby="fpTitle">
-    <div class="fp-h"><h2 id="fpTitle">Filters</h2><button class="pop-x" type="button" data-close aria-label="Close">✕</button></div>
-    <div class="fp-g"><small>WHEN</small><label class="fp-l">Leaving between</label><div class="fp-rng"><select id="fpFrom" aria-label="From"></select><span>–</span><select id="fpTo" aria-label="To"></select></div></div>
-    <div class="fp-g"><small>SPOTS I NEED</small><div class="fp-seg" id="fpSpots"></div></div>
-    <div class="fp-g"><small>CAR</small><div class="fp-seg sm" id="fpCar"></div></div>
-    <div class="fp-g"><small>SHOW</small><label class="fp-t"><span>Full rides</span><input type="checkbox" class="st-sw" id="fpFull"></label><label class="fp-t"><span>Late or may have left</span><input type="checkbox" class="st-sw" id="fpLate"></label></div>
+    <div class="fp-h"><h2 id="fpTitle">Sort and filter</h2><button class="pop-x" type="button" data-close aria-label="Close">✕</button></div>
+    <div class="fp-g"><small>Order</small><div class="fp-seg sm" id="fpSort"></div></div>
+    <div class="fp-g"><small>Leaving between</small><div class="fp-rng"><select id="fpFrom" aria-label="From"></select><span>–</span><select id="fpTo" aria-label="To"></select></div></div>
+    <div class="fp-g"><small>Spots I need</small><div class="fp-seg" id="fpSpots"></div></div>
+    <div class="fp-g"><small>Car</small><div class="fp-seg sm" id="fpCar"></div></div>
+    <div class="fp-g"><small>Show</small><label class="fp-t"><span>Full rides</span><input type="checkbox" class="st-sw" id="fpFull"></label><label class="fp-t"><span>Rides that may have left</span><input type="checkbox" class="st-sw" id="fpLate"></label></div>
     <div class="fp-btns"><button type="button" class="fp-clear" id="fpClear">Clear all</button><button type="button" class="submit-btn" id="fpGo">Show rides</button></div>
   </div>
 </div>
@@ -2085,8 +2146,8 @@
   <button class="pop-x" type="button" data-close aria-label="Close">✕</button>
   <h2 class="pop-t">Ask for a pickup</h2>
   <div class="pk-f"><small>WHERE YOU ARE (GPS)</small><div id="pkWhere"></div></div>
-  <div class="pk-f"><small>GOING TO</small><div class="r2-chipset" id="pkGoing"></div></div>
-  <div class="pk-f"><small>PEOPLE</small><div class="r2-chipset" id="pkPeople"></div></div>
+  <div class="pk-f"><small>Going to</small><div class="r2-chipset" id="pkGoing"></div></div>
+  <div class="pk-f"><small>People</small><div class="r2-chipset" id="pkPeople"></div></div>
   <div class="pk-f"><small>NOTE (OPTIONAL)</small><input id="pkNote" maxlength="120" placeholder="By the bridge, next to the red-roof shop"></div>
   <p class="sl-ft">Everyone sees the village, not your exact spot. Your exact spot goes only to the pilot who says they'll come. It ends by itself after 2 hours.</p>
   <button class="submit-btn" id="pkGo" type="button">Post the pickup</button>
@@ -2122,12 +2183,9 @@
 
 <!-- ⋮ (2.0): the menu on the painting and on every page -->
 <div class="more-menu" id="moreMenu" hidden>
-  <button type="button" data-open="map" class="mm-new">Around Bir</button>
+  <button type="button" data-open="map" >Around Bir</button>
   <button type="button" data-open="settings">Settings</button>
   <button type="button" data-open="guide">Help &amp; Guide</button>
-  <button type="button" data-open="feedback">Feedback</button>
-  <button type="button" data-open="install">Add to Home Screen</button>
-  <button type="button" data-open="about">About Ride Up</button>
 </div>
 
 <!-- Settings (⚙ on every page): WhatsApp's settings shape — you on top, then how the app behaves, then help -->
@@ -2135,36 +2193,36 @@
   <div class="sheet">
     <div class="sheet-head"><h2>Settings</h2><button class="hq" type="button" data-open="guide:name" aria-label="Help for this page">?</button><button class="sheet-x" data-close aria-label="Back">✕</button></div>
     <div class="st-group">
-      <button class="st-prof" type="button" data-open="details"><span class="st-av" id="stAv">?</span><span class="st-pt"><b id="stName">Add your name</b><small id="stPhone">Profile and Preferences</small></span><span class="chev">›</span></button>
+      <button class="st-prof" type="button" data-open="details"><span class="st-av" id="stAv">?</span><span class="st-pt"><b id="stName">Add your name</b><small id="stPhone">Profile</small></span><span class="chev">›</span></button>
       <label class="st-row" id="stShareRow" hidden><input type="checkbox" class="st-sw" id="stShare"></label>
     </div>
-    <div class="st-gt">YOU</div>
+    <div class="st-gt">You</div>
     <div class="st-group">
-      <button class="st-row" type="button" data-open="season"><span class="st-ic">🪂</span><span class="st-tx"><b>Your season</b><small>Your flying days, the pilots you rode with, money saved</small></span><span class="chev">›</span></button>
-      <button class="st-row" type="button" data-open="emergency"><span class="st-ic">🩺</span><span class="st-tx"><b>My emergency info</b><small>Blood group, allergies, wing colour, a contact</small></span><span class="chev">›</span></button>
+      <button class="st-row" type="button" data-open="season"><span class="st-ic">🪂</span><span class="st-tx"><b>Your season</b><small>Flying days and money saved</small></span><span class="chev">›</span></button>
+      <button class="st-row" type="button" data-open="emergency"><span class="st-ic">🩺</span><span class="st-tx"><b>My emergency info</b><small>For rescuers</small></span><span class="chev">›</span></button>
     </div>
-    <div class="st-gn">Kept only on this phone. Shown on the SOS tab and, if you allow, added to your location message.</div>
-    <div class="st-gt">APP</div>
+    <div class="st-gn">Both stay on this phone.</div>
+    <div class="st-gt">App</div>
     <div class="st-group">
-      <button class="st-row" type="button" data-open="display"><span class="st-ic">◐</span><span class="st-tx"><b>Display &amp; units</b><small id="stDisplaySub">Look, 12 / 24 h, wind, temperature, height</small></span><span class="chev">›</span></button>
-      <button class="st-row" type="button" data-open="notify" id="notifyRow"><span class="st-ic">🔔</span><span class="st-tx"><b>Notifications</b><small>When your ride changes or a pickup is coming</small></span><span class="chev">›</span></button>
-      <button class="st-row" type="button" data-open="install" id="installRow"><span class="st-ic">📱</span><span class="st-tx"><b>Add to Home Screen</b><small>Opens like an app, and brings notifications</small></span><span class="chev">›</span></button>
+      <button class="st-row" type="button" data-open="display"><span class="st-ic">◐</span><span class="st-tx"><b>Display &amp; units</b><small id="stDisplaySub">Look, clock, units</small></span><span class="chev">›</span></button>
+      <button class="st-row" type="button" data-open="notify" id="notifyRow"><span class="st-ic">🔔</span><span class="st-tx"><b>Notifications</b><small>When your ride changes</small></span><span class="chev">›</span></button>
+      <button class="st-row" type="button" data-open="install" id="installRow"><span class="st-ic">📱</span><span class="st-tx"><b>Add to Home Screen</b><small>Opens like an app</small></span><span class="chev">›</span></button>
     </div>
-    <div class="st-gt">HELP</div>
+    <div class="st-gt">Help</div>
     <div class="st-group">
-      <button class="st-row" type="button" data-open="guide"><span class="st-ic">📖</span><span class="st-tx"><b>Help &amp; Guide</b><small>How everything works, step by step</small></span><span class="chev">›</span></button>
-      <button class="st-row" type="button" data-open="feedback"><span class="st-ic">💬</span><span class="st-tx"><b>Feedback</b><small>Help improve this project</small></span><span class="chev">›</span></button>
-      <a class="st-row" href="mailto:cabwait.thermally.yours@gmail.com?subject=Ride%20Up" id="contactRow"><span class="st-ic">✉️</span><span class="st-tx"><b>Reach Out</b><small>Write a mail, Claude checks it every week</small></span><span class="chev">›</span></a>
+      <button class="st-row" type="button" data-open="guide"><span class="st-ic">📖</span><span class="st-tx"><b>Help &amp; Guide</b><small>Step by step</small></span><span class="chev">›</span></button>
+      <button class="st-row" type="button" data-open="feedback"><span class="st-ic">💬</span><span class="st-tx"><b>Feedback</b><small>Tell us anything</small></span><span class="chev">›</span></button>
+      <a class="st-row" href="mailto:cabwait.thermally.yours@gmail.com?subject=Ride%20Up" id="contactRow"><span class="st-ic">✉️</span><span class="st-tx"><b>Reach Out</b><small>Write an email</small></span><span class="chev">›</span></a>
     </div>
-    <div class="st-gt">ABOUT</div>
+    <div class="st-gt">About</div>
     <div class="st-group">
-      <button class="st-row" type="button" data-open="info:about"><span class="st-ic">🪂</span><span class="st-tx"><b>About Ride Up</b><small>Origin story, community code</small></span><span class="chev">›</span></button>
-      <button class="st-row" type="button" data-open="info:forecasts"><span class="st-ic">⛅</span><span class="st-tx"><b>About the forecasts</b><small>Where they come from, and their limits</small></span><span class="chev">›</span></button>
+      <button class="st-row" type="button" data-open="info:about"><span class="st-ic">🪂</span><span class="st-tx"><b>About Ride Up</b><small>Our story</small></span><span class="chev">›</span></button>
+      <button class="st-row" type="button" data-open="info:forecasts"><span class="st-ic">⛅</span><span class="st-tx"><b>About the forecasts</b><small>Sources and limits</small></span><span class="chev">›</span></button>
       <button class="st-row" type="button" data-open="info:legal"><span class="st-ic">🔒</span><span class="st-tx"><b>Terms &amp; Privacy</b></span><span class="chev">›</span></button>
       <button class="st-row" type="button" data-open="info:credits"><span class="st-ic">📜</span><span class="st-tx"><b>Licences &amp; Credits</b></span><span class="chev">›</span></button>
       <button class="st-row" type="button" data-open="share"><span class="st-ic">↗</span><span class="st-tx"><b>Share Ride Up</b><small>Spread the word</small></span><span class="chev">›</span></button>
     </div>
-    <div class="st-group st-del"><button class="st-row st-red" type="button" id="stDelete"><span class="st-ic">🗑</span><span class="st-tx"><b>Delete saved data</b><small>Your name, number and rides on this phone</small></span></button></div>
+    <div class="st-group st-del"><button class="st-row st-red" type="button" id="stDelete"><span class="st-ic">🗑</span><span class="st-tx"><b>Delete saved data</b><small>Everything on this phone</small></span></button></div>
     <button class="version" type="button" id="versionLine" aria-label="Version and what's new"></button>
   </div>
 </div>
@@ -2181,7 +2239,7 @@
 <!-- Start / join a taxi ride: the car, seat circles (tap yours or a friend's), "Bringing friends?", go -->
 <div class="overlay hidden pop-ov" id="rideOverlay">
   <div class="pop" role="dialog" aria-labelledby="rpTitle">
-    <div class="rp-head"><h2 class="pop-t" id="rpTitle">Start a ride</h2><button type="button" class="rp-link rp-help" data-open="guide:start">See how rides work ›</button></div>
+    <div class="rp-head"><h2 class="pop-t" id="rpTitle">Start a ride</h2></div>
     <div class="rp-car"><span id="rpCar">Alto · 4 seats</span> <button type="button" class="rp-link" id="rpChange">change?</button></div>
     <div class="rp-cars" id="rpCars" hidden></div>
     <div class="rp-other" id="rpOther" hidden>
@@ -2468,13 +2526,13 @@
     <input id="detailsName" type="text" placeholder="e.g. Praval" data-rotate="name" autocomplete="name">
     <div class="field-hint" id="detailsNameHint"></div>
     <!-- each row: tap it to edit; the switch on the right shares the number / shows the car (off = the row greys out) -->
-    <div class="pf-row pf-swrow" id="pfPhoneRow"><button class="st-row" type="button" data-pop="pfPhonePop"><span class="st-ic">📞</span><span class="st-tx"><b>WhatsApp number</b><small id="pfPhoneSub">Not added</small></span></button><input type="checkbox" class="st-sw" id="pfShareSw" aria-label="Share my number with my rides"></div>
+    <div class="pf-row pf-swrow" id="pfPhoneRow"><button class="st-row" type="button" data-pop="pfPhonePop"><span class="st-ic">📞</span><span class="st-tx"><b>WhatsApp number</b><small id="pfPhoneSub">Not added</small></span></button><input type="checkbox" class="st-sw" id="pfShareSw" aria-label="Share my number with my rides" hidden></div>
     <div class="pf-row pf-swrow" id="pfCarRow" hidden><button class="st-row" type="button" data-pop="pfCarPop"><span class="st-ic">🚗</span><span class="st-tx"><b>Your car, for lifts</b><small id="pfCarSub">Not added</small></span></button><input type="checkbox" class="st-sw" id="pfCarSw" aria-label="Show my car on lifts I offer"></div>
-    <button class="st-row pf-row" type="button" data-pop="pfDisplayPop"><span class="st-ic">◐</span><span class="st-tx"><b>Display &amp; units</b><small><span id="coloursSub">Automatic</span> · <span id="unitsSub">12 h · km/h · °C · metres</span></small></span><span class="chev">›</span></button>
+    <button class="st-row pf-row" type="button" data-pop="pfDisplayPop" hidden><span class="st-ic">◐</span><span class="st-tx"><b>Display &amp; units</b><small><span id="coloursSub">Automatic</span> · <span id="unitsSub">12 h · km/h · °C · metres</span></small></span><span class="chev">›</span></button>
     <button class="st-row pf-row" type="button" data-open="install" id="pfInstallRow" hidden><span class="st-ic">📱</span><span class="st-tx"><b>Add to Home Screen</b></span><span class="chev">›</span></button>
     <div class="sheet-actions"><button class="submit-btn" id="detailsSave">Save</button></div>
     <button id="startFresh" hidden></button>
-    <button class="st-row st-red pf-del" type="button" id="stFresh"><span class="st-ic">🗑</span><span class="st-tx"><b>Delete saved data</b><small>Your name, number and rides on this device</small></span></button>
+    <button class="st-row st-red pf-del" type="button" id="stFresh" hidden><span class="st-ic">🗑</span><span class="st-tx"><b>Delete saved data</b><small>Your name, number and rides on this device</small></span></button>
   </div>
 </div>
 
@@ -2584,12 +2642,12 @@
       <section data-sec="Ride">
         <article class="g-page" id="help-app" data-kw="ride tab home page painting list rides what is ride up going up search" data-shot="ride-home">
           <h3>The Ride Tab</h3>
-          <ol><li>The rides going up from the Bir landing, soonest first. Tap one to open it right there.</li><li><b>＋ Going up?</b> at the bottom: pick your time, join someone, or start your own.</li><li>Tabs: <b>Ride · Weather · SOS</b>. More (Around Bir, Settings, Help) is under <b>⋮</b>.</li></ol>
-          <p>The painting is the Bir landing, live. Tap it to see it full screen.</p>
+          <ol><li>The rides going up from the Bir landing, soonest first. Tap one to open it.</li><li><b>＋ Going up?</b> in the bottom bar: pick your time, join someone, or start your own.</li><li>Tabs: <b>Ride · Weather · SOS</b>. More (Around Bir, Settings, Help) is under <b>⋮</b>.</li></ol>
+          <p>The painting is the Bir landing, live. <b>▶ Play</b> on it opens a small game.</p>
         </article>
         <article class="g-page" id="help-search" data-kw="search find time pilot name 930 tray quick times" data-shot="ride-search">
           <h3>Find a Ride</h3>
-          <ol><li>Tap the search box. Quick times show how many rides go around then.</li><li>Type a time any way (930, 9.30, 10am): you see the rides 45 min either side.</li><li>Type letters to find a pilot's rides. ✕ clears the search.</li></ol>
+          <ol><li>Tap the magnifying glass. Quick times show how many rides go around then.</li><li>Type a time any way (930, 9.30, 10am): you see the rides 45 min either side.</li><li>Type letters to find a pilot's rides. ✕ clears the search.</li></ol>
         </article>
         <article class="g-page" id="help-going" data-kw="going up time wheel start my own join near time" data-shot="ride-going">
           <h3>＋ Going Up?</h3>
@@ -2597,7 +2655,7 @@
         </article>
         <article class="g-page" id="help-start" data-kw="start a ride taxi alto bolero eeco other seats friends time car" data-shot="ride-start">
           <h3>Start a Ride</h3>
-          <ol><li>The car: ALTO (up to 4), BOLERO (5), EECO (6) or OTHER (7–8).</li><li>Friends with you? Tap +1, +2… They take seats too.</li><li>Tap <b>Share</b>: your ride is posted, and WhatsApp opens so you can tell your group.</li></ol>
+          <ol><li>The car: ALTO (up to 4), BOLERO (5), EECO (6) or OTHER (7–8).</li><li>Friends with you? Tap +1, +2… They take seats too.</li><li>Tap <b>Post and share</b>: your ride is posted, and WhatsApp opens so you can tell your group.</li></ol>
           <p>It leaves from the landing taxi stand. A note can say where you'll be.</p>
         </article>
         <article class="g-page" id="help-join" data-kw="join a ride in place friends name number whatsapp joining as" data-shot="ride-join">
@@ -2607,7 +2665,7 @@
         </article>
         <article class="g-page" id="help-inside" data-kw="your ride bar open share change time change car friends leave cancel seat menu" data-shot="ride-mine">
           <h3>Your Ride</h3>
-          <ol><li>Your ride sits in the green bar at the bottom: tap <b>Open</b>.</li><li>WhatsApp anyone in it, or <b>Share to WhatsApp</b> to fill the seats.</li><li>⋯ : change the time or the car (if you started it), friends, or leave.</li></ol>
+          <ol><li>Your ride takes the place of Going up? in the bottom bar: tap it to open.</li><li>WhatsApp anyone in it, or <b>Share to WhatsApp</b> to fill the seats.</li><li>⋯ : change the time or the car (if you started it), friends, or leave.</li></ol>
         </article>
         <article class="g-page" id="help-notes" data-kw="notes chat message meeting point late send 200" data-shot="ride-notes">
           <h3>Notes</h3>
@@ -2623,11 +2681,11 @@
         </article>
         <article class="g-page" id="help-game" data-kw="game play bir road cows potholes offline no signal" data-shot="game">
           <h3>Up the Bir Road</h3>
-          <ol><li>Tap <b>▶ Play</b> on the painting (or turn your phone sideways).</li><li>Tap to hop over cows and potholes; drive past pilots to pick them up.</li><li>Reach Billing at 2,400 m. It works with no signal too.</li></ol>
+          <ol><li>Tap <b>▶ Play</b> on the painting.</li><li>Tap to hop over cows and potholes; drive past pilots to pick them up.</li><li>Reach Billing at 2,400 m. It works with no signal too.</li></ol>
         </article>
         <article class="g-page" id="help-filter" data-kw="sort filter soonest latest most spots car spots i need clear" data-shot="ride-filter">
           <h3>Sort and Filter</h3>
-          <ol><li><b>⇅</b>: soonest, latest, most or fewest spots.</li><li><b>Filter</b>: when, spots you need, the car, full or late rides.</li><li>Your filters show in one line with <b>Clear</b>.</li></ol>
+          <ol><li>Tap the three lines next to the magnifying glass.</li><li>Choose the order, the time, spots you need, the car, full or late rides.</li><li>Your filters show in one line with <b>Clear</b>.</li></ol>
         </article>
       </section>
       <section data-sec="Weather">
@@ -2665,7 +2723,7 @@
         </article>
         <article class="g-page" id="help-emergency-info" data-kw="emergency info blood group allergies wing colour contact insurance" data-shot="sos-info">
           <h3>My Emergency Info</h3>
-          <ol><li>Blood group, allergies, wing colour, a contact.</li><li>Kept only on this phone, shown on the SOS tab for rescuers.</li><li>If you allow, added to your location message.</li></ol>
+          <ol><li>For rescuers.</li><li>Kept only on this phone, shown on the SOS tab for rescuers.</li><li>If you allow, added to your location message.</li></ol>
         </article>
         <article class="g-page" id="help-pickup" data-kw="landed out pickup ride back pick up i can pick up village" data-shot="sos-pickup">
           <h3>Landed Out? Ask for a Pickup</h3>
@@ -4655,19 +4713,26 @@ if (window.CW_FRAME) {
   window.addEventListener("scroll", syncDockPlus, { passive: true });
 
   // ---------- NOW: CAB-POOLS ----------
+  // no signal: keep what we had, or the last rides saved on this phone (sheet 65 · fix 1)
+  function showNoSignal() {
+    var last = loadStored("rideup_last_rides", null);
+    if (!allSessions.length && last && last.data) allSessions = last.data;
+    r2Offline = { at: allSessions.length ? (r2LastOk || (last && last.at) || null) : null };
+    renderSessions();
+  }
   async function fetchSessions() {
     var cutoff = new Date(Date.now() - FETCH_WINDOW_MINUTES * 60000).toISOString();
     var client = supabase;
+    // no signal is said at once when the phone knows it, and after 6 s when the network hangs; if the answer still comes
+    // later (a slow network), it's used as normal
+    var slow = DEMO ? 0 : setTimeout(showNoSignal, navigator.onLine === false ? 0 : 6000);
     var result = await client.from("cab_sessions").select("*, cab_passengers(*)").gte("created_at", cutoff).order("created_at", { ascending: true });
+    clearTimeout(slow);
     if (client !== supabase) return;   // bots were switched on / off while this was loading
     flowStep("load:cabs");
     if (result.error) {
       reportFail("load cabs", result.error);
-      // no signal: keep what we had, or the last rides saved on this phone (sheet 65 · fix 1)
-      var last = loadStored("rideup_last_rides", null);
-      if (!allSessions.length && last && last.data) allSessions = last.data;
-      r2Offline = { at: allSessions.length ? (r2LastOk || (last && last.at) || null) : null };
-      renderSessions(); return;
+      showNoSignal(); return;
     }
     allSessions = result.data || []; r2Offline = null; r2LastOk = Date.now();
     recordRides(); saveLastRides();
@@ -5219,7 +5284,7 @@ if (window.CW_FRAME) {
     $("rpFriends").innerHTML = '<span>Bringing friends?</span>' + links;
     var after = cap - used;
     $("rpNeed").textContent = start ? (after > 0 ? "Looking for " + after + " more" : "That's everyone, the car is full") : (after > 0 ? after + " " + plural(after, "seat", "seats") + " left after you" : "You fill it");
-    $("rpGo").textContent = start ? (DEMO ? "Start a practice ride 🤖" : "Share") : "Join";   // 1.1: posts the ride and opens WhatsApp to share it
+    $("rpGo").textContent = start ? (DEMO ? "Start a practice ride" : "Post and share") : "Join";   // 1.1: posts the ride and opens WhatsApp to share it
     $("rpLift").hidden = true;   // 2.0: no lifts
   }
   $("rpChange").onclick = function () { rp.carOpen = !rp.carOpen; rpRender(); };
@@ -6164,7 +6229,7 @@ if (window.CW_FRAME) {
     var W = st.clientWidth || window.innerWidth, H, art = document.body.classList.contains("art-view");
     if (art) H = window.innerHeight;
     else {
-      H = Math.round(window.innerHeight * 0.37);
+      H = Math.max(180, Math.round(window.innerHeight * 0.26));   // 2.0: rides start higher up the screen
       if ($("ruBody").classList.contains("is-empty")) H = Math.max(H, Math.round(window.innerHeight * 0.37) + ($("heroBody").offsetHeight || 0));
     }
     st.style.height = H + "px";
@@ -7060,8 +7125,9 @@ if (window.CW_FRAME) {
     if (DEMO) return;
     var st = fbState(); if (st.done) return;
     st.armed = true; saveStored("rideup_fb", st);
-    if (st.asks === 0) setTimeout(function () { if (!openOverlayIds().length) openFeedback(true); }, 2500);
   }
+  // asked the next time Ride Up is opened, never over the "have a good flight" card
+  setTimeout(function () { var st = fbState(); if (!DEMO && st.armed && !st.done && st.asks === 0 && currentTab === "now" && !openOverlayIds().length) openFeedback(true); }, 12000);
 
   // level 2: the chat
   var CHAT_TOPICS = [["💡 Idea", "Idea"], ["🛠 Something's broken", "Something's broken"], ["🤝 I can help build it", "I can help build it"], ["👋 Just saying hi", "Just saying hi"]];
@@ -7385,7 +7451,7 @@ if (window.CW_FRAME) {
     var p = getProfile();
     if (!$("stName")) return;
     $("stName").textContent = p.name || "Add your name";
-    $("stPhone").textContent = "Profile and Preferences";
+    $("stPhone").textContent = "Profile";
     // "Share my number" and "Add to Home Screen" sit in Settings until they've been used once, then move into the profile page
     // until a number is saved the switch also sits in Settings on its own; after that it lives with the number
     if ($("stShareRow")) $("stShareRow").hidden = true;   // 2.0: the number is needed in rides
@@ -7771,7 +7837,7 @@ if (window.CW_FRAME) {
     out.sort(function (a, b) { return ((a.isFull || r2Late(a)) ? 1 : 0) - ((b.isFull || r2Late(b)) ? 1 : 0); });
     return out;
   }
-  function r2FilterCount() { var f = r2.f; return (f.from !== null || f.to !== null ? 1 : 0) + (f.spots ? 1 : 0) + (f.car !== "any" ? 1 : 0) + (f.full ? 1 : 0) + (!f.late ? 1 : 0); }
+  function r2FilterCount() { var f = r2.f; return (r2.sort !== "soon" ? 1 : 0) + (f.from !== null || f.to !== null ? 1 : 0) + (f.spots ? 1 : 0) + (f.car !== "any" ? 1 : 0) + (f.full ? 1 : 0) + (!f.late ? 1 : 0); }
   function r2CardHtml(c) {
     var mine = myPlaceIn(c.s), open = r2.open === c.s.id, st = r2Starter(c), d = r2When(c);
     var qj = r2.qj === c.s.id && !open, rw = !mine ? rodeWith(st.name) : 0, party = Math.min(loadStored("rideup_party", 0) || 0, Math.max(0, c.needed - 1));
@@ -7786,20 +7852,20 @@ if (window.CW_FRAME) {
   }
   function r2OpenHtml(c, mine) {
     var lift = false, iStarted = mine && mine.passenger_id === c.starterId, out = '<div class="r2-open">';
-    out += '<div class="r2-car">🚕 ' + escapeHtml(String(c.s.car_type || "Taxi").toUpperCase()) + ' · ' + c.s.capacity + ' seats · from the landing taxi stand</div>';
+    out += '<div class="r2-car">' + escapeHtml(capFirst(String(c.s.car_type || "Taxi").toLowerCase())) + ', ' + c.s.capacity + ' seats, from the landing taxi stand</div>';
     out += '<div class="r2-people">' + c.passengers.map(function (p) {
       var isMe = mine && p.id === mine.passenger_id;
       var reach = mine && !isMe ? '<button class="r2-wa" data-action="wa" data-pid="' + p.id + '" data-pname="' + escapeHtml(p.name) + '" data-gid="' + c.s.id + '" data-gname="' + escapeHtml(rideName(c)) + '">WhatsApp</button>' : '';
-      return '<div class="r2-p"><i class="r2-av" style="--c:' + r2Colour(p.name) + '">' + escapeHtml(initials(p.name)) + '</i><span><b>' + escapeHtml(isMe ? "You" : p.name) + friendsHtml(p) + '</b><small>' +
-        (p.id === c.starterId ? "started " : "joined ") + clock(new Date(p.joined_at)) + '</small></span>' + reach + '</div>';
+      return '<div class="r2-p"><i class="r2-av" style="--c:' + r2Colour(p.name) + '">' + escapeHtml(initials(p.name)) + '</i><span><b>' + escapeHtml(isMe ? "You" : p.name) + friendsHtml(p) + '</b>' +
+        (p.id === c.starterId ? '<small>started this ride</small>' : '') + '</span>' + reach + '</div>';
     }).join("") + '</div>';
     out += r2NotesHtml(c, mine);
     if (!mine && !c.isFull && !c.hasLeft) out += r2JoinHtml(c);
     if (mine && !c.hasLeft) {
-      out += '<div class="r2-acts">' + (iStarted ? '<button class="r2-b" data-action="share-cab-wa" data-id="' + c.s.id + '">Share to WhatsApp</button>' : '') +
-        '<button class="r2-b" data-action="gone" data-id="' + c.s.id + '">We\'ve driven off</button>' +
+      out += '<div class="r2-acts">' + (iStarted ? '<button class="r2-b" data-action="share-cab-wa" data-id="' + c.s.id + '">Share</button>' : '') +
+        '<button class="r2-b' + (Date.now() > r2When(c).getTime() - 15 * 60000 ? " go" : "") + '" data-action="gone" data-id="' + c.s.id + '">We\'ve driven off</button>' +
         '<button class="r2-b more" data-action="ride-menu" data-id="' + c.s.id + '" aria-label="More">⋯</button></div>';
-      if (rideMenuFor === c.s.id) out += rideMenuHtml(c).replace(/<button class="rm-i" data-action="note-edit"[^]*?<\/button>/, "");
+      if (rideMenuFor === c.s.id) out += rideMenuHtml(c).replace(/<button class="rm-i" data-action="(note-edit|gone|add-number)"[^]*?<\/button>/g, "");
     }
     return out + '</div>';
   }
@@ -7811,7 +7877,7 @@ if (window.CW_FRAME) {
       (need ? '<div class="r2-need">To join, add your name and WhatsApp number (needed for every ride; only your ride sees the number)</div>' +
         (p.name ? '' : '<input class="r2-in" id="r2JName" placeholder="Your name" maxlength="40" autocomplete="name">') +
         (normalizePhone(p.phone || "") ? '' : '<input class="r2-in" id="r2JPhone" type="tel" placeholder="WhatsApp number, e.g. 98765 43210" autocomplete="tel">')
-        : '<div class="r2-as">Joining as <b>' + escapeHtml(p.name) + '</b> · +' + escapeHtml(normalizePhone(p.phone)) + ' <button type="button" class="r2-link" data-open="details">edit</button></div>') +
+        : '<div class="r2-as">Joining as <b>' + escapeHtml(p.name) + '</b> <button type="button" class="r2-link" data-open="details">edit</button></div>') +
       '<button class="r2-go2" data-r2="join" data-id="' + c.s.id + '">Join ' + escapeHtml(r2Starter(c).name) + '\'s ride</button></div>';
   }
   function r2NotesHtml(c, mine) {
@@ -7824,7 +7890,7 @@ if (window.CW_FRAME) {
     if (mine && !c.hasLeft) {
       var used = list.filter(function (n) { return n.passenger_id === mine.passenger_id; }).length;
       html += used >= 10 ? '<div class="r2-nfull">You\'ve sent 10 notes on this ride.</div>' :
-        '<div class="r2-nbox"><input id="r2Note-' + c.s.id + '" class="r2-in" maxlength="200" placeholder="Add a note for your ride (meeting point, running late…)"><button class="r2-send" data-r2="send" data-id="' + c.s.id + '">Send</button></div>';
+        '<div class="r2-nbox"><input id="r2Note-' + c.s.id + '" class="r2-in" maxlength="200" placeholder="Add a note"><button class="r2-send" data-r2="send" data-id="' + c.s.id + '">Send</button></div>';
     }
     return html;
   }
@@ -7883,28 +7949,30 @@ if (window.CW_FRAME) {
     // chips
     var fc = r2FilterCount();
     $("r2Chips").innerHTML = ["today", "tomorrow"].map(function (d) { return '<button type="button" data-r2="day" data-d="' + d + '" class="' + (r2.day === d ? "on" : "") + '">' + (d === "today" ? "Today" : "Tomorrow") + '</button>'; }).join("") +
-      '<span class="r2-sp"></span><button type="button" data-r2="sort" class="' + (r2SortOpen ? "hot" : "") + '">⇅ ' + { soon: "Soonest", late: "Latest", most: "Most spots", fewest: "Fewest spots" }[r2.sort] + '</button>' +
-      '<button type="button" data-r2="filter" class="' + (fc ? "on" : "") + '">⚲ Filter' + (fc ? " · " + fc : "") + '</button>';
+      '<span class="r2-sp"></span><button type="button" class="ic' + (r2.q || r2.at !== null ? " on" : "") + '" data-r2="find" aria-label="Find a time or a pilot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>' +
+      '<button type="button" class="ic' + (fc ? " on" : "") + '" data-r2="filter" aria-label="Sort and filter' + (fc ? ", " + fc + " on" : "") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg></button>';
+    $("r2Search").hidden = !(r2.findOn || r2.q || r2.at !== null);
     var act = [];
     if (r2.f.from !== null || r2.f.to !== null) act.push((r2.f.from !== null ? minsLabel(r2.f.from) : "…") + " – " + (r2.f.to !== null ? minsLabel(r2.f.to) : "…"));
     if (r2.f.spots) act.push("room for " + r2.f.spots + (r2.f.spots >= 4 ? "+" : ""));
     if (r2.f.car !== "any") act.push(r2.f.car);
     if (r2.f.full) act.push("full rides shown");
     if (!r2.f.late) act.push("no late rides");
+    if (r2.sort !== "soon") act.push({ late: "latest first", most: "most spots first", fewest: "fewest spots first" }[r2.sort]);
     $("r2Active").hidden = !act.length;
     $("r2Active").innerHTML = act.length ? '<span>' + escapeHtml(act.join(" · ")) + '</span><button type="button" data-r2="clear">Clear</button>' : "";
     // the search box
     var qb = $("r2Q"); if (document.activeElement !== qb) qb.value = r2.at !== null ? minsLabel(r2.at) + " · " + r2.day : r2.q;
-    $("r2QX").hidden = !(r2.q || r2.at !== null);
+    $("r2QX").hidden = false;
     // the list
     var html = "";
     if (r2.at !== null) {
       var near = rides.filter(function (c) { return Math.abs(birMins(r2When(c)) - r2.at) <= R2_NEAR; }), alt = near.length ? [] : r2Closest(rides);
       var rest = rides.filter(function (c) { return near.indexOf(c) < 0 && alt.indexOf(c) < 0; });
-      html += (near.length ? '<div class="r2-h">AROUND ' + minsLabel(r2.at).toUpperCase() + ' · ' + r2.day.toUpperCase() + '</div>' : '') +
+      html += (near.length ? '<div class="r2-h">Around ' + minsLabel(r2.at) + ', ' + r2.day + '</div>' : '') +
         (near.length ? near.map(r2CardHtml).join("") : r2NoneAt(alt)) +
         '<button class="r2-start" data-r2="start-at">＋ ' + (near.length ? "None of these? " : "") + 'Start a ride at ' + minsLabel(r2.at) + '</button>' +
-        (rest.length ? '<div class="r2-h">REST OF ' + r2.day.toUpperCase() + '</div>' + rest.map(r2CardHtml).join("") : "");
+        (rest.length ? '<div class="r2-h">Rest of ' + r2.day + '</div>' + rest.map(r2CardHtml).join("") : "");
     } else if (rides.length) html = rides.map(r2CardHtml).join("");
     else if (r2.q) html = '<div class="r2-nr"><b>No rides with a pilot called “' + escapeHtml(r2.q) + '”</b><span>Names are as people typed them. Try the first letters.</span></div>' +
       '<button type="button" class="r2-sug2" data-r2="clear-q">Show all rides ' + (r2.day === "today" ? "today" : "tomorrow") + ' ›</button><button class="r2-start" data-r2="go">＋ Going up? Find or start a ride</button>';
@@ -7913,7 +7981,7 @@ if (window.CW_FRAME) {
     document.querySelectorAll("#r2List input").forEach(function (el) { if (el.id && el.value) keep[el.id] = el.value; });
     html = offlineCardHtml() + flightCardHtml() + html;
     $("r2List").classList.toggle("stale", !!r2Offline);
-    document.body.classList.toggle("r2-none-at", r2.at !== null && !rides.some(function (c) { return Math.abs(birMins(r2When(c)) - r2.at) <= R2_NEAR; }));
+
     if (r2.gone) html = '<div class="r2-emp"><b>This ride has already left</b><span>' + escapeHtml(r2.gone) + '</span><button class="r2-eb" data-r2="gone-go">＋ Going up? Find another</button></div>' + html;
     $("r2List").innerHTML = html;
     Object.keys(keep).forEach(function (id) { var el = $(id); if (el) el.value = keep[id]; });
@@ -7922,7 +7990,7 @@ if (window.CW_FRAME) {
     // Going up? ↔ your ride
     var bar = $("r2Mine"), go = $("r2Go");
     if (mine) {
-      bar.innerHTML = '<i class="r2-live"></i><span><b>Your ride</b> · ' + clock(r2When(mine.c)) + ' · ' + mine.c.seatsUsed + ' of ' + mine.c.s.capacity + '</span><u>Open ›</u>';
+      bar.innerHTML = '<span><b>Your ride</b><small>' + clock(r2When(mine.c)) + ' · ' + mine.c.seatsUsed + ' of ' + mine.c.s.capacity + '</small></span>';
       bar.hidden = false; go.hidden = true;
     } else { bar.hidden = true; go.hidden = false; }
     allSessions.forEach(function (s) { (s.cab_passengers || []).forEach(function (p) { seenPeople[p.id] = true; }); });
@@ -7942,10 +8010,10 @@ if (window.CW_FRAME) {
   }
   function r2EmptyHtml() {
     var m = nowMins(), wk = typeof weatherMood === "function" ? weatherMood() : "clear";
-    if (r2.day === "tomorrow" || m >= 17 * 60) return (r2.day === "today" ? weekCardHtml() : "") + '<div class="r2-emp"><b>Nobody is going up ' + (r2.day === "tomorrow" ? "tomorrow" : "tomorrow") + ' yet</b><span>Post your time tonight and wake up to a full taxi.</span><button class="r2-eb" data-r2="start-tmrw">＋ Start a ride for tomorrow</button></div>';
-    if (wk === "rain" || wk === "storm") return '<div class="r2-emp bad"><b>Not a flying day</b><span>Nobody is going up. A day off in Bir?</span><button class="r2-link" data-open="map">Ideas in Around Bir ›</button></div>';
-    return '<div class="r2-emp"><div class="r2-eart"></div><b>No rides yet today</b><span>Be the first: post your time and others join you.</span><button class="r2-eb" data-r2="go">＋ Start the first ride</button></div>' +
-      '<div class="r2-h">ON THE WAY TO THE TAXI</div><div class="r2-qa"><button data-open="map">🚕 Taxi stand</button><button data-open="map">₹ ATM</button><button data-open="map">✚ Pharmacy</button></div>';
+    if (r2.day === "tomorrow") return '<div class="r2-emp"><b>No rides for tomorrow yet</b><span>Tap Going up? and post your time tonight.</span></div>';
+    if (m >= 17 * 60) return weekCardHtml() + '<div class="r2-emp"><b>No more rides today</b><span>Flying tomorrow? Tap Going up? and post your time tonight.</span></div>';
+    if (wk === "rain" || wk === "storm") return '<div class="r2-emp"><b>Not a flying day</b><span>Nobody is going up. <button class="r2-link" data-open="map">Ideas around Bir</button></span></div>';
+    return '<div class="r2-emp"><b>No rides yet today</b><span>Be the first: tap Going up? and others join you.</span></div>';
   }
   // the search tray: Today / Tomorrow, quick times with how many rides, pilots; typing digits = a time, letters = a pilot
   function r2Parse(t) {
@@ -7967,10 +8035,10 @@ if (window.CW_FRAME) {
       var start = r2.day === "today" ? Math.ceil(nowMins() / 30) * 30 : 9 * 60, times = [];
       for (var k = 0; k < 5; k++) { var mm = start + k * 30; if (mm < 22 * 60) times.push(mm); }
       var pilots = {}; allSessions.map(describeCab).filter(function (c) { return c.visible; }).forEach(function (c) { c.passengers.forEach(function (p) { if (!isBot(p.name)) pilots[p.name] = 1; }); });
-      html = '<div class="r2-seg">' + ["today", "tomorrow"].map(function (d) { return '<button type="button" data-r2="tday" data-d="' + d + '" class="' + (r2.day === d ? "on" : "") + '">' + (d === "today" ? "Today" : "Tomorrow") + '</button>'; }).join("") + '</div>' +
-        '<small>QUICK TIMES</small><div class="r2-tchips">' + (r2.day === "today" ? '<button type="button" data-r2="at" data-m="' + nowMins() + '">Now</button>' : '') +
+      html =
+        '<small>Quick times</small><div class="r2-tchips">' + (r2.day === "today" ? '<button type="button" data-r2="at" data-m="' + nowMins() + '">Now</button>' : '') +
         times.map(function (mm) { var n = r2Count(r2.day, mm); return '<button type="button" data-r2="at" data-m="' + mm + '">' + minsLabel(mm) + (n ? '<sup>' + n + '</sup>' : '') + '</button>'; }).join("") + '</div>' +
-        (Object.keys(pilots).length ? '<small>PILOTS WITH RIDES</small><div class="r2-tchips">' + Object.keys(pilots).slice(0, 8).map(function (n) { return '<button type="button" data-r2="who" data-n="' + escapeHtml(n) + '">' + escapeHtml(n) + '</button>'; }).join("") + '</div>' : '');
+        (Object.keys(pilots).length ? '<small>Pilots with rides</small><div class="r2-tchips">' + Object.keys(pilots).slice(0, 8).map(function (n) { return '<button type="button" data-r2="who" data-n="' + escapeHtml(n) + '">' + escapeHtml(n) + '</button>'; }).join("") + '</div>' : '');
     } else {
       var cand = r2Parse(v);
       if (cand) {
@@ -7997,21 +8065,10 @@ if (window.CW_FRAME) {
     if (cand) { r2.at = cand[0]; r2.q = ""; } else { r2.q = this.value.trim(); r2.at = null; }
     this.blur(); r2OpenTray(false); renderSessions();
   });
-  $("r2QX").onclick = function () { r2.q = ""; r2.at = null; $("r2Q").value = ""; r2OpenTray(false); renderSessions(); };
+  $("r2QX").onclick = function () { r2.findOn = false; r2.q = ""; r2.at = null; $("r2Q").value = ""; r2OpenTray(false); renderSessions(); };
   document.addEventListener("pointerdown", function (e) { if (r2.trayOpen && !e.target.closest("#r2Search")) r2OpenTray(false); });
-  var r2SortOpen = false;
-  function r2SortMenu() {
-    var old = $("r2Sort"); if (old) old.remove();
-    if (!r2SortOpen) return;
-    var b = document.querySelector('[data-r2="sort"]'), r = b.getBoundingClientRect(), m = document.createElement("div");
-    m.id = "r2Sort"; m.className = "r2-sortm"; m.style.top = (r.bottom + window.scrollY + 6) + "px"; m.style.right = Math.max(10, document.documentElement.clientWidth - r.right) + "px";
-    m.innerHTML = '<div class="r2-smh">Sort rides by</div>' + [["soon", "Soonest first"], ["late", "Latest first"], ["most", "Most spots left"], ["fewest", "Fewest spots left"]].map(function (x) {
-      return '<button type="button" data-r2="sortby" data-s="' + x[0] + '" class="' + (r2.sort === x[0] ? "on" : "") + '">' + x[1] + (r2.sort === x[0] ? " <b>✓</b>" : "") + '</button>'; }).join("");
-    document.body.appendChild(m);
-  }
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-r2]");
-    if (r2SortOpen && !(b && (b.dataset.r2 === "sort" || b.dataset.r2 === "sortby"))) { r2SortOpen = false; r2SortMenu(); renderSessions(); }
     if (!b) return;
     var k = b.dataset.r2, session = allSessions.filter(function (s) { return s.id === b.dataset.id; })[0];
     if (k === "row") {
@@ -8021,10 +8078,9 @@ if (window.CW_FRAME) {
     if (k === "day" || k === "tday") { r2.day = b.dataset.d; if (r2.at !== null && k === "day") r2.at = null; if (k === "tday") r2Tray(); renderSessions(); return; }
     if (k === "at") { r2.at = parseInt(b.dataset.m, 10); if (b.dataset.d) r2.day = b.dataset.d; r2.q = ""; $("r2Q").blur(); r2OpenTray(false); renderSessions(); logEvent("search", "time"); return; }
     if (k === "who") { r2.q = b.dataset.n; r2.at = null; $("r2Q").value = r2.q; $("r2Q").blur(); r2OpenTray(false); renderSessions(); logEvent("search", "pilot"); return; }
-    if (k === "sort") { r2SortOpen = !r2SortOpen; r2SortMenu(); renderSessions(); return; }
-    if (k === "sortby") { r2.sort = b.dataset.s; r2SortOpen = false; r2SortMenu(); renderSessions(); return; }
+    if (k === "find") { r2.findOn = !($("r2Search").hidden === false); if (!r2.findOn) { r2.q = ""; r2.at = null; $("r2Q").value = ""; r2OpenTray(false); } renderSessions(); if (r2.findOn) $("r2Q").focus(); return; }
     if (k === "filter") { openFilter2(); return; }
-    if (k === "clear") { r2.f = { from: null, to: null, spots: 0, car: "any", full: false, late: true }; renderSessions(); return; }
+    if (k === "clear") { r2.sort = "soon"; r2.f = { from: null, to: null, spots: 0, car: "any", full: false, late: true }; renderSessions(); return; }
     if (k === "friends") { r2.join.n = parseInt(b.dataset.n, 10); renderSessions(); return; }
     if (k === "join" && session) { join2(session, b); return; }
     if (k === "send" && session) { sendNote(session, b); return; }
@@ -8042,6 +8098,7 @@ if (window.CW_FRAME) {
   });
   $("r2Mine").onclick = function () {
     var mv = myVisibleCab(); if (!mv) return;
+    if (currentTab !== "now") showTab("now");
     r2.day = r2Day(r2When(mv.c)); r2.q = ""; r2.at = null; r2.open = mv.c.s.id; renderSessions();
     var el = $("r2c-" + mv.c.s.id); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
   };
@@ -8065,7 +8122,7 @@ if (window.CW_FRAME) {
     var mins = slotToMins($("goTime").value); if (mins === null) mins = goMin();
     var near = allSessions.map(describeCab).filter(function (c) { return c.visible && !c.hasLeft && c.s.vehicle !== "own" && r2Day(r2When(c)) === go2.day && Math.abs(birMins(r2When(c)) - mins) <= R2_NEAR; })
       .sort(function (a, b) { return Math.abs(birMins(r2When(a)) - mins) - Math.abs(birMins(r2When(b)) - mins); });
-    $("goList").innerHTML = (near.length ? '<div class="r2-h">' + near.length + ' ' + plural(near.length, "RIDE", "RIDES") + ' AROUND ' + minsLabel(mins).toUpperCase() + '</div>' : '<div class="r2-h">NOBODY IS GOING AROUND ' + minsLabel(mins).toUpperCase() + ' YET</div>') +
+    $("goList").innerHTML = (near.length ? '<div class="r2-h">' + near.length + ' ' + plural(near.length, "ride", "rides") + ' around ' + minsLabel(mins) + '</div>' : '<div class="r2-h">Nobody is going around ' + minsLabel(mins) + ' yet</div>') +
       near.slice(0, 3).map(function (c) {
         var mine = myPlaceIn(c.s);
         return '<div class="go-r"><b>' + clock(r2When(c)) + '</b><span>' + escapeHtml(r2Starter(c).name) + ' · ' + (c.isFull ? "full" : c.needed + " " + plural(c.needed, "spot", "spots")) + '</span>' +
@@ -8077,6 +8134,7 @@ if (window.CW_FRAME) {
   $("goList").onclick = function (e) {
     var b = e.target.closest("[data-go]"); if (!b) return;
     closeSheet("goSheet"); var s = allSessions.filter(function (x) { return x.id === b.dataset.id; })[0]; if (!s) return;
+    if (currentTab !== "now") showTab("now");
     r2.day = r2Day(r2When(describeCab(s))); r2.q = ""; r2.at = null; r2.open = s.id; r2.join.n = 0; renderSessions();
     setTimeout(function () { var el = $("r2c-" + s.id); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }, 60);
   };
@@ -8091,10 +8149,12 @@ if (window.CW_FRAME) {
   }
   // Filters: a side panel in groups; the page behind waits (a tap outside nudges it)
   var f2 = null;
-  function openFilter2() { f2 = JSON.parse(JSON.stringify(r2.f)); f2Render(); openSheet("filterPanel"); }
+  var f2s = "soon";
+  function openFilter2() { f2 = JSON.parse(JSON.stringify(r2.f)); f2s = r2.sort; f2Render(); openSheet("filterPanel"); }
   function f2Render() {
     var opts = function (sel) { var o = '<option value="">Any time</option>'; for (var m = 6 * 60; m <= 20 * 60; m += 30) o += '<option value="' + m + '"' + (sel === m ? " selected" : "") + '>' + minsLabel(m) + '</option>'; return o; };
     $("fpFrom").innerHTML = opts(f2.from); $("fpTo").innerHTML = opts(f2.to);
+    $("fpSort").innerHTML = [["soon", "Soonest"], ["late", "Latest"], ["most", "Most spots"], ["fewest", "Fewest"]].map(function (x) { return '<button type="button" data-s="' + x[0] + '" class="' + (f2s === x[0] ? "on" : "") + '">' + x[1] + '</button>'; }).join("");
     $("fpSpots").innerHTML = [1, 2, 3, 4].map(function (n) { return '<button type="button" data-n="' + n + '" class="' + (f2.spots === n ? "on" : "") + '">' + n + (n === 4 ? "+" : "") + '</button>'; }).join("");
     $("fpCar").innerHTML = ["any"].concat(R2_CARS.map(function (c) { return c.type; })).map(function (t) { return '<button type="button" data-t="' + t + '" class="' + (f2.car === t ? "on" : "") + '">' + (t === "any" ? "Any" : t) + '</button>'; }).join("");
     $("fpFull").checked = f2.full; $("fpLate").checked = f2.late;
@@ -8103,20 +8163,16 @@ if (window.CW_FRAME) {
   }
   $("fpFrom").onchange = function () { f2.from = this.value === "" ? null : parseInt(this.value, 10); f2Render(); };
   $("fpTo").onchange = function () { f2.to = this.value === "" ? null : parseInt(this.value, 10); f2Render(); };
+  $("fpSort").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; f2s = b.dataset.s; f2Render(); };
   $("fpSpots").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; var n = parseInt(b.dataset.n, 10); f2.spots = f2.spots === n ? 0 : n; f2Render(); };
   $("fpCar").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; f2.car = b.dataset.t; f2Render(); };
   $("fpFull").onchange = function () { f2.full = this.checked; f2Render(); };
   $("fpLate").onchange = function () { f2.late = this.checked; f2Render(); };
-  $("fpClear").onclick = function () { f2 = { from: null, to: null, spots: 0, car: "any", full: false, late: true }; f2Render(); };
-  $("fpGo").onclick = function () { r2.f = f2; closeSheet("filterPanel"); renderSessions(); logEvent("filter", String(r2FilterCount())); };
+  $("fpClear").onclick = function () { f2s = "soon"; f2 = { from: null, to: null, spots: 0, car: "any", full: false, late: true }; f2Render(); };
+  $("fpGo").onclick = function () { r2.sort = f2s; r2.f = f2; closeSheet("filterPanel"); renderSessions(); logEvent("filter", String(r2FilterCount())); };
   // A7: small dots on the three new spots (Going up?, ⋮, SOS) until each is tapped once
   function markNew(k) { var s = loadStored("rideup_new_seen", {}); if (!s[k]) { s[k] = 1; saveStored("rideup_new_seen", s); } syncNewDots(); }
-  function syncNewDots() {
-    var s = loadStored("rideup_new_seen", {});
-    $("r2Go").classList.toggle("new", !s.go);
-    document.querySelectorAll("[data-menu]").forEach(function (b) { b.classList.toggle("new", !s.menu); });
-    var sos = document.querySelector('.tab-btn[data-tab="sos"]'); if (sos) sos.classList.toggle("new", !s.sos);
-  }
+  function syncNewDots() {}   // 2.0: no dots for new features; badges are for things that need you
   document.addEventListener("click", function (e) {
     if (e.target.closest("[data-menu]")) markNew("menu");
     if (e.target.closest('.tab-btn[data-tab="sos"]')) markNew("sos");
@@ -8194,6 +8250,7 @@ if (window.CW_FRAME) {
     $("ssSky").innerHTML = (keys.length ? wingsHtml(keys) : '<div class="ss-empty">Your first shared taxi puts a wing here.</div>') + tip;
     document.querySelectorAll("#ssSky .ss-w").forEach(function (w) { w.classList.toggle("on", w.dataset.d === tipDay); });
     $("ssDays").textContent = st.nDays; $("ssRides").textContent = st.rides; $("ssSaved").textContent = "₹" + st.saved.toLocaleString("en-IN");
+    document.querySelector("#seasonPop .ss-tiles").hidden = !st.rides; $("ssFareBtn").hidden = !st.rides;
     $("ssFare").textContent = "₹" + fareNow().toLocaleString("en-IN");
   }
   $("ssSky").onclick = function (e) { var b = e.target.closest(".ss-w"); if (b) renderSeason(b.dataset.d); };
@@ -8222,9 +8279,9 @@ if (window.CW_FRAME) {
     var name = (getProfile().name || "").split(" ")[0], wxl = $("wxLine") ? $("wxLine").textContent.trim() : "";
     return '<div class="r2-fly"><button type="button" class="r2-fx" data-r2="fl-x" aria-label="Close">✕</button><b>Have a good flight' + (name ? ", " + escapeHtml(name) : "") + ' 🪂</b>' +
       '<span>Your taxi left at ' + clock(new Date(f.at)) + (f.n > 1 ? " with " + f.n + " pilots" : "") + '.</span>' +
-      '<button type="button" class="r2-fr" data-open="weather"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 7 18z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></i><span><b>Billing now' + (wxl && !/Checking/.test(wxl) ? ": " + escapeHtml(wxl) : "") + '</b><small>Weather · Now ›</small></span></button>' +
-      '<button type="button" class="r2-fr" data-r2="fl-pickup"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.5 7-11.5a7 7 0 0 0-14 0C5 14.5 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.4" fill="currentColor"/></svg></i><span><b>Landed out?</b><small>Ask for a pickup in SOS ›</small></span></button>' +
-      '<button type="button" class="r2-fr" data-r2="fl-report"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Report what you see</b><small>Cloud base, wind at take-off ›</small></span></button></div>';
+      '<button type="button" class="r2-flr" data-open="weather"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 7 18z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></i><span><b>Billing now' + (wxl && !/Checking/.test(wxl) ? ": " + escapeHtml(wxl) : "") + '</b><small>Weather · Now ›</small></span></button>' +
+      '<button type="button" class="r2-flr" data-r2="fl-pickup"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.5 7-11.5a7 7 0 0 0-14 0C5 14.5 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.4" fill="currentColor"/></svg></i><span><b>Landed out?</b><small>Ask for a pickup in SOS ›</small></span></button>' +
+      '<button type="button" class="r2-flr" data-r2="fl-report"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Report what you see</b><small>Cloud base, wind at take-off ›</small></span></button></div>';
   }
   // no signal: the last rides we saw, kept on the phone (public names and times only), with Try again and the game
   var r2Offline = null, r2LastOk = null;
@@ -8237,6 +8294,7 @@ if (window.CW_FRAME) {
       '<div class="r2-offb"><button type="button" class="r2-eb" data-r2="retry">Try again</button><button type="button" class="r2-b2" data-r2="play">▶ Play while you wait</button></div></div>';
   }
   window.addEventListener("online", function () { if (r2Offline) fetchSessions(); });
+  window.addEventListener("offline", function () { if (!DEMO) fetchSessions(); });
   // the ride-full moment (sheet 66 · 2): the last dot pops, a soft green glow, one buzz; once
   var r2FullFx = null;
   function rideFullMoment(id) {
@@ -8530,9 +8588,9 @@ if (window.CW_FRAME) {
     $("r2Pick").innerHTML = html;
     var active = mp && pickups.filter(function (u) { return u.id === mp.id; })[0];
     if (active && !(myVisibleCab() && !myVisibleCab().c.hasLeft)) {
-      $("r2Mine").innerHTML = '<i class="r2-live"></i><span><b>Your pickup</b> · ' + (active.status === "coming" ? escapeHtml(active.helper_name) + " is coming" : "waiting") + '</span><u>Open ›</u>';
+      $("r2Mine").innerHTML = '<span><b>Your pickup</b><small>' + (active.status === "coming" ? escapeHtml(active.helper_name) + " is coming" : "waiting") + '</small></span>';
       $("r2Mine").hidden = false; $("r2Go").hidden = true;
-    }
+    } else if (!(myVisibleCab() && !myVisibleCab().c.hasLeft)) { $("r2Mine").hidden = true; $("r2Go").hidden = false; }
   }
   function openAskPickup() {
     var p = getProfile();
@@ -8601,7 +8659,7 @@ if (window.CW_FRAME) {
   }
   initSos();
   var _mineClick = $("r2Mine").onclick;
-  $("r2Mine").onclick = function () { if (!myVisibleCab() && myPickup()) { $("r2Pick").scrollIntoView({ behavior: "smooth", block: "center" }); return; } _mineClick(); };
+  $("r2Mine").onclick = function () { if (!myVisibleCab() && myPickup()) { if (currentTab !== "now") showTab("now"); $("r2Pick").scrollIntoView({ behavior: "smooth", block: "center" }); return; } _mineClick(); };
   fetchPickups();
 
   // ---------- 2.0 AROUND BIR ----------
@@ -8692,7 +8750,7 @@ if (window.CW_FRAME) {
     else if (ab.group) {
       if (ab.group === "med") html += '<div class="ab-sos">In an emergency, use <b>SOS</b> (rescue, hospital, ambulance) <button type="button" class="r2-link" data-ab="sos">Open ›</button></div>';
       if (ab.group === "vac") {
-        [["walk", "IN BIR · A WALK AWAY"], ["short", "SHORT TRIPS"], ["day", "DAY TRIPS · BY TAXI"]].forEach(function (r) {
+        [["walk", "In Bir, a walk away"], ["short", "Short trips"], ["day", "Day trips by taxi"]].forEach(function (r) {
           var part = list.filter(function (p) { return p[6] === r[0]; });
           if (part.length) html += '<div class="r2-h">' + r[1] + '</div>' + part.map(function (p) { return abRow(p, list.indexOf(p)); }).join("");
         });
@@ -8705,7 +8763,7 @@ if (window.CW_FRAME) {
         return '<button type="button" class="ab-g" data-ab="group" data-k="' + gr.k + '"><i style="--c:' + gr.c + '"></i><b>' + gr.t + '</b><span>' + gr.s + '</span><u>' + n + '</u></button>';
       }).join("") + '</div><button type="button" class="ab-g miss wide" data-open="feedback"><b>Missing a place?</b><span>Tell us in Feedback</span></button>' +
         '<div class="ab-gh"><b>Getting here and away</b><span>Buses to Delhi and beyond leave from Chaugan, by the landing. A taxi up to take-off is on the Ride tab.</span></div>' +
-        '<p class="ab-fine">Places from OpenStreetMap, checked by local pilots. Hours and numbers only where pilots have confirmed them.</p>';
+        '<p class="ab-fine">Places from OpenStreetMap, checked by local pilots. </p>';
     }
     $("abBody").innerHTML = html;
     $("abMapWrap").hidden = !(ab.map && ab.group && !ab.q);
@@ -8875,61 +8933,58 @@ if (window.CW_FRAME) {
     if (wx2Tab === "today") html = wxTodayHtml(i);
     if (wx2Tab === "later") html = wxLaterHtml();
     html += '<p class="wx2-fine">Forecasts can be wrong. <button type="button" class="r2-link" data-open="info:forecasts">How this works</button></p>' +
-      '<div class="wx2-apps"><a href="https://www.windy.com/' + WX2.sw.lat + '/' + WX2.sw.lon + '?' + WX2.sw.lat + ',' + WX2.sw.lon + ',12" target="_blank" rel="noopener"><i style="background:#8E44AD">≋</i>Windy</a>' +
-      '<a href="https://www.meteoblue.com/en/weather/week/32.057N76.744E" target="_blank" rel="noopener"><i style="background:#1F6FB8">◔</i>Meteoblue</a>' +
-      '<a href="https://thermal.kk7.ch/#' + WX2.sw.lat + ',' + WX2.sw.lon + ',13" target="_blank" rel="noopener"><i style="background:#D35400">◒</i>Thermals (kk7)</a></div>';
+      '<p class="wx2-fine">Also on <a href="https://www.windy.com/' + WX2.sw.lat + '/' + WX2.sw.lon + '?' + WX2.sw.lat + ',' + WX2.sw.lon + ',12" target="_blank" rel="noopener">Windy</a> · <a href="https://www.meteoblue.com/en/weather/week/32.057N76.744E" target="_blank" rel="noopener">Meteoblue</a> · <a href="https://thermal.kk7.ch/#' + WX2.sw.lat + ',' + WX2.sw.lon + ',13" target="_blank" rel="noopener">Thermals (kk7)</a></p>';
     $("wx2Body").innerHTML = html;
     sockFrame = 0;
     w2Chip();
   }
   function wxNowHtml(i, v) {
     var S = wx2[0], L = wx2[2], cb = cloudBase(i), above = Math.round((cb - WX2.sw.elev) / 100) * 100;
-    var chips = '<div class="w2-vd v-' + v.v + '">' + VWORD[v.v] + '</div><div class="w2-tl">Now · ' + clock(new Date()) + '</div>' +
-      '<div class="w2-cb">Cloud base ' + altStr(cb).replace(/^(\d)(\d{3})/, "$1,$2") + ' · ' + (above >= 0 ? altStr(above) + " above take-off" : "below take-off") + '</div>';
+    var chips = '<div class="w2-vd v-' + v.v + '">' + VWORD[v.v] + '</div><div class="w2-tl">Now · ' + clock(new Date()) + '</div>';
     var mg = modelGusts(i), spread = mg && (Math.max.apply(null, mg.map(function (x) { return x.g; })) - Math.min.apply(null, mg.map(function (x) { return x.g; }))) > 8;
     var gShow = mg ? Math.max(hv(S, "wind_gusts_10m", i), Math.max.apply(null, mg.map(function (x) { return x.g; }))) : hv(S, "wind_gusts_10m", i);
     var dS = hv(S, "wind_direction_10m", i), dL = hv(L, "wind_direction_10m", i);
     var out = w2Art(i, false, { chips: chips }) + '<p class="w2-say v-' + v.v + '">' + escapeHtml(verdictLine(v)) + '</p>';
     out += '<div class="w2-cards">' +
-      '<button type="button" class="w2-c" data-wxi="rel" data-v="' + v.rel + '"><small>TAKE-OFF · SW</small><b>from ' + dirName(dS) + ' · ' + Math.round(dS) + '°</b><span>' + windStr(hv(S, "wind_speed_10m", i)) + ', <em class="' + (spread ? "dis" : "") + '" data-wxi="gust">gusts ' + windNum(gShow) + '</em></span><span class="w2-rel">' + v.rel + (v.rel === "Tail wind" && v.relSE === "Head wind" ? " · head wind at the SE take-off" : "") + '</span></button>' +
-      '<div class="w2-c"><small>LANDING</small><b>from ' + dirName(dL) + ' · ' + Math.round(dL) + '°</b><span>' + windStr(hv(L, "wind_speed_10m", i)) + '</span><span class="w2-rel">Land facing ' + dirName(dL) + '</span></div>' +
-      '<div class="w2-c"><small>CLOUD BASE</small><b>' + altStr(cb).replace(/^(\d)(\d{3})/, "$1,$2") + '</b><span>' + (above >= 0 ? altStr(above) + " above take-off" : "below the take-off") + '</span></div></div>';
+      '<button type="button" class="w2-c" data-wxi="rel" data-v="' + v.rel + '"><small>Take-off (SW)</small><b>from ' + dirName(dS) + '</b><span>' + Math.round(dS) + '°, ' + windStr(hv(S, "wind_speed_10m", i)) + ', <em class="' + (spread ? "dis" : "") + '" data-wxi="gust">gusts ' + windNum(gShow) + '</em></span><span class="w2-rel">' + v.rel + (v.rel === "Tail wind" && v.relSE === "Head wind" ? " · head wind at the SE take-off" : "") + '</span></button>' +
+      '<div class="w2-c"><small>Landing</small><b>from ' + dirName(dL) + '</b><span>' + Math.round(dL) + '°, ' + windStr(hv(L, "wind_speed_10m", i)) + '</span><span class="w2-rel">Land facing ' + dirName(dL) + '</span></div>' +
+      '<div class="w2-c"><small>Cloud base</small><b>' + altStr(cb).replace(/^(\d)(\d{3})/, "$1,$2") + '</b><span>' + (above >= 0 ? altStr(above) + " above take-off" : "below the take-off") + '</span></div></div>';
     // the hours: the next two now, the rest until sunset on a tap
     var st = sunTimes(0), rows = [];
     for (var h = i + 1; h < S.hourly.time.length; h++) { var tt = new Date(S.hourly.time[h] + ":00+05:30"); if (tt > st.set && rows.length >= 2) break; rows.push(h); if (rows.length >= 9) break; }
     var shown = wx2Hours ? rows : rows.slice(0, 2);
-    out += '<div class="w2-hrs"><div class="w2-hh"><span></span><span>Sky</span><span>Rain</span><span>Thermals to</span></div>' + shown.map(function (h) {
+    out += '<div class="w2-hrs"><div class="w2-hh"><span></span><span>Sky</span><span>Rain</span><span>Thermals</span></div>' + shown.map(function (h) {
       var vv = verdictAt(h), sk = skyWord(hv(S, "weather_code", h), hv(S, "is_day", h));
       return '<div class="w2-hr"><span><b>' + clock(new Date(S.hourly.time[h] + ":00+05:30")) + '</b><em class="w2-vp v-' + vv.v + '">' + VWORD[vv.v] + '</em></span><span>' + sk[0] + ' ' + sk[1] + '</span><span>' + (hv(S, "precipitation_probability", h) || 0) + '%</span><span>' + altStr(Math.round((WX2.sw.elev + (hv(S, "boundary_layer_height", h) || 0)) / 100) * 100) + '</span></div>';
     }).join("") + (rows.length > 2 ? '<button type="button" class="w2-more" data-wxi="hours">' + (wx2Hours ? "Fewer hours ⌃" : "Next " + (rows.length - 2) + " hours, until sunset ⌄") + '</button>' : '') + '</div>';
     var w7 = hv(S, "wind_speed_700hPa", i), d7 = hv(S, "wind_direction_700hPa", i), bl = hv(S, "boundary_layer_height", i) || 0, storm = stormLevel(hv(S, "cape", i) || 0, hv(S, "lifted_index", i) == null ? 5 : hv(S, "lifted_index", i), hv(S, "weather_code", i));
-    out += '<div class="w2-small"><div class="w2-s"><small>HIGHER UP</small><b>Wind at 3,100 m: ' + (w7 != null ? windStr(w7) + " " + dirName(d7) : "—") + '</b></div>' +
-      '<div class="w2-s"><small>THERMALS</small><b>Reach about ' + altStr(Math.round((WX2.sw.elev + bl) / 100) * 100).replace(/^(\d)(\d{3})/, "$1,$2") + ' (sea level)</b></div>' +
-      '<div class="w2-s"><small>STORM RISK</small><b class="st-' + storm + '">' + storm + '</b></div>' +
-      '<button type="button" class="w2-s" data-wxi="sun"><small>' + (wx2SunFlip ? "SUNRISE" : "SUNSET") + ' ↻</small><b>' + clock(wx2SunFlip ? sunTimes(1).rise : st.set) + '</b></button></div>';
+    out += '<details class="w2-det"><summary>Higher up, thermals, storms, sunset</summary><div class="w2-small"><div class="w2-s"><small>Higher up</small><b>Wind at 3,100 m: ' + (w7 != null ? windStr(w7) + " " + dirName(d7) : "—") + '</b></div>' +
+      '<div class="w2-s"><small>Thermals</small><b>Reach about ' + altStr(Math.round((WX2.sw.elev + bl) / 100) * 100).replace(/^(\d)(\d{3})/, "$1,$2") + ' (sea level)</b></div>' +
+      '<div class="w2-s"><small>Storm risk</small><b class="st-' + storm + '">' + storm + '</b></div>' +
+      '<button type="button" class="w2-s" data-wxi="sun"><small>' + (wx2SunFlip ? "Sunrise" : "Sunset") + ' ↻</small><b>' + clock(wx2SunFlip ? sunTimes(1).rise : st.set) + '</b></button></div></details>';
     return out;
   }
   function wxTodayHtml(i) {
     var S = wx2[0], d0 = S.hourly.time[i].slice(0, 10), hrs = [];
     S.hourly.time.forEach(function (t, h) { if (t.slice(0, 10) === d0 && +t.slice(11, 13) >= 7 && +t.slice(11, 13) <= 17) hrs.push(h); });
     var vs = hrs.map(function (h) { return { h: h, v: verdictAt(h) }; }), goH = vs.filter(function (x) { return x.v.v === "go" && x.h >= i; });
-    var best = "", nowV = verdictAt(i);
+    var best = "", nowV = verdictAt(i), careH = vs.filter(function (x) { return x.v.v === "careful" && x.h >= i; });
     if (goH.length) { var a = goH[0].h, b = a; while (goH.some(function (x) { return x.h === b + 1; })) b++; best = clock(new Date(S.hourly.time[a] + ":00+05:30")) + " – " + clock(new Date(new Date(S.hourly.time[b] + ":00+05:30").getTime() + 3600000)); }
     var bar = '<div class="w2-bar">' + vs.map(function (x) { return '<i class="v-' + x.v.v + (x.h === i ? " now" : "") + '" title="' + S.hourly.time[x.h].slice(11, 16) + '"></i>'; }).join("") + '</div><div class="w2-barl">' + vs.filter(function (x, k) { return k % 2 === 0; }).map(function (x) { return '<span>' + (+S.hourly.time[x.h].slice(11, 13) % 12 || 12) + '</span>'; }).join("") + '</div>';
     var peak = function (k) { var m = -1, at = null; hrs.forEach(function (h) { var x = hv(S, k, h) || 0; if (x > m) { m = x; at = h; } }); return { v: m, at: at }; };
     var rain = peak("precipitation_probability"), gust = peak("wind_gusts_10m"), capeP = peak("cape");
     var stormFrom = null; hrs.forEach(function (h) { if (!stormFrom && stormLevel(hv(S, "cape", h) || 0, hv(S, "lifted_index", h) == null ? 5 : hv(S, "lifted_index", h), hv(S, "weather_code", h)) !== "Low") stormFrom = h; });
     var out = '<div class="w2-today"><div class="w2-tmap" id="wxRadar"><div class="map-loading">Loading the rain radar…</div></div>' +
-      '<div class="w2-vd v-' + nowV.v + ' sm">' + VWORD[nowV.v] + (goH.length && nowV.v === "go" ? " · till " + best.split(" – ")[1] : "") + '</div>' + bar + '</div>';
-    out += '<div class="w2-best"><small>BEST TIME TO FLY TODAY</small><b>' + (best || "No Go Fly hours left today") + '</b>' + (best ? '<span>' + escapeHtml(verdictLine(verdictAt(goH[goH.length - 1].h + 1 < S.hourly.time.length ? goH[goH.length - 1].h + 1 : goH[0].h)).replace(/^Flyable, but with /, "after that: ")) + '</span>' : '') + '</div>';
-    out += '<div class="w2-small"><div class="w2-s"><small>RAIN</small><b>' + rain.v + '%</b><span>' + (rain.at != null ? "at " + clock(new Date(S.hourly.time[rain.at] + ":00+05:30")) : "") + '</span></div>' +
-      '<div class="w2-s"><small>STORM RISK</small><b>' + (stormFrom ? "from " + clock(new Date(S.hourly.time[stormFrom] + ":00+05:30")) : "Low") + '</b></div>' +
-      '<div class="w2-s"><small>STRONGEST WIND</small><b>' + windNum(gust.v) + ' ' + windUnit() + '</b><span>gusts at the take-off</span></div></div>';
+      '<div class="w2-vd v-' + nowV.v + ' sm">' + VWORD[nowV.v] + (goH.length && nowV.v === "go" ? " · till " + best.split(" – ")[1] : "") + '</div>' + bar + '<div class="cb-key"><span><i class="v-go"></i>Go Fly</span><span><i class="v-careful"></i>Careful</span><span><i class="v-avoid"></i>Avoid</span><span><i class="v-night"></i>Dark</span></div></div>';
+    out += '<div class="w2-best"><small>Best time to fly today</small><b class="' + (best ? "" : "none") + '">' + (best || (careH.length ? "Careful hours only, till " + clock(new Date(new Date(S.hourly.time[careH[careH.length - 1].h] + ":00+05:30").getTime() + 3600000)) : "No flying hours left today")) + '</b>' + (best || careH.length ? '' : '<span>Tomorrow is under Later.</span>') + (best ? '<span>' + escapeHtml(verdictLine(verdictAt(goH[goH.length - 1].h + 1 < S.hourly.time.length ? goH[goH.length - 1].h + 1 : goH[0].h)).replace(/^Flyable, but with /, "after that: ")) + '</span>' : '') + '</div>';
+    out += '<div class="w2-small three"><div class="w2-s"><small>Rain</small><b>' + rain.v + '%</b><span>' + (rain.at != null ? "at " + clock(new Date(S.hourly.time[rain.at] + ":00+05:30")) : "") + '</span></div>' +
+      '<div class="w2-s"><small>Storm risk</small><b>' + (stormFrom ? "from " + clock(new Date(S.hourly.time[stormFrom] + ":00+05:30")) : "Low") + '</b></div>' +
+      '<div class="w2-s"><small>Top gust</small><b>' + windNum(gust.v) + ' ' + windUnit() + '</b><span>at take-off</span></div></div>';
     // cloud base through the day against the take-off and landing heights, with pilots' reports
     var W = 320, H = 150, minA = WX2.land.elev - 200, maxA = Math.max(WX2.sw.elev + 1500, Math.max.apply(null, hrs.map(cloudBase)) + 200);
     var X = function (k) { return 30 + k * (W - 40) / Math.max(1, hrs.length - 1); }, Y = function (a) { return H - 20 - (a - minA) / (maxA - minA) * (H - 30); };
     var line = hrs.map(function (h, k) { return (k ? "L" : "M") + X(k).toFixed(1) + " " + Y(cloudBase(h)).toFixed(1); }).join(" ");
-    out += '<div class="w2-cbc"><small>CLOUD BASE TODAY: WILL TAKE-OFF STAY CLEAR?</small><svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><path d="' + line + ' L' + X(hrs.length - 1) + ' 0 L30 0 Z" class="cb-cloud"/>' +
+    out += '<div class="w2-cbc"><small>Cloud base today</small><svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><path d="' + line + ' L' + X(hrs.length - 1) + ' 0 L30 0 Z" class="cb-cloud"/>' +
       '<path d="' + line + '" class="cb-line"/><line x1="30" x2="' + (W - 10) + '" y1="' + Y(WX2.sw.elev) + '" y2="' + Y(WX2.sw.elev) + '" class="cb-to"/><line x1="30" x2="' + (W - 10) + '" y1="' + Y(WX2.land.elev) + '" y2="' + Y(WX2.land.elev) + '" class="cb-ld"/>' +
       '<text x="2" y="' + (Y(WX2.sw.elev) + 4) + '">' + WX2.sw.elev + '</text><text x="2" y="' + (Y(WX2.land.elev) + 4) + '">' + WX2.land.elev + '</text>' +
       hrs.filter(function (h, k) { return k % 2 === 0; }).map(function (h) { var k = hrs.indexOf(h); return '<text x="' + (X(k) - 4) + '" y="' + (H - 4) + '">' + (+S.hourly.time[h].slice(11, 13) % 12 || 12) + '</text>'; }).join("") + '</svg>' +
@@ -8948,11 +9003,11 @@ if (window.CW_FRAME) {
     if (wxMap) { wxMap.remove(); wxMap = null; }
     $("wxRadar").innerHTML = "";
     wxMap = L.map("wxRadar", { zoomControl: false, attributionControl: true, dragging: true, minZoom: 8, maxZoom: 12 }).setView([32.05, 76.72], 10);
-    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}", { maxZoom: 13, attribution: "Relief © Esri" }).addTo(wxMap);
-    [[WX2.sw, "SW take-off"], [WX2.land, "Landing"]].forEach(function (p) { L.marker([p[0].lat, p[0].lon], { icon: L.divIcon({ className: "", html: '<div class="w2-pin">' + p[1] + '</div>', iconSize: [90, 20], iconAnchor: [6, 10] }) }).addTo(wxMap); });
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}", { maxZoom: 13, opacity: .8, attribution: "Relief © Esri" }).addTo(wxMap);
+    [[WX2.sw, "SW take-off"], [WX2.land, "Landing"]].forEach(function (p) { L.marker([p[0].lat, p[0].lon], { icon: L.divIcon({ className: "", html: '<div class="w2-pin' + (p[1] === "Landing" ? " l" : "") + '">' + p[1] + '</div>', iconSize: [90, 20], iconAnchor: [6, 10] }) }).addTo(wxMap); });
     try {
       var r = await (await fetch("https://api.rainviewer.com/public/weather-maps.json")).json(), f = r.radar && r.radar.past && r.radar.past[r.radar.past.length - 1];
-      if (f) L.tileLayer(r.host + f.path + "/256/{z}/{x}/{y}/2/1_1.png", { opacity: .7, maxNativeZoom: 7, attribution: "Radar © RainViewer" })   // RainViewer's free radar stops at zoom 7: shown enlarged.addTo(wxMap);
+      if (f) L.tileLayer(r.host + f.path + "/256/{z}/{x}/{y}/2/1_1.png", { opacity: .7, maxNativeZoom: 7, attribution: "Radar © RainViewer" }).addTo(wxMap);   // RainViewer's free radar stops at zoom 7: shown enlarged
     } catch (e) {}
   }
   function wxLaterHtml() {
@@ -9050,12 +9105,13 @@ if (window.CW_FRAME) {
   $("paAllow").onclick = async function () { closeSheet("pushAsk"); await pushTurnOn(); renderNotify(); };
   $("paLater").onclick = function () { closeSheet("pushAsk"); toast("You can turn them on any time in Settings → Notifications."); };
   // Settings → Notifications
-  var PUSH_KINDS = [["join", "Someone joins or leaves my ride"], ["time", "My ride's time moves, or it's called off"], ["soon", "10 minutes before my ride"], ["pickup", "My pickup: someone is coming"], ["need", "Someone needs a pickup", "Off unless you turn it on"], ["morning", "Morning sky", "On flyable days at 8:30 am: how Billing looks and how many are going up. Off unless you turn it on"]];
+  var PUSH_KINDS = [["join", "Someone joins or leaves my ride"], ["time", "My ride's time moves, or it's called off"], ["soon", "10 minutes before my ride"], ["pickup", "My pickup: someone is coming"], ["need", "Someone needs a pickup"], ["morning", "Morning sky", "Flyable days, 8:30 am"]];
   function pushPrefs() { var p = (loadStored("rideup_push", {}) || {}).prefs; return p || { join: true, time: true, soon: true, pickup: true, need: false, morning: false }; }
   function renderNotify() {
     var st = pushState(), pr = pushPrefs();
     $("ntState").innerHTML = st === "on" ? "Notifications are <b>on</b> on this phone." : st === "homescreen" ? "On iPhone, notifications work only when Ride Up is opened from your <b>Home Screen</b>." :
       st === "blocked" ? "Notifications are <b>blocked</b> for Ride Up in your phone's settings." : st === "unsupported" ? "This browser can't show notifications." : "Notifications are <b>off</b>.";
+    $("ntList").hidden = st !== "on";
     $("ntOn").hidden = st === "on" || st === "unsupported" || st === "blocked";
     $("ntOn").textContent = st === "homescreen" ? "How to add it to the Home Screen" : "Turn notifications on";
     $("ntList").innerHTML = PUSH_KINDS.map(function (k) { return '<label class="fp-t"><span>' + k[1] + (k[2] ? '<small>' + k[2] + '</small>' : '') + '</span><input type="checkbox" class="st-sw" data-k="' + k[0] + '"' + (pr[k[0]] ? " checked" : "") + (st === "on" ? "" : " disabled") + '></label>'; }).join("");
@@ -9236,8 +9292,7 @@ if (window.CW_FRAME) {
   // First open: the name, once (skippable). How it works now lives on the empty home screen (no timed pop-up).
   maybeWelcome();
 
-  // Home Screen: the first time, the "Add to your Home Screen" pop-up itself (after 25 s on Now with nothing open);
-  // after that only the quiet hint pill, at most once a day, 3 more times. Never again once Ride Up has been
+  // Home Screen: never a pop-up by itself, only the quiet hint pill, at most once a day, 4 times. Never again once Ride Up has been
   // opened from the Home Screen (that's the only time a web page can tell it's installed).
   (function () {
     var standalone = isStandalone();
@@ -9248,7 +9303,6 @@ if (window.CW_FRAME) {
     setTimeout(function () {
       if (!$("tab-now").classList.contains("active") || document.querySelector(".overlay:not(.hidden)")) return;
       saveStored("rideup_a2hs", { n: st.n + 1, day: todayStr() });
-      if (!st.n) { markUsed("install"); openSheet("installOverlay"); return; }
       var hint = $("a2hsHint");
       hint.hidden = false;
       hint.onclick = function () { hint.hidden = true; saveStored("rideup_a2hs", { n: 4, day: todayStr() }); openSheet("installOverlay"); };

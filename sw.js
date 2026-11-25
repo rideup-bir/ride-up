@@ -1,13 +1,15 @@
 // Ride Up 2.0 · notifications, and a small offline copy so the app (and the Bir Road game) still opens with no signal.
 // The page itself is always fetched fresh when there is a signal (network first); the copy is only used offline.
 // Pictures and fonts are served from the copy and refreshed in the background. Nothing from Supabase is ever kept here.
-var CACHE = "rideup-shell-v1";
+var CACHE = "rideup-shell-v2";
 var SHELL = ["/", "/manifest.webmanifest", "/icon-192.png", "/fonts/caveat-700.woff2",
   "/art/bg2-autumn-day.webp", "/art/road-strip.webp", "/art/car-taxi.webp", "/art/life-cow-walk.webp", "/art/life-walker-p.webp",
   "/art/glider-red.webp", "/art/glider-blue.webp", "/art/glider-yellow.webp"];
+// the database library (fixed version, checked by its fingerprint in the page): kept from the first visit
+var LIB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js";
 var LIBS = /^https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@/;
 self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return Promise.all(SHELL.map(function (u) { return c.add(u).catch(function () {}); })); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) { return Promise.all(SHELL.map(function (u) { return c.add(u).catch(function () {}); }).concat([c.add(new Request(LIB, { mode: "cors", credentials: "omit" })).catch(function () {})])); }));
   self.skipWaiting();
 });
 self.addEventListener("activate", function (e) {
