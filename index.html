@@ -2644,7 +2644,7 @@
         <article class="g-page" id="help-app" data-kw="ride tab home page painting list rides what is ride up going up search" data-shot="ride-home">
           <h3>The Ride Tab</h3>
           <ol><li>The rides going up from the Bir landing, soonest first. Tap one to open it.</li><li><b>＋ Going up?</b> in the bottom bar: pick your time, join someone, or start your own.</li><li>Tabs: <b>Ride · Weather · SOS</b>. More (Around Bir, Settings, Help) is under <b>⋮</b>.</li></ol>
-          <p>The painting is the Bir landing, live. <b>▶ Play</b> on it opens a small game.</p>
+          <p>The painting is the Bir landing, live.</p>
         </article>
         <article class="g-page" id="help-search" data-kw="search find time pilot name 930 tray quick times" data-shot="ride-search">
           <h3>Find a Ride</h3>
@@ -2679,10 +2679,6 @@
         <article class="g-page" id="help-usual" data-kw="usual time join one tap like last time quick join" data-shot="ride-usual">
           <h3>Your Usual Time</h3>
           <ol><li>After 3 rides, Ride Up knows the time you usually go up (worked out on this phone).</li><li>The ride nearest it gets a <b>Join</b> button right on its card, with your friends like last time.</li><li><b>＋ Going up?</b> starts at that time, and Start my own picks your last car and friends.</li></ol>
-        </article>
-        <article class="g-page" id="help-game" data-kw="game play bir road cows potholes offline no signal" data-shot="game">
-          <h3>Up the Bir Road</h3>
-          <ol><li>Tap <b>▶ Play</b> on the painting.</li><li>Tap to hop over cows and potholes; drive past pilots to pick them up.</li><li>Reach Billing at 2,400 m. It works with no signal too.</li></ol>
         </article>
         <article class="g-page" id="help-filter" data-kw="sort filter soonest latest most spots car spots i need clear" data-shot="ride-filter">
           <h3>Sort and Filter</h3>
@@ -6320,6 +6316,9 @@ if (window.CW_FRAME) {
   // review hook, off the live site like ?t=: ?cam=1800 (or ?cam=1800,1.6) opens full screen held on that spot of the painting
   var CAM_HOLD = !IS_LIVE && /[?&]cam=(\d{3,4})(?:,([\d.]+))?/.exec(location.search);
   if (CAM_HOLD) setTimeout(function () { openArtView(); cam.hold = +CAM_HOLD[1]; cam.s = +(CAM_HOLD[2] || 1); camApply(); }, 1500);
+  // the game is hidden while it is remade (28.11.2026); review hook off the live site: ?game shows Play again
+  window.RU_GAME = !IS_LIVE && /[?&]game(?:[=&]|$)/.test(location.search);
+  $("ruExpand").hidden = !window.RU_GAME;
   $("ruExpand").onclick = function (e) { e.stopPropagation(); openGame(); };   // 2.0: the game replaced the full-screen painting
   // Sideways only the full-screen painting (and Help & Guide) work: turning the phone on the home page opens the
   // painting, turning it upright again closes it (only when turning opened it). While a phone turns it reports its new
@@ -6328,7 +6327,7 @@ if (window.CW_FRAME) {
   function onTurn() {
     var art = document.body.classList.contains("art-view");
     if (SIDEWAYS.matches) {
-      if (!art && currentTab === "now" && !openOverlayIds().length && $("gameOv").hidden) { openGame(); artByTurn = true; }
+      if (window.RU_GAME && !art && currentTab === "now" && !openOverlayIds().length && $("gameOv").hidden) { openGame(); artByTurn = true; }
     } else if (artByTurn) {
       artByTurn = false;
       if (!$("gameOv").hidden) { closeGame(); return; }
@@ -8292,7 +8291,7 @@ if (window.CW_FRAME) {
   function offlineCardHtml() {
     if (!r2Offline) return "";
     return '<div class="r2-off"><b>No signal</b><span>' + (r2Offline.at ? "Showing rides as they were at " + clock(new Date(r2Offline.at)) + ". " : "") + 'Joining&nbsp;needs a&nbsp;signal.</span>' +
-      '<div class="r2-offb"><button type="button" class="r2-eb" data-r2="retry">Try again</button><button type="button" class="r2-b2" data-r2="play">▶ Play while you wait</button></div></div>';
+      '<div class="r2-offb"><button type="button" class="r2-eb" data-r2="retry">Try again</button>' + (window.RU_GAME ? '<button type="button" class="r2-b2" data-r2="play">▶ Play while you wait</button>' : '') + '</div></div>';
   }
   window.addEventListener("online", function () { if (r2Offline) fetchSessions(); });
   window.addEventListener("offline", function () { if (!DEMO) fetchSessions(); });
