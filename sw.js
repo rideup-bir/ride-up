@@ -1,4 +1,4 @@
-// Ride Up 2.0 · notifications, and a small offline copy so the app (and the Bir Road game) still opens with no signal.
+// Ride Up 2.0 · notifications, and a small offline copy so the app (and the Highway to Heaven game, once opened) still opens with no signal.
 // The page itself is always fetched fresh when there is a signal (network first); the copy is only used offline.
 // Pictures and fonts are served from the copy and refreshed in the background. Nothing from Supabase is ever kept here.
 var CACHE = "rideup-shell-v2";
@@ -28,8 +28,8 @@ self.addEventListener("fetch", function (e) {
     }).catch(function () { return caches.match("/"); }));
     return;
   }
-  // pictures, fonts, the icon, and the database library (a fixed version): the kept copy, refreshed in the background
-  var mine = u.origin === location.origin && /^\/(art|fonts)\/|^\/(icon-192\.png|manifest\.webmanifest)$/.test(u.pathname);
+  // pictures (the game's too), fonts, the icon, the game (game.js), and the database library (a fixed version): the kept copy, refreshed in the background
+  var mine = u.origin === location.origin && /^\/(art|fonts)\/|^\/(icon-192\.png|manifest\.webmanifest|game\.js)$/.test(u.pathname);
   if (mine || LIBS.test(r.url)) {
     e.respondWith(caches.open(CACHE).then(function (c) {
       return c.match(r).then(function (hit) {

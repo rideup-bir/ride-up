@@ -1028,7 +1028,7 @@
   @media (orientation: landscape) and (max-height: 520px) {
     .turn-upright { display: flex; position: fixed; inset: 0; z-index: 9999; background: var(--bg); color: var(--ink); align-items: center; justify-content: center; flex-direction: column; gap: 10px; font-size: 16px; font-weight: 600; text-align: center; padding: 24px; }
     .turn-upright span { font-size: 40px; }
-    /* ...except the full-screen painting, the Bir Road game and Help & Guide, which work sideways too */
+    /* ...except the full-screen painting, the game and Help & Guide, which work sideways too */
     body.art-view .turn-upright, body.game-on .turn-upright, body:has(#guideOverlay:not(.hidden)) .turn-upright { display: none !important; }
     body.art-view .stage { display: block; min-height: 0; }
   }
@@ -1051,22 +1051,9 @@
   .ru-gear svg, .pg-gear svg, .ru-slim svg { width: 20px; height: 20px; }
   .ru-wx { position: absolute; left: 12px; bottom: 12px; z-index: 3; max-width: calc(100% - 70px); background: rgba(11,20,26,.42); color: #fff; font-size: 12.5px; font-weight: 600; border-radius: 999px; padding: 5px 11px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ru-wx svg { width: 16px !important; height: 16px !important; vertical-align: -3px; margin-right: 5px; display: inline-block; }
-  /* Up the Bir Road (sheet 65) */
-  .game-ov { position: fixed; inset: 0; z-index: 90; background: #9cc3e6; touch-action: none; -webkit-user-select: none; user-select: none; }
+  /* Highway to Heaven (sheets 70-71): the overlay; game.js brings its own styles */
+  .game-ov { position: fixed; inset: 0; z-index: 90; background: #0f1a24; touch-action: none; -webkit-user-select: none; user-select: none; }
   .game-ov[hidden] { display: none !important; }
-  .game-ov canvas { position: absolute; inset: 0; display: block; }
-  .game-ov:not(.playing) .g-hud, .game-ov:not(.playing) .g-x { display: none; }
-  .g-hud { position: absolute; left: 12px; right: 56px; top: calc(12px + env(safe-area-inset-top, 0px)); display: flex; gap: 8px; align-items: flex-start; pointer-events: none; }
-  .g-alt { background: rgba(14,22,32,.74); color: #fff; border-radius: 12px; padding: 7px 10px; display: flex; flex-direction: column; gap: 4px; width: 200px; max-width: 60%; }
-  .g-alt b { font-size: 18px; color: #F3C77A; font-variant-numeric: tabular-nums; } .g-alt small { font-size: 10.5px; color: #dfe6ec; }
-  .g-alt i { height: 6px; border-radius: 6px; background: #5b6f86; display: block; overflow: hidden; } .g-alt em { display: block; height: 100%; width: 0; background: #3fd38f; }
-  .g-seat { background: rgba(14,22,32,.74); color: #fff; border-radius: 12px; padding: 0 12px; height: 56px; display: flex; align-items: center; font-weight: 800; font-size: 14px; white-space: nowrap; }
-  .g-x { position: absolute; right: 10px; top: calc(10px + env(safe-area-inset-top, 0px)); width: 40px; height: 40px; border-radius: 50%; background: rgba(14,22,32,.74); color: #fff; font-size: 17px; }
-  .g-card { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); width: min(340px, calc(100% - 32px)); background: rgba(18,24,33,.92); color: #F2EEE8; border-radius: 20px; padding: 18px 16px; display: flex; flex-direction: column; gap: 10px; text-align: center; }
-  .g-card[hidden] { display: none; }
-  .g-card > b { font-size: 22px; color: #F3C77A; } .g-card > span { font-size: 16px; line-height: 1.45; color: #eef2f5; } .g-card small { font-size: 15px; color: #dfe6ec; }
-  .game-ov .g-card .g-go { display: block; width: 100%; background: #21A67A; color: #fff; border: 0; border-radius: 999px; padding: 12px; font-weight: 800; font-size: 16px; min-height: 46px; }
-  .game-ov .g-card .g-back { display: block; width: 100%; background: rgba(255,255,255,.1); border: 0; border-radius: 999px; color: #eef2f5; font-size: 15px; font-weight: 700; padding: 10px; min-height: 46px; }
   body.game-on { overflow: hidden; }
   .ru-expand.play { width: auto; height: 30px; padding: 0 10px; font-size: 13px; font-weight: 800; border-radius: 999px; background: rgba(14,22,32,.62); text-shadow: none; }
   .ru-expand { position: absolute; right: 10px; bottom: 10px; z-index: 3; width: 34px; height: 34px; background: none; color: #fff; font-size: 20px; font-weight: 700; padding: 0; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
@@ -1972,7 +1959,7 @@
         <a class="ru-name" id="viewSpot" target="_blank" rel="noopener" aria-label="Landing Site, Bir: open in Google Maps">Landing Site - Bir</a>
         <button class="ru-gear" type="button" data-menu aria-label="More"><span aria-hidden="true">⋮</span></button>
         <button class="ru-wx" id="wxUnit" type="button" aria-label="Open the Weather page"><span id="wxLine">Checking the weather…</span></button>
-        <button class="ru-expand play" id="ruExpand" type="button" aria-label="Play Up the Bir Road">▶ Play</button>
+        <button class="ru-expand play" id="ruExpand" type="button" aria-label="Play Highway to Heaven">▶ Play</button>
         <div class="mood art-mood" id="moodLine"></div><button class="ru-artx" id="ruArtX" type="button" aria-label="Back" hidden>✕</button>
       </div>
       <div class="ru-slim" id="ruSlimBar"><span>Ride Up</span><button type="button" data-menu aria-label="More"><span aria-hidden="true">⋮</span></button></div>
@@ -2079,13 +2066,8 @@
   </nav>
 </div>
 
-<!-- Up the Bir Road (sheet 65): the game that replaced the full-screen painting -->
-<div class="game-ov" id="gameOv" hidden>
-  <canvas id="gameCv" aria-label="Up the Bir Road game: tap to hop"></canvas>
-  <div class="g-hud"><div class="g-alt"><b id="gAlt">1,400 m</b><i><em id="gAltBar"></em></i><small>Bir 1,400 · Billing 2,400</small></div><div class="g-seat" id="gSeat">🪂 1 / 4</div></div>
-  <button class="g-x" id="gX" type="button" aria-label="Close the game">✕</button>
-  <div class="g-card" id="gCard" hidden></div>
-</div>
+<!-- Highway to Heaven (sheets 70-71): game.js fills this when the game opens -->
+<div class="game-ov" id="gameOv" hidden></div>
 <!-- ＋ Going up? (2.0): the time first, then who is going then -->
 <div class="overlay hidden pop-ov" id="goSheet">
   <div class="pop go-pop" role="dialog" aria-labelledby="goTitle">
@@ -2832,7 +2814,7 @@
       <p>• <b>Sky reports</b> show your name. Your number goes with a report only so one number can't send more than 3 an hour; nobody sees it, and it's deleted within 2 hours.</p>
       <p>• <b>Everything else</b> — rides, names, ride notes, pickups and sky reports — is <b>deleted automatically a week after it's over</b>. While it's live, names, notes and a pickup's village are visible to anyone using Ride Up.</p>
       <p>• <b>Feedback</b> is kept so the team can read it, and only the team can see it. A name or number you add to it is removed after 90 days.</p>
-      <p>• <b>No cookies.</b> The only things kept on your device are your own name, number, friends' names, emergency info and settings, the rides and pickups you're part of, <b>Your season</b> (the rides you've shared: day, time, car and who was in them, which also gives your usual time), the last rides seen (for when there's no signal) and your best Bir Road game. None of it is sent to Ride Up. "Delete saved data" (Settings) clears it.</p>
+      <p>• <b>No cookies.</b> The only things kept on your device are your own name, number, friends' names, emergency info and settings, the rides and pickups you're part of, <b>Your season</b> (the rides you've shared: day, time, car and who was in them, which also gives your usual time), the last rides seen (for when there's no signal) and your best Highway to Heaven run. None of it is sent to Ride Up. "Delete saved data" (Settings) clears it.</p>
       <p>• <b>Morning sky</b> (only if you turn it on): at 8:30 am the server reads the forecast for Billing and, on a flyable day, sends one notification. It uses no location and nothing about you.</p>
       <p>• <b>Anonymous usage counts.</b> To see what's useful, the app notes things like "the map was opened" or "a ride was started", with the app's version, and a short note if something breaks. Never your name, number, location or anything that points to you or your device. These counts are deleted after six months.</p>
       <p>• <b>Want something deleted sooner?</b> Send a note through Settings → Feedback, or email us (Settings → Reach Out).</p>
@@ -2861,6 +2843,7 @@
       <p>• The paintings of the landing ground (dawn, day, golden hour and night), the people, animals, cars and stalls in the scenery, the Weather pictures (the Sightline view and the sunglasses) and the Origin Story picture were made with AI image tools (Google Gemini and OpenAI's ChatGPT), art-directed by the Ride Up team from photos taken at Bir.</p>
       <p>• Its hills are true to the real terrain: Copernicus GLO-30 elevation data, © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA. Buildings and roads placed from © OpenStreetMap contributors (ODbL).</p>
       <p>• Village names for pickups and the places in Around Bir © OpenStreetMap contributors (ODbL).</p>
+      <p>• Highway to Heaven, the game: the road's bends follow the real Bir–Billing road from © OpenStreetMap contributors (ODbL), its climb the same Copernicus GLO-30 elevation data. Its pictures (the valley, the hillside, the cars, cows, goats, pilots and roadside) were made with Google Gemini, art-directed for Ride Up; the horn is made by your phone.</p>
       <p>• Emergency and hospital numbers from the Billing Paragliding Association and the Kangra district website.</p>
       <p>• Handwriting on the Sightline picture: the Caveat font by Impallari Type, under the SIL Open Font License 1.1.</p>
       <p>• Designed and built together with Claude, an AI assistant by Anthropic, who drew the maps, mixed the paints and counted every cow's footstep.</p>
@@ -8303,160 +8286,33 @@ if (window.CW_FRAME) {
     setTimeout(function () { r2FullFx = null; renderSessions(); }, 1300);
   }
 
-  // ---------- 2.0 GAME: UP THE BIR ROAD (sheet 65, replaces the full-screen painting) ----------
-  // One thumb, like the offline dino game: drive the taxi from the landing (1,400 m) to Billing take-off (2,400 m).
-  // Tap to hop over cows and potholes; drive past pilots waiting with their wings to pick them up. Drawn with the
-  // painting and sprites the scene already has; the wheels turn and the cows walk (real frames). Works offline once
-  // Ride Up has been opened (sw.js keeps these files). Best run kept on this phone only (rideup_game_best).
-  var GM = null, G_IMG = {};
-  var G_ART = ["bg2-autumn-day", "road-strip", "car-taxi", "life-cow-walk", "life-walker-p"];
-  function gImg(n) { if (!G_IMG[n]) { var i = new Image(); i.src = "art/" + n + ".webp"; G_IMG[n] = i; } return G_IMG[n]; }
-  function gBest() { return loadStored("rideup_game_best", { alt: 0, pilots: 0 }) || { alt: 0, pilots: 0 }; }
+  // ---------- 2.0 GAME: HIGHWAY TO HEAVEN (sheets 70-71) ----------
+  // A lane runner up the real 15.6 km Bir -> Billing road, in your own car (the car of your ride, else the last one you
+  // picked). game.js and its art (art/game/) load only when the game opens; sw.js keeps them for no signal. Best run kept
+  // on this phone only (rideup_game_best). Hidden while it is reviewed: ?game off the live site shows Play.
+  var gameJs = null, GAME_V = "1";   // raise GAME_V when game.js changes, so phones fetch the new one
+  function gameCar() {
+    var c = (myCabSnapshot && myCabSnapshot.car) || loadStored("rideup_car", "") || "";
+    c = String(c).toUpperCase(); return ["ALTO", "BOLERO", "EECO"].indexOf(c) !== -1 ? c : c ? "OTHER" : "ALTO";
+  }
   function openGame() {
-    G_ART.forEach(gImg);
     $("gameOv").hidden = false; document.body.classList.add("game-on");
     if (!(history.state && history.state.game)) history.pushState({ game: 1 }, "");
-    GM = { state: "menu", round: 0 }; gResize(); gCard("start"); logEvent("game", "open");
-    cancelAnimationFrame(gRaf); gLast = 0; gRaf = requestAnimationFrame(gTick);
+    logEvent("game", "open");
+    gameJs = gameJs || new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "game.js?v=" + GAME_V; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+    gameJs.then(function () {
+      if ($("gameOv").hidden || !window.HTH) return;
+      window.HTH.open($("gameOv"), { car: gameCar(), onClose: function () { closeGame(); }, onEvent: function (e) { logEvent("game", e); },
+        best: function () { return loadStored("rideup_game_best", null); }, saveBest: function (v) { saveStored("rideup_game_best", v); } });
+    }, function () { gameJs = null; closeGame(); toast("The game needs a signal the first time you open it."); });
   }
   function closeGame(fromPop) {
     if ($("gameOv").hidden) return;
-    $("gameOv").hidden = true; document.body.classList.remove("game-on"); cancelAnimationFrame(gRaf); GM = null;
+    if (window.HTH) window.HTH.close();
+    $("gameOv").hidden = true; document.body.classList.remove("game-on");
     if (!fromPop && history.state && history.state.game) history.back();
   }
   window.addEventListener("popstate", function () { if (!$("gameOv").hidden) closeGame(true); });
-  var gRaf = 0, gLast = 0, gW = 0, gH = 0, gDpr = 1;
-  function gResize() {
-    var cv = $("gameCv"); gDpr = Math.min(2, window.devicePixelRatio || 1); gW = window.innerWidth; gH = window.innerHeight;
-    cv.width = Math.round(gW * gDpr); cv.height = Math.round(gH * gDpr); cv.style.width = gW + "px"; cv.style.height = gH + "px";
-  }
-  window.addEventListener("resize", function () { if (GM) gResize(); });
-  function gStart() {
-    var round = GM ? GM.round : 0, carW = Math.min(gW * 0.26, gH * 0.3), carH = carW * 154 / 320;
-    var base = carW * 2.3;
-    GM = { state: "play", round: round, carW: carW, carH: carH, ground: gH * 0.8, y: 0, vy: 0, dist: 0, D: base * 66, base: base,
-      obs: [], next: carW * 4, seats: 1, spared: 0, t: 0, wheel: 0, hitBy: null };
-    gCard(null); logEvent("game", "start");
-  }
-  function gJump() {
-    if (!GM) return;
-    if (GM.state !== "play") return;
-    if (GM.y > -1) GM.vy = -Math.sqrt(2 * gGrav() * GM.carH * 2.2);
-  }
-  function gGrav() { return gH * 1.6; }   // a long, floaty hop: about 0.7 s in the air
-  function gTick(ts) {
-    gRaf = requestAnimationFrame(gTick);
-    if (!GM) return;
-    var dt = gLast ? Math.min(0.05, (ts - gLast) / 1000) : 0; gLast = ts;
-    if (GM.state === "play") gStep(dt);
-    gDraw();
-  }
-  function gStep(dt) {
-    var g = GM, frac = Math.min(1, g.dist / g.D), v = g.base * (1 + 0.55 * frac) * (1 + 0.15 * g.round);
-    g.t += dt; g.dist += v * dt; g.wheel += v * dt / (g.carW * 0.078);
-    g.vy += gGrav() * dt; g.y = Math.min(0, g.y + g.vy * dt); if (g.y === 0) g.vy = 0;
-    // things on the road come towards the taxi
-    g.obs.forEach(function (o) { o.x -= (v - (o.k === "cow" ? g.carW * 0.25 : 0)) * dt; });
-    g.next -= v * dt;
-    if (g.next <= 0) {
-      var r = Math.random(), k = g.seats < 4 && r < 0.27 ? "pilot" : r < 0.65 ? "cow" : "hole";
-      g.obs.push({ k: k, x: gW + 20, hue: Math.floor(Math.random() * 360) });
-      g.next = g.carW * (3.4 + Math.random() * 3.2) * (1 + 0.3 * frac);
-    }
-    var cx = gW * 0.12, car = { l: cx + g.carW * 0.18, r: cx + g.carW * 0.86, b: g.ground + g.y };   // a forgiving hit box
-    g.obs = g.obs.filter(function (o) {
-      var w = o.k === "cow" ? g.carH * 1.0 : o.k === "pilot" ? g.carH * 0.68 : g.carW * 0.34;
-      if (o.x + w < -10) { if (o.k === "cow") g.spared++; return false; }
-      var over = car.r > o.x + w * 0.15 && car.l < o.x + w * 0.85;
-      if (!over) return true;
-      if (o.k === "pilot") { if (g.y > -g.carH * 0.3) { g.seats = Math.min(4, g.seats + 1); g.pop = { t: g.t, txt: "+1 pilot" }; return false; } return true; }
-      // a cow: hit if the taxi is lower than its back; a pothole: hit if the wheels are on the road
-      var hit = o.k === "cow" ? car.b > g.ground - g.carH * 0.9 : g.y > -3;
-      if (hit) { g.state = "over"; g.hitBy = o.k; gFinish(false); }
-      return true;
-    });
-    if (g.dist >= g.D && g.state === "play") { g.state = "won"; gFinish(true); }
-  }
-  function gAlt() { return GM && GM.D ? Math.round(1400 + 1000 * Math.min(1, GM.dist / GM.D)) : 1400; }
-  function gFinish(won) {
-    var alt = gAlt(), b = gBest(), better = alt > b.alt || (alt === b.alt && GM.seats - 1 > b.pilots);
-    if (better) saveStored("rideup_game_best", { alt: alt, pilots: GM.seats - 1 });
-    GM.better = better;
-    try { if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(won ? [20, 40, 20] : 60); } catch (e) {}
-    logEvent("game", won ? "won" : "over");
-    setTimeout(function () { if (GM) gCard(won ? "won" : "over"); }, won ? 300 : 500);
-  }
-  function gCard(kind) {
-    var c = $("gCard"), b = gBest(), html = "";
-    $("gameOv").classList.toggle("playing", !kind);
-    if (!kind) { c.hidden = true; return; }
-    if (kind === "start") html = '<b>Up the Bir Road</b><span>Drive the taxi from Bir (1,400 m) up to Billing (2,400 m). Tap to hop over cows and potholes. Drive past pilots to pick them up.</span>' +
-      '<button type="button" class="g-go" data-g="go">▶ Start</button><small>' + (b.alt ? 'Your best: ' + b.alt.toLocaleString("en-IN") + ' m · ' + b.pilots + ' ' + plural(b.pilots, "pilot", "pilots") : 'First run: reach 2,400 m with 3 pilots') + '</small>';
-    if (kind === "over") html = '<b>' + (GM.hitBy === "cow" ? "Oops, a cow!" : "Bump! A pothole") + '</b><span>You reached ' + gAlt().toLocaleString("en-IN") + ' m with ' + (GM.seats - 1) + ' ' + plural(GM.seats - 1, "pilot", "pilots") + ' on board.' + (GM.better ? " New best." : "") + '</span>' +
-      '<button type="button" class="g-go" data-g="go">▶ Again</button><small>Your best: ' + gBest().alt.toLocaleString("en-IN") + ' m</small>';
-    if (kind === "won") html = '<b>Billing take-off! 🎉</b><span>2,400 m · ' + (GM.seats - 1) + ' ' + plural(GM.seats - 1, "pilot", "pilots") + ' up · ' + GM.spared + ' ' + plural(GM.spared, "cow", "cows") + ' spared.</span>' +
-      '<button type="button" class="g-go" data-g="next">▶ Again</button><small>' + (GM.better ? "New best. " : "") + 'The road gets quicker each time.</small>';
-    c.innerHTML = html + '<button type="button" class="g-back" data-g="x">✕ Back to rides</button>'; c.hidden = false;
-  }
-  $("gCard").onclick = function (e) {
-    var b = e.target.closest("[data-g]"); if (!b) return; e.stopPropagation();
-    if (b.dataset.g === "go") gStart();
-    if (b.dataset.g === "next") { GM.round++; gStart(); }
-    if (b.dataset.g === "x") closeGame();
-  };
-  $("gX").onclick = function () { closeGame(); };
-  $("gameCv").addEventListener("pointerdown", function (e) { e.preventDefault(); if (GM && GM.state === "play") gJump(); });
-  document.addEventListener("keydown", function (e) {
-    if (!GM || $("gameOv").hidden) return;
-    if (e.key === " " || e.key === "ArrowUp") { e.preventDefault(); if (GM.state === "play") gJump(); else if (GM.state !== "play") gStart(); }
-    if (e.key === "Escape") closeGame();
-  });
-  document.addEventListener("visibilitychange", function () { gLast = 0; });
-  function gDraw() {
-    var cv = $("gameCv"), x = cv.getContext("2d"), g = GM; if (!g) return;
-    x.setTransform(gDpr, 0, 0, gDpr, 0, 0);
-    var ground = g.ground || gH * 0.8, bg = gImg("bg2-autumn-day"), road = gImg("road-strip");
-    x.fillStyle = "#9cc3e6"; x.fillRect(0, 0, gW, gH);
-    // the painting behind, drifting slowly as the road climbs
-    var rh = gH * 0.13, ry = ground - rh * 0.27, sx = 0, vw = 0, sc = 1;
-    if (bg.complete && bg.naturalWidth) {
-      var sh = ground + gH * 0.02; sc = sh / (bg.naturalHeight * 0.74); vw = gW / sc;
-      sx = Math.max(0, Math.min(bg.naturalWidth - vw, 900 + (g.dist || 0) * 0.05 / sc));
-      x.drawImage(bg, sx, 0, vw, bg.naturalHeight * 0.74, 0, 0, gW, sh);
-      // the field in front of the road: the painting's own foreground grass
-      x.drawImage(bg, sx, bg.naturalHeight * 0.8, vw, bg.naturalHeight * 0.2, 0, ry + rh * 0.6, gW, gH - ry - rh * 0.6);
-    }
-    // the road: the painted strip, repeated (its torn paper edges trimmed off)
-    if (road.complete && road.naturalWidth) {
-      var srcX = 40, srcW = road.naturalWidth - 80, srcH = road.naturalHeight * 0.86, rw = rh * srcW / road.naturalHeight, off = ((g.dist || 0) % rw);
-      for (var px = -off; px < gW; px += rw - 1) x.drawImage(road, srcX, 0, srcW, srcH, px, ry, rw, rh * 0.86);
-    }
-    if (g.state === "menu") return;
-    // cows, potholes, pilots
-    (g.obs || []).forEach(function (o) {
-      if (o.k === "hole") { x.fillStyle = "rgba(40,38,34,.85)"; x.beginPath(); x.ellipse(o.x + g.carW * 0.17, ground - 1, g.carW * 0.17, g.carH * 0.09, 0, 0, 7); x.fill(); return; }
-      if (o.k === "cow") {
-        var cow = gImg("life-cow-walk"), ch = g.carH * 0.95, fw = cow.naturalWidth / 6, f = Math.floor(g.t * 7 + o.hue) % 6;
-        if (cow.complete && fw) x.drawImage(cow, f * fw, 0, fw, cow.naturalHeight, o.x, ground - ch, ch * fw / cow.naturalHeight, ch);
-        return;
-      }
-      var pl = gImg("life-walker-p"), ph = g.carH * 1.12, pw = pl.naturalWidth / 6;
-      if (pl.complete && pw) { x.save(); x.filter = "hue-rotate(" + o.hue + "deg)"; x.drawImage(pl, 0, 0, pw, pl.naturalHeight, o.x, ground - ph, ph * pw / pl.naturalHeight, ph); x.restore(); }
-    });
-    // the taxi, its wheels turning
-    var car = gImg("car-taxi"), cx = gW * 0.12, cy = ground + (g.y || 0) - g.carH;
-    if (car.complete && car.naturalWidth) x.drawImage(car, cx, cy, g.carW, g.carH);
-    [0.135, 0.765].forEach(function (wx) {
-      var wcx = cx + g.carW * wx, wcy = cy + g.carH * 0.81, r = g.carW * 0.06;
-      x.strokeStyle = "rgba(50,50,50,.55)"; x.lineWidth = Math.max(1, g.carW / 110);
-      for (var k = 0; k < 3; k++) { var a = (g.wheel || 0) + k * 2.094; x.beginPath(); x.moveTo(wcx + Math.cos(a) * r * 0.25, wcy + Math.sin(a) * r * 0.25); x.lineTo(wcx + Math.cos(a) * r, wcy + Math.sin(a) * r); x.stroke(); }
-    });
-    if (g.pop && g.t - g.pop.t < 0.9) { x.fillStyle = "#fff"; x.font = "800 " + Math.round(g.carH * 0.38) + "px system-ui, sans-serif"; x.fillText(g.pop.txt, cx + g.carW * 0.2, cy - 8 - (g.t - g.pop.t) * 30); }
-    // the climb and the seats
-    var alt = gAlt();
-    $("gAlt").textContent = alt.toLocaleString("en-IN") + " m"; $("gAltBar").style.width = ((alt - 1400) / 10) + "%";
-    $("gSeat").textContent = "🪂 " + g.seats + " / 4";
-  }
 
   // ---------- 2.0 SOS ----------
   // Call first: Call 112 · Call Rescue. Then my location (GPS, read it out or send it), the radio, my emergency info (kept
