@@ -11,7 +11,13 @@
 
   var SIZE = { deodar: 2900, pine: 2600, bush: 620, stone: 240, mile: 330, chev: 560, flags: 2300, rocks: 430, hole: 150, cow: 560, cowlie: 400, goats: 470, shepherd: 640, fALTO: 720, fBOLERO: 800, fEECO: 800, pilota: 760, pilotb: 760 };
   var FILES = { valley: "art/game/valley.webp", wall: "art/game/hillside.webp", carALTO: "art/game/car-alto.webp", carBOLERO: "art/game/car-bolero.webp", carEECO: "art/game/car-eeco.webp", carOTHER: "art/game/car-tank.webp",
-    fALTO: "art/car-front-alto.webp", fBOLERO: "art/car-front-bolero.webp", fEECO: "art/car-front-eeco.webp" };
+    fALTO: "art/car-front-alto.webp", fBOLERO: "art/car-front-bolero.webp", fEECO: "art/car-front-eeco.webp",
+    gR: "art/glider-red.webp", gB: "art/glider-blue.webp", gY: "art/glider-yellow.webp", wLong: "art/wisp-long.webp", wPuff: "art/wisp-puff.webp", wThin: "art/wisp-thin.webp" };
+  // the sky is alive like the home painting: paragliders soaring over the valley and wisps of cloud on the wind
+  var SKY = [
+    { k: "wLong", y: .10, h: .05, v: 4, x: .1, a: .75 }, { k: "wPuff", y: .17, h: .06, v: 6, x: .7, a: .7 }, { k: "wThin", y: .06, h: .035, v: 3, x: .45, a: .65 },
+    { k: "gR", y: .15, h: .035, v: 9, x: .2, bob: 1 }, { k: "gB", y: .22, h: .027, v: 7, x: .62, bob: 1.6 }, { k: "gY", y: .11, h: .022, v: 11, x: .9, bob: .8 },
+    { k: "gB", y: .28, h: .02, v: 6, x: .38, bob: 2.1 }, { k: "gR", y: .32, h: .016, v: 8, x: .8, bob: 1.3 }];
   ["deodar", "pine", "bush", "stone", "mile", "chev", "rocks", "hole", "flags", "cow", "cowlie", "goats", "shepherd", "pilota", "pilotb"].forEach(function (k) { FILES[k] = "art/game/" + k + ".webp"; });
   var CARS = { ALTO: { n: "Alto", seats: 4, w: .62, turn: 1.15 }, BOLERO: { n: "Bolero", seats: 5, w: .70, turn: .95 }, EECO: { n: "Eeco", seats: 6, w: .66, turn: 1 }, OTHER: { n: "Tank", seats: 8, w: .78, turn: .85 } };
   var IMG = {}, FEET = {};   // FEET[car] = for each drawn frame, where its wheels touch the road (so the shadow follows the lean)
@@ -211,6 +217,12 @@
     var dh = H * .68, dw = dh * v.naturalWidth / v.naturalHeight, ox = -(((skyOff * .6) % (dw * 2) + dw * 2) % (dw * 2));
     for (var k = 0; k < 3; k++) { var x = ox + k * dw; cx.save(); if (k % 2) { cx.translate(x + dw, 0); cx.scale(-1, 1); cx.drawImage(v, 0, 0, dw, dh); } else cx.drawImage(v, x, 0, dw, dh); cx.restore(); }   // a mirrored copy so it loops
     cx.fillStyle = "#7f9d5e"; cx.fillRect(0, dh - 2, W, H);
+    var t = performance.now() / 1000;
+    SKY.forEach(function (o) {   // moves on its own (the wind) and a little with the road's bends (parallax)
+      if (!ok(o.k)) return; var im = IMG[o.k], h = o.h * H, w = h * im.naturalWidth / im.naturalHeight, span = W + w * 2;
+      var x = (((o.x * W + t * o.v * DPR + skyOff * (o.bob ? .35 : .2)) % span) + span) % span - w, y = o.y * H + (o.bob ? Math.sin(t / (2.4 + o.bob)) * h * .25 : 0);
+      cx.globalAlpha = o.a || 1; cx.drawImage(im, x, y, w, h); cx.globalAlpha = 1;
+    });
   }
   function sprite(k, X, Y, s, o) {
     var u = s * W / 2, im, h, w;

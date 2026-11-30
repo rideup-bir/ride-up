@@ -28,6 +28,7 @@ Third-party parts keep their own licences:
   - Map places and tiles: © OpenStreetMap contributors (ODbL); tiles by OSM France / HOT; Esri as backup;
     satellite view © Esri, Maxar, Earthstar Geographics.
   - Font: Caveat (fonts/caveat-700.woff2) by Impallari Type, SIL Open Font License 1.1 (https://openfontlicense.org).
+  - Font: Rajdhani (fonts/rajdhani-500/600/700.woff2) by Indian Type Foundry, SIL Open Font License 1.1.
   - The game's road (game.js): bends from © OpenStreetMap contributors (ODbL), heights from the Copernicus data below.
   - Terrain: Copernicus GLO-30 elevation data, © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH
     2014-2018, provided under COPERNICUS by the European Union and ESA.

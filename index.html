@@ -10,6 +10,18 @@
   window.CW_FRAME = window.self === window.top && !/[?&]full\b/.test(location.search) &&
     window.matchMedia("(min-width: 700px) and (min-height: 600px)").matches;
   if (window.CW_FRAME) document.documentElement.className += " cw-framed";
+  // The look (Sheets 72-74): "Vario", like a pilot's flight instrument. The earlier look stays as a fallback: on a
+  // test copy (never the live site), ?look=classic switches back and this phone remembers it; ?look=vario returns.
+  (function () {
+    var live = location.hostname === "rideup.pages.dev", q = location.search, k = null;
+    try {
+      if (!live && /[?&]look=classic\b/.test(q)) localStorage.setItem("rideup_look", "classic");
+      if (/[?&]look=vario\b/.test(q)) localStorage.removeItem("rideup_look");
+      k = localStorage.getItem("rideup_look");
+    } catch (e) {}
+    window.RU_VARIO = live || k !== "classic";
+    if (window.RU_VARIO) document.documentElement.className += " vario";
+  })();
 </script>
 <style>
   html.cw-framed body > :not(.phone-stage) { display: none !important; }
@@ -991,8 +1003,8 @@
   .flash { animation: flash 9s linear infinite; }
   @keyframes flash { 0%, 91%, 94%, 100% { opacity: 0; } 92% { opacity: 0.55; } 93% { opacity: 0.1; } 93.5% { opacity: 0.4; } }
 
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
+  @media (prefers-reduced-motion: reduce) {   /* the painting is the exception: its life always moves (user, 30.11.2026) */
+    :not(#stageScene, #stageScene *), :not(#stageScene, #stageScene *)::before, :not(#stageScene, #stageScene *)::after { animation: none !important; transition: none !important; }
   }
 
   /* ---------- Wide screens and phones on their side ---------- */
@@ -1945,6 +1957,162 @@
   .rp-friends { align-items: center; } .rp-friends button { border: 1px solid var(--line); border-radius: 999px; } .rp-friends button.on { background: var(--green-bg); border-color: transparent; }
   #fpSort { display: grid; grid-template-columns: 1fr 1fr; } #fpSort button { font-size: 14px; border: 0; border-left: 0; border-radius: 0; } #fpSort button:nth-child(even) { border-left: 1px solid var(--line); } #fpSort button:nth-child(n+3) { border-top: 1px solid var(--line); }
   .ss-tiles[hidden], .ss-farerow[hidden] { display: none; } .r2-time span, .r2-rw { font-size: 13px; }
+
+  /* ===== Vario (Sheets 72-74, approved 30.11.2026): black on white boxes, big Rajdhani digits, windsock orange only for
+     the one main action; white on black in dark mode. Everything sits under html.vario, so the earlier look is a fallback. */
+  @font-face { font-family: "RU Data"; src: url(fonts/rajdhani-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "RU Data"; src: url(fonts/rajdhani-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "RU Data"; src: url(fonts/rajdhani-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+  html.vario { --v-bg: #F6F6F3; --v-card: #FFFFFF; --v-ink: #0C0D0E; --v-soft: #4A4F55; --v-box: #0C0D0E; --v-hair: #C9CCCF; --v-cta: #F26B1D; --v-on-cta: #111111; --v-go: #0E7A45; --v-go-bg: #E3F1E8; --v-data: "RU Data", -apple-system, "Segoe UI", sans-serif;
+    --bg: var(--v-bg) !important; --card: var(--v-card) !important; --ink: var(--v-ink) !important; --ink-soft: var(--v-soft) !important; --line: var(--v-hair) !important; --cta: var(--v-cta) !important; --on-cta: var(--v-on-cta) !important; --green-ink: var(--v-go) !important; --green-bg: var(--v-go-bg) !important; --surface: #ECEDEA !important; }
+  html.vario[data-mode="dark"] { --v-bg: #0C0D0E; --v-card: #15171A; --v-ink: #F2F3F4; --v-soft: #B4BAC0; --v-box: #8A929B; --v-hair: #3A3F45; --v-cta: #FF7A2E; --v-on-cta: #111111; --v-go: #4FD18B; --v-go-bg: #123322; --surface: #1F2226 !important; }
+  html.vario body { background: var(--v-bg); }
+  /* the painting reaches down behind Today, Tomorrow, search and sort */
+  html.vario #stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--v-box); z-index: 3; }
+  html.vario #stage .ru-wx { top: 40px; bottom: auto; left: 10px; }
+  html.vario #r2Chips { order: -1; position: relative; z-index: 5; margin-top: -68px; margin-bottom: 14px; padding: 0 2px; }   /* first, so the search box opens below it */
+  html.vario #r2Chips button { box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+  html.vario .r2-chips button { border: 2px solid var(--v-box); border-radius: 6px; background: var(--v-card); color: var(--v-ink); font: 700 15px var(--v-data); letter-spacing: .06em; text-transform: uppercase; min-height: 44px; }
+  html.vario .r2-chips button.on { background: var(--v-ink); color: var(--v-bg); border-color: var(--v-ink); }
+  html.vario .r2-chips button.ic { width: 44px; padding: 0; display: inline-grid; place-items: center; }
+  /* rides: boxed rows with big digits */
+  html.vario .r2c, html.vario .r2c.mine, html.vario .r2c.qj { background: var(--v-card); border: 2px solid var(--v-box); border-radius: 6px; box-shadow: none; }
+  html.vario .r2c.mine { border-width: 3px; border-color: var(--v-go); }
+  html.vario .r2-top { grid-template-columns: 116px 1fr; }
+  html.vario .r2-time b { font: 700 34px/1 var(--v-data); color: var(--v-ink); letter-spacing: -.01em; }
+  html.vario .r2-time span { font: 600 13px var(--v-data); letter-spacing: .06em; text-transform: uppercase; color: var(--v-soft); }
+  html.vario .r2-l1 { color: var(--v-ink); } html.vario .r2-l1 b { color: var(--v-go); }
+  html.vario .r2d { border-radius: 2px; } html.vario .r2-av { border-radius: 6px; }
+  html.vario .r2-h { font: 700 13px var(--v-data); letter-spacing: .08em; color: var(--v-soft); }
+  html.vario .r2-go2, html.vario .r2-start, html.vario .r2-eb, html.vario .submit-btn, html.vario .r2-qj, html.vario .go-r button { background: var(--v-cta); color: var(--v-on-cta); border-radius: 6px; font: 700 19px var(--v-data); letter-spacing: .05em; text-transform: uppercase; }
+  html.vario .r2-b, html.vario .r2-chipset button, html.vario .r2-qa button { border: 2px solid var(--v-box); border-radius: 6px; color: var(--v-ink); }
+  html.vario .r2-chipset button.on { background: var(--v-ink); color: var(--v-bg); border-color: var(--v-ink); }
+  html.vario .r2-in { border: 2px solid var(--v-box); border-radius: 6px; background: var(--v-card); }
+  html.vario .r2-emp { background: var(--v-card); border: 2px solid var(--v-box); border-radius: 6px; padding: 22px 16px; }
+  html.vario .r2-emp b { font: 700 22px var(--v-data); letter-spacing: .04em; text-transform: uppercase; }
+  /* your ride's note chat stays a chat: messages with name and time, yours on the right */
+  html.vario .r2-notes { background: none; padding: 0; gap: 8px; }
+  html.vario .r2-n { background: var(--v-card); border: 2px solid var(--v-box); border-radius: 6px; padding: 6px 9px; max-width: 82%; align-self: flex-start; }
+  html.vario .r2-n.me { align-self: flex-end; background: var(--v-go-bg); }
+  html.vario .r2-send { background: var(--v-cta); color: var(--v-on-cta); border-radius: 6px; font: 700 17px var(--v-data); text-transform: uppercase; }
+  /* the result before joining (idea 3) */
+  .r2-res { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: center; border: 2px solid var(--v-box, var(--line)); border-radius: 6px; padding: 8px 10px; background: var(--v-bg, var(--surface)); }
+  .r2-res > b { font: 700 30px/1 var(--v-data, inherit); grid-row: span 2; color: var(--v-ink, var(--ink)); }
+  .r2-res span { font-size: 14px; color: var(--v-ink, var(--ink)); } .r2-res span b { font: 700 18px var(--v-data, inherit); } .r2-res small { font-size: 12.5px; color: var(--v-soft, var(--ink-soft)); line-height: 1.35; }
+  /* the bottom bar and pages */
+  html.vario .tabbar { background: #0C0D0E; border-top: 0; }
+  html.vario[data-mode="dark"] .tabbar { border-top: 1px solid #2A2E33; }
+  html.vario .tab-btn { color: #9CA3AA; } html.vario .tab-btn.active, html.vario .tab-btn.tab-sos.active { color: #FFFFFF; }
+  html.vario .tab-btn.active svg .cut { stroke: #0C0D0E; }
+  html.vario .r2-gobtn { background: var(--v-cta); color: var(--v-on-cta); border-radius: 6px; font: 700 20px var(--v-data); letter-spacing: .05em; text-transform: uppercase; }
+  html.vario .r2-minebar { border-radius: 6px; }
+  html.vario .pg-head { background: var(--v-bg); border-bottom: 3px solid var(--v-box); }
+  html.vario .pg-head h1 { font: 700 26px var(--v-data); letter-spacing: .06em; text-transform: uppercase; }
+  html.vario .r2-seg { background: none; gap: 6px; }
+  html.vario .r2-seg button { border: 2px solid var(--v-box); border-radius: 6px; background: var(--v-card); color: var(--v-ink); font: 700 15px var(--v-data); letter-spacing: .06em; text-transform: uppercase; }
+  html.vario .r2-seg button.on { background: var(--v-ink); color: var(--v-bg); }
+  /* Weather: boxed fields, big digits */
+  html.vario .w2-art { border-radius: 6px; border: 2px solid var(--v-box); }
+  html.vario .w2-vd { border-radius: 4px; font: 700 17px var(--v-data); text-transform: uppercase; letter-spacing: .05em; }
+  html.vario .w2-c, html.vario .w2-hrs, html.vario .w2-s, html.vario .w2-best, html.vario .w2-cbc { background: var(--v-card); border: 2px solid var(--v-box); border-radius: 6px; }
+  html.vario .w2-c b, html.vario .w2-c strong { font-family: var(--v-data); font-size: 22px; }
+  html.vario .w2-say { color: var(--v-ink) !important; }
+  /* pop-ups */
+  html.vario .pop { border-radius: 10px; border: 2px solid var(--v-box); }
+  html.vario .pop-t, html.vario .sheet h2 { font: 700 24px var(--v-data); letter-spacing: .01em; }
+  /* Going up?: swipe the time, the live answer underneath (idea 1) */
+  .go-strip { display: none; }
+  html.vario #goSheet .tw { display: none; }
+  html.vario .go-strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border: 2px solid var(--v-box); border-radius: 6px; background: var(--v-card); padding: 12px 0 18px; position: relative; -webkit-overflow-scrolling: touch; }
+  html.vario .go-strip::-webkit-scrollbar { display: none; }
+  html.vario .go-strip button { flex: 0 0 25%; scroll-snap-align: center; background: none; border: 0; color: var(--v-soft); font: 600 18px var(--v-data); min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0; }
+  html.vario .go-strip button.on { color: var(--v-ink); font: 700 42px/1 var(--v-data); }
+  html.vario .go-strip button small { font: 700 11px var(--v-data); letter-spacing: .08em; text-transform: uppercase; }
+  html.vario .go-strip button.u { color: var(--v-go); }
+  html.vario .go-strip button.on.u { color: var(--v-ink); }
+  html.vario .go-strip .go-pad { flex: 0 0 37.5%; pointer-events: none; }
+  html.vario .go-ticks { height: 8px; margin-top: -10px; position: relative; background: repeating-linear-gradient(90deg, var(--v-box) 0 2px, transparent 2px 13px); border-radius: 0 0 6px 6px; pointer-events: none; }
+  .go-hint, .go-live { display: none; }
+  html.vario .go-hint { display: block; font-size: 12.5px; color: var(--v-soft); text-align: center; margin: 6px 0 0; }
+  html.vario .go-live { display: block; border-left: 4px solid var(--v-go); padding: 4px 10px; font-size: 15px; color: var(--v-ink); margin: 6px 0 2px; }
+  html.vario .go-live b { color: var(--v-go); }
+  html.vario #goList .r2-h { display: none; }
+  html.vario .go-r { border: 2px solid var(--v-box); border-radius: 6px; } html.vario .go-r b { font-family: var(--v-data); font-size: 22px; }
+  html.vario .go-usual { display: none; }
+  /* the game invite when nobody is going (and in No signal) */
+  .r2-game { display: flex; align-items: center; gap: 10px; width: 100%; border: 2px dashed var(--v-box, var(--line)); border-radius: 6px; padding: 10px 12px; background: var(--v-card, var(--card)); color: var(--v-ink, var(--ink)); text-align: left; min-height: 56px; margin-top: 10px; }
+  .r2-game b { font: 700 17px var(--v-data, inherit); text-transform: uppercase; letter-spacing: .04em; display: block; } .r2-game span { font-size: 13px; color: var(--v-soft, var(--ink-soft)); }
+  .r2-game i { font-style: normal; margin-left: auto; font: 700 16px var(--v-data, inherit); color: var(--v-cta, var(--green-ink)); white-space: nowrap; }
+
+  /* review fixes (fresh-eyes judges, 30.11.2026) */
+  html.vario .r2d { width: 18px; height: 18px; } html.vario .r2d.empty { border: 1.5px solid var(--v-soft); }
+  html.vario .r2-dots { gap: 5px; }
+  html.vario .r2-time span { font: 600 14px var(--v-data); letter-spacing: .01em; text-transform: none; color: var(--v-soft); }
+  html.vario .r2-av { border-radius: 50%; }
+  html.vario .r2c.open { border-width: 3px; }
+  html.vario .r2-p small, html.vario .r2-fr span { color: var(--v-soft); font-size: 13px; }
+  html.vario .r2-chipset button { min-height: 44px; padding: 0 16px; }
+  html.vario .r2-chipset button.on { background: var(--v-go-bg); color: var(--v-go); border-color: var(--v-go); }
+  html.vario .r2-as .r2-link { min-height: 44px; padding: 0 10px; display: inline-flex; align-items: center; }
+  html.vario .r2-res { border: 0; background: var(--v-go-bg); grid-template-columns: auto 1fr; padding: 10px 12px; }
+  html.vario .r2-res > b { font-size: 36px; }
+  html.vario .r2-res span { font-size: 15px; } html.vario .r2-res span b { font-size: 22px; } html.vario .r2-res small { font-size: 13px; color: var(--v-ink); opacity: .8; }
+  html.vario .r2-emp { border: 0; background: none; padding: 26px 12px 8px; }
+  html.vario .r2-game { min-height: 60px; } html.vario .r2-game i { color: #C2410C; }
+  html.vario[data-mode="dark"] .r2-game i { color: #FF9A5C; }
+  html.vario .go-strip { -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+    background-image: repeating-linear-gradient(90deg, var(--v-box) 0 2px, transparent 2px 13px); background-size: 100% 7px; background-repeat: repeat-x; background-position: 0 100%; background-attachment: local; }
+  html.vario .go-ticks { display: none; }
+  html.vario .go-r .go-j, html.vario .go-r button { background: var(--v-card); color: var(--v-ink); border: 2px solid var(--v-box); min-height: 44px; }
+  html.vario .go-live { border-left: 0; padding: 4px 2px; font-size: 16px; }
+  html.vario .go-hint { font-size: 13.5px; color: var(--v-soft); }
+  html.vario .pop-x { width: 44px; height: 44px; top: 4px; right: 4px; }
+  html.vario .pg-head .pg-gear { width: 44px; height: 44px; } html.vario .hq { position: relative; } html.vario .hq::before { content: ""; position: absolute; inset: -9px; }
+  html.vario .w2-c b { font-size: 19px; white-space: nowrap; } html.vario .w2-rel { white-space: normal; }
+  html.vario .w2-cards { align-items: stretch; }
+
+  /* review round 2 fixes: back to the drawing where the judges disagreed (Sheet 74 wins) */
+  html.vario .r2d.empty { border: 1.5px dashed var(--v-soft); background: none; }
+  html.vario .r2-time span { font: 700 13px var(--v-data); letter-spacing: .07em; text-transform: uppercase; color: var(--v-ink); opacity: .72; }
+  html.vario .r2-l1 { font-size: 15px; }
+  html.vario .r2-emp { border: 2px solid var(--v-box); background: var(--v-card); padding: 20px 14px; }
+  html.vario .r2-game { border-width: 1.5px; }
+  .go-sw { display: contents; }
+  html.vario .go-sw { display: block; border: 2px solid var(--v-box); border-radius: 6px; background: var(--v-card); overflow: hidden; }
+  html.vario .go-strip { border: 0; border-radius: 0; background-color: transparent; }
+  html.vario .go-strip button { flex-basis: 20%; }
+  html.vario .go-strip .go-pad { flex-basis: 40%; }
+  html.vario .go-strip button small { visibility: hidden; }
+  html.vario .go-strip button.on small, html.vario .go-strip button.u small { visibility: visible; }
+  html.vario .go-strip { -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.25), #000 22%, #000 78%, rgba(0,0,0,.25)); mask-image: linear-gradient(90deg, rgba(0,0,0,.25), #000 22%, #000 78%, rgba(0,0,0,.25)); }
+  html.vario .go-live { border-left: 4px solid var(--v-go); padding: 4px 10px; }
+  html.vario .go-live:not(:has(b)) { border-left-color: var(--v-soft); }
+  html.vario .pop-x { font-size: 22px; color: var(--v-ink); }
+  html.vario .r2-res { border: 2px solid var(--v-box); background: var(--v-bg); }
+  html.vario .r2-as .r2-link { border: 2px solid var(--v-box); border-radius: 6px; text-decoration: none; color: var(--v-ink); font-weight: 700; margin-left: 6px; }
+  html.vario .r2-car, html.vario .r2-p small, html.vario .r2-fr span { font-size: 14px; color: var(--v-ink); opacity: .78; }
+  html.vario .w2-c span { font-size: 13.5px; color: var(--v-ink); opacity: .8; } html.vario .w2-rel { white-space: nowrap; }
+  html.vario .w2-vp { font-size: 12px; padding: 3px 8px; }
+  html.vario .w2-hr { font-size: 14px; }
+  html.vario .w2-c small { white-space: nowrap; font-size: 12px; }
+
+  /* review round 3 fixes (last round) */
+  html.vario .r2-time span { opacity: .85; font-size: 13px; }
+  html.vario .r2d { width: 20px; height: 20px; } html.vario .r2d.empty { border: 2px dashed var(--v-soft); }
+  html.vario #stage::after { background: #0C0D0E; }
+  html.vario .r2-game { border: 2px dashed var(--v-box); } html.vario .r2-game i { font-size: 18px; }
+  html.vario .r2-emp[data-r2] { cursor: pointer; } html.vario .r2-emp[data-r2]:active { transform: scale(.99); }
+  html.vario .go-sw { position: relative; } html.vario .go-sw::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 3px; height: 14px; margin-left: -1.5px; background: var(--v-cta); pointer-events: none; }
+  html.vario .go-strip button:not(.on) { font-weight: 500; color: var(--v-soft); }
+  html.vario .go-strip button.u:not(.on) { color: var(--v-go); }
+  html.vario .go-strip button small { font-size: 12px; }
+  html.vario .overlay.pop-ov { background: rgba(8, 10, 12, .62) !important; }
+  html.vario .r2-res span { font-size: 15px; line-height: 1.35; }
+  html.vario .r2-as .r2-link { border: 0; text-decoration: underline; text-underline-offset: 3px; color: var(--v-go); margin-left: 0; }
+  html.vario .r2-go2, html.vario .submit-btn, html.vario .r2-gobtn, html.vario .r2-start, html.vario .r2-eb { color: #111111; }
+  html.vario body:has(#tab-now.active .r2c.open) .r2-gobtn { background: var(--v-card); color: var(--v-ink); box-shadow: inset 0 0 0 2px var(--v-box); }
+  html.vario .wx2-seg button { min-height: 44px; }
+  html.vario .wx2 { padding-bottom: 120px; }
 </style>
 </head>
 <body data-tab="now">
@@ -2075,6 +2243,9 @@
     <h2 class="pop-t" id="goTitle">When are you going up?</h2>
     <div class="r2-seg" id="goDays"></div>
     <input id="goTime" type="time" aria-label="Going up at">
+    <div class="go-sw"><div class="go-strip" id="goStrip" aria-label="Going up at: swipe to change the time"></div></div>
+    <p class="go-hint">Swipe to change the time</p>
+    <div class="go-live" id="goLive" aria-live="polite"></div>
     <p class="go-usual" id="goUsual" hidden></p>
     <div id="goList"></div>
     <button class="submit-btn" id="goStart" type="button">＋ Start my own</button>
@@ -2632,9 +2803,13 @@
           <h3>Find a Ride</h3>
           <ol><li>Tap the magnifying glass. Quick times show how many rides go around then.</li><li>Type a time any way (930, 9.30, 10am): you see the rides 45 min either side.</li><li>Type letters to find a pilot's rides. ✕ clears the search.</li></ol>
         </article>
-        <article class="g-page" id="help-going" data-kw="going up time wheel start my own join near time" data-shot="ride-going">
+        <article class="g-page" id="help-going" data-kw="going up time wheel swipe start my own join near time usual" data-shot="ride-going">
           <h3>＋ Going Up?</h3>
-          <ol><li>Tap <b>＋ Going up?</b> and turn the wheel to your time (today or tomorrow).</li><li>Rides around that time show under it: tap <b>Join</b>.</li><li>Nobody then? <b>Start my own</b>: the time is already set.</li></ol>
+          <ol><li>Tap <b>＋ Going up?</b> and pick your time: swipe along the times (today or tomorrow). Your usual time is marked.</li><li>Rides around that time show under it: tap <b>Join</b>.</li><li>Nobody then? <b>Start my own</b>: the time is already set.</li></ol>
+        </article>
+        <article class="g-page" id="help-game" data-kw="game play highway to heaven billing road hairpin cows offline no signal waiting" data-shot="game">
+          <h3>Highway to Heaven</h3>
+          <ol><li>When nobody is going up, or there's no signal, tap <b>Waiting? Highway to Heaven</b>.</li><li>Swipe left or right to change lanes, up to hop a pothole; at a hairpin, swipe the way the sign points. Pick up the pilots who wave.</li><li>It's the real road to Billing: 15.6 km and 13 hairpins. After one visit it works with no signal.</li></ol>
         </article>
         <article class="g-page" id="help-start" data-kw="start a ride taxi alto bolero eeco other seats friends time car" data-shot="ride-start">
           <h3>Start a Ride</h3>
@@ -2846,6 +3021,7 @@
       <p>• Highway to Heaven, the game: the road's bends follow the real Bir–Billing road from © OpenStreetMap contributors (ODbL), its climb the same Copernicus GLO-30 elevation data. Its pictures (the valley, the hillside, the cars, cows, goats, pilots and roadside) were made with Google Gemini, art-directed for Ride Up; the horn is made by your phone.</p>
       <p>• Emergency and hospital numbers from the Billing Paragliding Association and the Kangra district website.</p>
       <p>• Handwriting on the Sightline picture: the Caveat font by Impallari Type, under the SIL Open Font License 1.1.</p>
+      <p>• Times, numbers and headings: the Rajdhani font by Indian Type Foundry, under the SIL Open Font License 1.1.</p>
       <p>• Designed and built together with Claude, an AI assistant by Anthropic, who drew the maps, mixed the paints and counted every cow's footstep.</p>
       <p>• Ride Up is an independent community tool and isn't connected to WhatsApp or Meta.</p>
     </details>
@@ -3734,7 +3910,6 @@ if (window.CW_FRAME) {
   function lifeLayer() { return document.querySelector("#stageScene .lay-life"); }
   function sceneOnScreen() {
     if (document.visibilityState !== "visible" || currentTab !== "now") return false;
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
     return document.body.classList.contains("art-view") || window.scrollY < $("stage").offsetHeight;
   }
   // 2.0 phone memory: a mover's frame is a 1% box (not the whole painting), so the phone keeps only a small picture
@@ -6211,13 +6386,36 @@ if (window.CW_FRAME) {
     else {
       H = Math.max(180, Math.round(window.innerHeight * 0.26));   // 2.0: rides start higher up the screen
       if ($("ruBody").classList.contains("is-empty")) H = Math.max(H, Math.round(window.innerHeight * 0.37) + ($("heroBody").offsetHeight || 0));
+      if (window.r2NoRides) H = Math.max(H, Math.round(window.innerHeight * 0.40));   // nobody going: the painting gets more room (Sheet 74)
+      if (window.RU_VARIO) H += 66;   // Vario (Sheet 74): Today, Tomorrow, search and sort sit on the painting
     }
     st.style.height = H + "px";
     var ch = Math.max(H, W * PH / PW), cw = ch * PW / PH;   // cover: full height on phones, trimmed sky on wide screens
     var left = Math.min(0, Math.max(W - cw, W / 2 - cw * PAINT_FOCUS_X / PW));
     cv.style.width = cw + "px"; cv.style.height = ch + "px"; cv.style.top = (H - ch) + "px";
-    if (art) { cv.style.left = "0px"; cv.style.top = "0px"; camStart(); }
-    else { camStop(); cv.style.left = left + "px"; }
+    if (art) { bannerDrift(false); cv.style.left = "0px"; cv.style.top = "0px"; camStart(); }
+    else { camStop(); cv.style.left = left + "px"; bannerDrift(!!window.r2NoRides && cw > W + 40, W, cw, left); }
+  }
+  // When the painting is zoomed in (nobody going: it is taller, so it shows less of its width), it drifts slowly from one
+  // end to the other and back, like the full-screen painting always did, so the whole picture is seen (user, 30.11.2026).
+  // About 80 s there and back, easing at the ends; it starts where the painting already stands. Always on, like all the
+  // painting's life.
+  var bd = { on: false, raf: 0 };
+  function bannerDrift(on, W, cw, left) {
+    var cv = $("stageScene");
+    if (!on) { if (bd.on) { bd.on = false; cancelAnimationFrame(bd.raf); cv.style.transform = ""; } return; }
+    var span = cw - W, x0 = Math.min(1, Math.max(0, -left / span)), T = 80000;
+    cv.style.left = "0px";   // while drifting, only the drift moves the painting (placeStageCard runs again on every redraw)
+    if (bd.on && Math.abs(bd.span - span) < 2) return;   // already drifting over the same width
+    bd.on = true; bd.span = span;
+    bd.t0 = performance.now() - Math.acos(1 - 2 * x0) / (2 * Math.PI) * T;
+    cancelAnimationFrame(bd.raf);
+    (function step(now) {
+      if (!bd.on) return;
+      var ph = ((now - bd.t0) % T) / T, x = (1 - Math.cos(ph * 2 * Math.PI)) / 2;
+      cv.style.transform = "translate3d(" + (-bd.span * x).toFixed(1) + "px,0,0)";
+      bd.raf = requestAnimationFrame(step);
+    })(performance.now());
   }
   // ---------- THE FULL-SCREEN CAMERA ----------
   // In full screen an upright phone shows the painting's full height and only a slice of its width, so the camera
@@ -6244,7 +6442,7 @@ if (window.CW_FRAME) {
   })();
   var CAM_LOOP = CAM_PATH[CAM_PATH.length - 1][0];
   var cam = { on: false, s: 1, cx: PAINT_FOCUS_X, raf: 0, t0: 0, hold: null };
-  var camCalm = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var camCalm = false;   // the painting's movement always stays on (user, 30.11.2026)
   function camBase() { var H = window.innerHeight; return { W: $("stage").clientWidth || window.innerWidth, H: H, cw: H * PW / PH }; }
   function camApply() {
     var b = camBase();
@@ -7861,7 +8059,20 @@ if (window.CW_FRAME) {
         (p.name ? '' : '<input class="r2-in" id="r2JName" placeholder="Your name" maxlength="40" autocomplete="name">') +
         (normalizePhone(p.phone || "") ? '' : '<input class="r2-in" id="r2JPhone" type="tel" placeholder="WhatsApp number, e.g. 98765 43210" autocomplete="tel">')
         : '<div class="r2-as">Joining as <b>' + escapeHtml(p.name) + '</b> <button type="button" class="r2-link" data-open="details">edit</button></div>') +
-      '<button class="r2-go2" data-r2="join" data-id="' + c.s.id + '">Join ' + escapeHtml(r2Starter(c).name) + '\'s ride</button></div>';
+      (window.RU_VARIO ? r2ResultHtml(c, n) : '') +
+      '<button class="r2-go2" data-r2="join" data-id="' + c.s.id + '">Join ' + escapeHtml(r2Starter(c).name) + '\'s ride' + (window.RU_VARIO && n ? ' with ' + n + ' ' + plural(n, "friend", "friends") : '') + '</button></div>';
+  }
+  // Sheet 74 · idea 3: what joining does, before you join. Fares: the usual taxi fare from the landing to take-off for the
+  // cars we know (an assumption, said so); none shown for a Bolero or Other until we know theirs.
+  var CAR_FARE = { ALTO: 800, EECO: 1000 };
+  function r2ResultHtml(c, n) {
+    var cap = c.s.capacity || 0, after = Math.min(cap, cap - c.needed + 1 + n), remain = cap - after, car = String(c.s.car_type || "").toUpperCase(), fare = CAR_FARE[car];
+    if (!cap) return "";
+    var who = n ? "You and " + n + " " + plural(n, "friend", "friends") + " make it " : "You make it ";
+    return '<div class="r2-res"><b>' + after + '/' + cap + '</b><span>' + who + after + ' of ' + cap + '. ' +
+      (remain > 0 ? (remain === 1 ? "One spot will remain." : remain + " spots will remain.") : "That fills the taxi.") + '</span>' +
+      (fare ? '<small>About ₹' + Math.round(fare / after).toLocaleString("en-IN") + ' each' + (remain > 0 ? ', ₹' + Math.round(fare / cap).toLocaleString("en-IN") + ' if it fills' : '') + '. ' +
+        (car === "ALTO" ? "An Alto" : "An Eeco") + ' costs ₹' + fare.toLocaleString("en-IN") + ' to take-off (the usual fare, assumed).</small>' : '') + '</div>';
   }
   function r2NotesHtml(c, mine) {
     var list = notesBy[c.s.id] || [], names = {};
@@ -7969,7 +8180,9 @@ if (window.CW_FRAME) {
     $("r2List").innerHTML = html;
     Object.keys(keep).forEach(function (id) { var el = $(id); if (el) el.value = keep[id]; });
     if (focId && $(focId)) { var fe = $(focId); fe.focus({ preventScroll: true }); try { fe.setSelectionRange(sel[0], sel[1]); } catch (e) {} }
-    $("r2Empty").innerHTML = !rides.length && !r2.q && r2.at === null ? r2EmptyHtml() : "";
+    $("r2Empty").innerHTML = !rides.length && !r2.q && r2.at === null ? r2EmptyHtml() + r2GameHtml() : "";
+    var noRides = !rides.length && !r2.q && r2.at === null && !r2.gone && !r2Offline;
+    if (noRides !== !!window.r2NoRides) { window.r2NoRides = noRides; placeStageCard(); }
     // Going up? ↔ your ride
     var bar = $("r2Mine"), go = $("r2Go");
     if (mine) {
@@ -7991,12 +8204,15 @@ if (window.CW_FRAME) {
       close.map(function (c) { var d = birMins(r2When(c)) - r2.at; return r2CardHtml(c).replace(/<span>[^<]*<\/span><\/div><div class="r2-mid">/, '<span>' + r2Gap(d) + ' ' + (d < 0 ? "earlier" : "later") + '</span></div><div class="r2-mid">'); }).join("") +
       (tm ? '<button type="button" class="r2-sug2" data-r2="at" data-m="' + r2.at + '" data-d="tomorrow">Tomorrow ' + minsLabel(r2.at) + ' · <b>' + tm + ' ' + plural(tm, "ride", "rides") + '</b> ›</button>' : '');
   }
+  function r2GameHtml() {   // Sheet 74: where Highway to Heaven opens (the painting has no Play button)
+    return '<button type="button" class="r2-game" data-r2="play"><div><b>Waiting? Highway to Heaven</b><span>Drive the real road up to Billing</span></div><i>Play ›</i></button>';
+  }
   function r2EmptyHtml() {
     var m = nowMins(), wk = typeof weatherMood === "function" ? weatherMood() : "clear";
-    if (r2.day === "tomorrow") return '<div class="r2-emp"><b>No rides for tomorrow yet</b><span>Tap Going up? and post your time tonight.</span></div>';
-    if (m >= 17 * 60) return weekCardHtml() + '<div class="r2-emp"><b>No more rides today</b><span>Flying tomorrow? Tap Going up? and post your time tonight.</span></div>';
+    if (r2.day === "tomorrow") return '<div class="r2-emp" data-r2="go-open" role="button" tabindex="0"><b>No rides for tomorrow yet</b><span>Tap Going up? and post your time tonight.</span></div>';
+    if (m >= 17 * 60) return weekCardHtml() + '<div class="r2-emp" data-r2="go-open" role="button" tabindex="0"><b>No more rides today</b><span>Flying tomorrow? Tap Going up? and post your time tonight.</span></div>';
     if (wk === "rain" || wk === "storm") return '<div class="r2-emp"><b>Not a flying day</b><span>Nobody is going up. <button class="r2-link" data-open="map">Ideas around Bir</button></span></div>';
-    return '<div class="r2-emp"><b>No rides yet today</b><span>Be the first: tap Going up? and others join you.</span></div>';
+    return '<div class="r2-emp" data-r2="go-open" role="button" tabindex="0"><b>No rides yet today</b><span>Be the first: tap Going up? and others join you.</span></div>';
   }
   // the search tray: Today / Tomorrow, quick times with how many rides, pilots; typing digits = a time, letters = a pilot
   function r2Parse(t) {
@@ -8078,6 +8294,7 @@ if (window.CW_FRAME) {
     if (k === "fl-report") { wx2Tab = "today"; showTab("weather"); setTimeout(function () { var r = $("lvReport"); if (r) r.click(); }, 400); return; }
     if (k === "retry") { b.textContent = "Trying…"; fetchSessions(); return; }
     if (k === "play") { if (typeof openGame === "function") openGame(); return; }
+    if (k === "go-open") { openGoing(); return; }
   });
   $("r2Mine").onclick = function () {
     var mv = myVisibleCab(); if (!mv) return;
@@ -8112,7 +8329,45 @@ if (window.CW_FRAME) {
           (mine ? '<em>yours</em>' : c.isFull ? '' : '<button type="button" data-go="join" data-id="' + c.s.id + '">Join</button>') + '</div>';
       }).join("");
     $("goStart").textContent = "＋ Start my own at " + minsLabel(mins);
+    if (window.RU_VARIO) {   // Sheet 74 · idea 1: a question, the time to swipe, and the answer as you swipe
+      var nm = (getProfile().name || "").trim().split(/\s+/)[0];
+      $("goTitle").textContent = nm ? "Going up, " + nm + "?" : "Going up?";
+      if (rebuild || goStripDay !== go2.day) goStripBuild();
+      goStripShow(mins, !rebuild);
+      var spots = near.reduce(function (a, c) { return a + (c.isFull ? 0 : c.needed); }, 0);
+      $("goLive").innerHTML = near.length ? '<b>' + near.length + ' ' + plural(near.length, "ride", "rides") + '</b> around ' + minsLabel(mins) + ' · ' + spots + ' ' + plural(spots, "spot", "spots") + ' between them'
+        : 'Nobody is going around ' + minsLabel(mins) + ' yet. Start one and others join.';
+    }
   }
+  // the time strip: every 15 minutes the day allows, the chosen one big in the middle, your usual time marked
+  var goStripDay = null, goStripQuiet = false, goStripT = 0;
+  function goStripBuild() {
+    var st = $("goStrip"), um = usualMins(), h = '<span class="go-pad"></span>';
+    for (var m = goMin(); m <= goMax(); m += 15) {
+      var L = minsLabel(m), ap = (L.match(/am|pm/i) || [""])[0];
+      h += '<button type="button" data-m="' + m + '" class="' + (m === um ? "u" : "") + '" aria-label="' + L + (m === um ? ", your usual time" : "") + '">' + L.replace(/\s?(am|pm)$/i, "") + '<small>' + (m === um ? "usual" : ap) + '</small></button>';
+    }
+    st.innerHTML = h + '<span class="go-pad"></span>'; goStripDay = go2.day;
+  }
+  function goStripShow(mins, smooth) {
+    var st = $("goStrip"), b = st.querySelector('[data-m="' + mins + '"]'); if (!b) return;
+    [].forEach.call(st.querySelectorAll("button.on"), function (x) { x.classList.remove("on"); }); b.classList.add("on");
+    var go = function () { goStripQuiet = true; st.scrollTo({ left: b.offsetLeft - (st.clientWidth - b.offsetWidth) / 2, behavior: smooth ? "smooth" : "auto" }); setTimeout(function () { goStripQuiet = false; }, smooth ? 450 : 120); };
+    go(); if (!smooth) requestAnimationFrame(go);
+  }
+  function goStripPick(m) {
+    if (slotToMins($("goTime").value) === m) return;
+    $("goTime").value = minsToSlot(m); $("goTime").dispatchEvent(new Event("change", { bubbles: true }));
+  }
+  $("goStrip").addEventListener("scroll", function () {
+    if (goStripQuiet) return; clearTimeout(goStripT);
+    goStripT = setTimeout(function () {
+      var st = $("goStrip"), mid = st.scrollLeft + st.clientWidth / 2, best = null, bd = 1e9;
+      [].forEach.call(st.querySelectorAll("button[data-m]"), function (b) { var d = Math.abs(b.offsetLeft + b.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = b; } });
+      if (best) goStripPick(+best.dataset.m);
+    }, 110);
+  }, { passive: true });
+  $("goStrip").addEventListener("click", function (e) { var b = e.target.closest("button[data-m]"); if (b) goStripPick(+b.dataset.m); });
   $("goDays").onclick = function (e) { var b = e.target.closest("button[data-d]"); if (!b || b.disabled) return; go2.day = b.dataset.d; var v = slotToMins($("goTime").value); if (v === null || v < goMin() || v > goMax()) $("goTime").value = minsToSlot(go2.day === "today" ? goMin() : 9 * 60); goRender(true); };
   $("goList").onclick = function (e) {
     var b = e.target.closest("[data-go]"); if (!b) return;
@@ -8274,7 +8529,7 @@ if (window.CW_FRAME) {
   function offlineCardHtml() {
     if (!r2Offline) return "";
     return '<div class="r2-off"><b>No signal</b><span>' + (r2Offline.at ? "Showing rides as they were at " + clock(new Date(r2Offline.at)) + ". " : "") + 'Joining&nbsp;needs a&nbsp;signal.</span>' +
-      '<div class="r2-offb"><button type="button" class="r2-eb" data-r2="retry">Try again</button>' + (window.RU_GAME ? '<button type="button" class="r2-b2" data-r2="play">▶ Play while you wait</button>' : '') + '</div></div>';
+      '<div class="r2-offb"><button type="button" class="r2-eb" data-r2="retry">Try again</button>' + ('<button type="button" class="r2-b2" data-r2="play">▶ Play while you wait</button>') + '</div></div>';
   }
   window.addEventListener("online", function () { if (r2Offline) fetchSessions(); });
   window.addEventListener("offline", function () { if (!DEMO) fetchSessions(); });
@@ -8290,7 +8545,7 @@ if (window.CW_FRAME) {
   // A lane runner up the real 15.6 km Bir -> Billing road, in your own car (the car of your ride, else the last one you
   // picked). game.js and its art (art/game/) load only when the game opens; sw.js keeps them for no signal. Best run kept
   // on this phone only (rideup_game_best). Hidden while it is reviewed: ?game off the live site shows Play.
-  var gameJs = null, GAME_V = "1";   // raise GAME_V when game.js changes, so phones fetch the new one
+  var gameJs = null, GAME_V = "2";   // raise GAME_V when game.js changes, so phones fetch the new one
   function gameCar() {
     var c = (myCabSnapshot && myCabSnapshot.car) || loadStored("rideup_car", "") || "";
     c = String(c).toUpperCase(); return ["ALTO", "BOLERO", "EECO"].indexOf(c) !== -1 ? c : c ? "OTHER" : "ALTO";
@@ -8801,15 +9056,17 @@ if (window.CW_FRAME) {
     var mg = modelGusts(i), spread = mg && (Math.max.apply(null, mg.map(function (x) { return x.g; })) - Math.min.apply(null, mg.map(function (x) { return x.g; }))) > 8;
     var gShow = topGust(i);
     var dS = hv(S, "wind_direction_10m", i), dL = hv(L, "wind_direction_10m", i);
-    var out = w2Art(i, false, { chips: chips }) + '<p class="w2-say v-' + v.v + '">' + escapeHtml(verdictLine(v)) + '</p>';
+    var out = w2Art(i, false, { chips: chips }) + '<p class="w2-say v-' + v.v + '">' + escapeHtml(verdictLine(v)) + '__SAYX__</p>';
     out += '<div class="w2-cards">' +
       '<button type="button" class="w2-c" data-wxi="rel" data-v="' + v.rel + '"><small>Take-off (SW)</small><b>from ' + dirName(dS) + '</b><span>' + Math.round(dS) + '°, ' + windStr(hv(S, "wind_speed_10m", i)) + ', <em class="' + (spread ? "dis" : "") + '" data-wxi="gust">gusts ' + windNum(gShow) + '</em></span><span class="w2-rel">' + v.rel + (v.rel === "Tail wind" && v.relSE === "Head wind" ? " · head wind at the SE take-off" : "") + '</span></button>' +
       '<div class="w2-c"><small>Landing</small><b>from ' + dirName(dL) + '</b><span>' + Math.round(dL) + '°, ' + windStr(hv(L, "wind_speed_10m", i)) + '</span><span class="w2-rel">Land facing ' + dirName(dL) + '</span></div>' +
-      '<div class="w2-c"><small>Cloud base</small><b>' + altStr(cb).replace(/^(\d)(\d{3})/, "$1,$2") + '</b><span>' + (above >= 0 ? altStr(above) + " above take-off" : "below the take-off") + '</span></div></div>';
+      '<div class="w2-c"><small>Cloud base</small><b>' + altStr(cb).replace(/^(\d)(\d{3})/, "$1,$2") + '</b><span>' + (above >= 0 ? altStr(above) + " above take‑off" : "below the take-off") + '</span></div></div>';
     // the hours: the next two now, the rest until sunset on a tap
     var st = sunTimes(0), rows = [];
     for (var h = i + 1; h < S.hourly.time.length; h++) { var tt = new Date(S.hourly.time[h] + ":00+05:30"); if (tt > st.set && rows.length >= 2) break; rows.push(h); if (rows.length >= 9) break; }
-    var shown = wx2Hours ? rows : rows.slice(0, 2);
+    var shown = wx2Hours ? rows : rows.slice(0, 2), RANK = { go: 0, careful: 1, avoid: 2 }, wh = null;
+    rows.slice(0, 2).some(function (h) { var x = verdictAt(h); if (RANK[x.v] > RANK[v.v]) { wh = { h: h, v: x.v }; return true; } return false; });   // the first worse hour you can see
+    out = out.replace("__SAYX__", wh ? " " + escapeHtml(VWORD[wh.v]) + " from " + clock(new Date(S.hourly.time[wh.h] + ":00+05:30")) + "." : "");
     out += '<div class="w2-hrs"><div class="w2-hh"><span></span><span>Sky</span><span>Rain</span><span>Thermals</span></div>' + shown.map(function (h) {
       var vv = verdictAt(h), sk = skyWord(hv(S, "weather_code", h), hv(S, "is_day", h));
       return '<div class="w2-hr"><span><b>' + clock(new Date(S.hourly.time[h] + ":00+05:30")) + '</b><em class="w2-vp v-' + vv.v + '">' + VWORD[vv.v] + '</em></span><span>' + sk[0] + ' ' + sk[1] + '</span><span>' + (hv(S, "precipitation_probability", h) || 0) + '%</span><span>' + altStr(Math.round((WX2.sw.elev + (hv(S, "boundary_layer_height", h) || 0)) / 100) * 100) + '</span></div>';

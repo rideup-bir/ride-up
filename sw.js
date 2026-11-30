@@ -2,7 +2,7 @@
 // The page itself is always fetched fresh when there is a signal (network first); the copy is only used offline.
 // Pictures and fonts are served from the copy and refreshed in the background. Nothing from Supabase is ever kept here.
 var CACHE = "rideup-shell-v2";
-var SHELL = ["/", "/manifest.webmanifest", "/icon-192.png", "/fonts/caveat-700.woff2",
+var SHELL = ["/", "/manifest.webmanifest", "/icon-192.png", "/fonts/caveat-700.woff2", "/fonts/rajdhani-600.woff2", "/fonts/rajdhani-700.woff2",
   "/art/bg2-autumn-day.webp", "/art/road-strip.webp", "/art/car-taxi.webp", "/art/life-cow-walk.webp", "/art/life-walker-p.webp",
   "/art/glider-red.webp", "/art/glider-blue.webp", "/art/glider-yellow.webp"];
 // the database library (fixed version, checked by its fingerprint in the page): kept from the first visit
