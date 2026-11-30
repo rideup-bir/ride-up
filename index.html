@@ -2113,6 +2113,14 @@
   html.vario body:has(#tab-now.active .r2c.open) .r2-gobtn { background: var(--v-card); color: var(--v-ink); box-shadow: inset 0 0 0 2px var(--v-box); }
   html.vario .wx2-seg button { min-height: 44px; }
   html.vario .wx2 { padding-bottom: 120px; }
+
+  /* Green Topo (Sheet 75, user 30.11.2026): the real Bir-Billing contour lines (art/topo-bir-*.webp, made by
+     art-sources/make_topo_bir.py from the Copernicus heights, true scale, north up), soft and faint behind every page.
+     A fixed layer (works on iPhones too), under the page; boxes stay solid so the data in front keeps its contrast. */
+  html.vario { background: var(--v-bg); }
+  html.vario body { background: transparent; }
+  html.vario body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url(art/topo-bir-light.webp) 50% 42% / cover no-repeat; }
+  html.vario[data-mode="dark"] body::before { background-image: url(art/topo-bir-dark.webp); }
 </style>
 </head>
 <body data-tab="now">
@@ -3021,6 +3029,7 @@
       <p>• Highway to Heaven, the game: the road's bends follow the real Bir–Billing road from © OpenStreetMap contributors (ODbL), its climb the same Copernicus GLO-30 elevation data. Its pictures (the valley, the hillside, the cars, cows, goats, pilots and roadside) were made with Google Gemini, art-directed for Ride Up; the horn is made by your phone.</p>
       <p>• Emergency and hospital numbers from the Billing Paragliding Association and the Kangra district website.</p>
       <p>• Handwriting on the Sightline picture: the Caveat font by Impallari Type, under the SIL Open Font License 1.1.</p>
+      <p>• The faint contour lines behind the pages are the real hill between Bir and Billing, drawn from the same Copernicus GLO-30 elevation data.</p>
       <p>• Times, numbers and headings: the Rajdhani font by Indian Type Foundry, under the SIL Open Font License 1.1.</p>
       <p>• Designed and built together with Claude, an AI assistant by Anthropic, who drew the maps, mixed the paints and counted every cow's footstep.</p>
       <p>• Ride Up is an independent community tool and isn't connected to WhatsApp or Meta.</p>
