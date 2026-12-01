@@ -8072,8 +8072,9 @@ if (window.CW_FRAME) {
       '<button class="r2-go2" data-r2="join" data-id="' + c.s.id + '">Join ' + escapeHtml(r2Starter(c).name) + '\'s ride' + (window.RU_VARIO && n ? ' with ' + n + ' ' + plural(n, "friend", "friends") : '') + '</button></div>';
   }
   // Sheet 74 · idea 3: what joining does, before you join. Fares: the usual taxi fare from the landing to take-off for the
-  // cars we know (an assumption, said so); none shown for a Bolero or Other until we know theirs.
-  var CAR_FARE = { ALTO: 800, EECO: 1000 };
+  // cars we know (an assumption, said so: Alto ₹800, Eeco and Bolero ₹1,000; user 30.11.2026). Other can be any vehicle,
+  // so there is no way to know the split: the card says just that.
+  var CAR_FARE = { ALTO: 800, EECO: 1000, BOLERO: 1000 }, CAR_A = { ALTO: "An Alto", EECO: "An Eeco", BOLERO: "A Bolero" };
   function r2ResultHtml(c, n) {
     var cap = c.s.capacity || 0, after = Math.min(cap, cap - c.needed + 1 + n), remain = cap - after, car = String(c.s.car_type || "").toUpperCase(), fare = CAR_FARE[car];
     if (!cap) return "";
@@ -8081,7 +8082,8 @@ if (window.CW_FRAME) {
     return '<div class="r2-res"><b>' + after + '/' + cap + '</b><span>' + who + after + ' of ' + cap + '. ' +
       (remain > 0 ? (remain === 1 ? "One spot will remain." : remain + " spots will remain.") : "That fills the taxi.") + '</span>' +
       (fare ? '<small>About ₹' + Math.round(fare / after).toLocaleString("en-IN") + ' each' + (remain > 0 ? ', ₹' + Math.round(fare / cap).toLocaleString("en-IN") + ' if it fills' : '') + '. ' +
-        (car === "ALTO" ? "An Alto" : "An Eeco") + ' costs ₹' + fare.toLocaleString("en-IN") + ' to take-off (the usual fare, assumed).</small>' : '') + '</div>';
+        CAR_A[car] + ' costs ₹' + fare.toLocaleString("en-IN") + ' to take-off (the usual fare, assumed).</small>'
+        : '<small>Other vehicle: the fare depends on the vehicle, so there\'s no way to know each share.</small>') + '</div>';
   }
   function r2NotesHtml(c, mine) {
     var list = notesBy[c.s.id] || [], names = {};
