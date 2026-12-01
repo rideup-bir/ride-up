@@ -7790,7 +7790,8 @@ if (window.CW_FRAME) {
   // ⋮ (2.0): a small menu under the button; a tap anywhere else closes it
   function closeMoreMenu() { $("moreMenu").hidden = true; }
   document.addEventListener("click", function (e) {
-    var m = e.target.closest("[data-menu]");
+    // only the ⋮ buttons (data-menu with no value); the Display & units rows also carry data-menu="unit…" and must get their taps
+    var m = e.target.closest('[data-menu=""]');
     if (m) {
       e.preventDefault(); e.stopPropagation();
       var menu = $("moreMenu"), r = m.getBoundingClientRect();
@@ -8498,7 +8499,7 @@ if (window.CW_FRAME) {
   function markNew(k) { var s = loadStored("rideup_new_seen", {}); if (!s[k]) { s[k] = 1; saveStored("rideup_new_seen", s); } syncNewDots(); }
   function syncNewDots() {}   // 2.0: no dots for new features; badges are for things that need you
   document.addEventListener("click", function (e) {
-    if (e.target.closest("[data-menu]")) markNew("menu");
+    if (e.target.closest('[data-menu=""]')) markNew("menu");
     if (e.target.closest('.tab-btn[data-tab="sos"]')) markNew("sos");
   }, true);
   syncNewDots();
