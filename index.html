@@ -2121,6 +2121,18 @@
   html.vario body { background: transparent; }
   html.vario body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url(art/topo-bir-light.webp) 50% 42% / cover no-repeat; }
   html.vario[data-mode="dark"] body::before { background-image: url(art/topo-bir-dark.webp); }
+
+  /* Sheet 76 + the 12-mistakes fixes (01.12.2026) */
+  .st-ic svg { width: 20px; height: 20px; }
+  .r2-fullpic { display: flex; gap: 12px; align-items: center; border: 2px solid var(--v-box, var(--line)); border-radius: 6px; padding: 8px; background: var(--v-bg, var(--surface)); }
+  .r2-fullpic img { width: 92px; height: 115px; object-fit: cover; border-radius: 4px; border: 2px solid var(--v-box, var(--line)); flex: none; }
+  .r2-fullpic > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .r2-fullpic b { font: 700 24px var(--v-data, inherit); letter-spacing: .03em; } .r2-fullpic span { font-size: 14px; color: var(--v-ink, var(--ink)); line-height: 1.35; } .r2-fullpic small { font-size: 12.5px; color: var(--v-soft, var(--ink-soft)); }
+  .r2-nhelp { font-size: 12.5px; color: var(--v-soft, var(--ink-soft)); margin-top: 4px; }
+  .pop-fine { font-size: 12.5px; color: var(--ink-soft); text-align: center; margin: 8px 0 0; } .pop-fine a { color: var(--green-ink); }
+  .r2-load { display: flex; flex-direction: column; gap: 8px; } .r2-load p { margin: 4px 2px 0; font-size: 14px; color: var(--v-soft, var(--ink-soft)); }
+  .r2-load i { display: block; height: 74px; border-radius: 6px; background: var(--v-card, var(--card)); border: 2px solid var(--v-hair, var(--line)); animation: r2pulse 1.4s ease-in-out infinite; }
+  @keyframes r2pulse { 50% { opacity: .55; } }
 </style>
 </head>
 <body data-tab="now">
@@ -2360,31 +2372,31 @@
     </div>
     <div class="st-gt">You</div>
     <div class="st-group">
-      <button class="st-row" type="button" data-open="season"><span class="st-ic">🪂</span><span class="st-tx"><b>Your season</b><small>Flying days and money saved</small></span><span class="chev">›</span></button>
-      <button class="st-row" type="button" data-open="emergency"><span class="st-ic">🩺</span><span class="st-tx"><b>My emergency info</b><small>For rescuers</small></span><span class="chev">›</span></button>
+      <button class="st-row" type="button" data-open="season"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10c3-5 15-5 18 0"/><path d="M5 10l7 7M19 10l-7 7M12 10v7"/><circle cx="12" cy="19" r="1.6"/></svg></span><span class="st-tx"><b>Your season</b><small>Flying days and money saved</small></span><span class="chev">›</span></button>
+      <button class="st-row" type="button" data-open="emergency"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg></span><span class="st-tx"><b>My emergency info</b><small>For rescuers</small></span><span class="chev">›</span></button>
     </div>
     <div class="st-gn">Both stay on this phone.</div>
     <div class="st-gt">App</div>
     <div class="st-group">
-      <button class="st-row" type="button" data-open="display"><span class="st-ic">◐</span><span class="st-tx"><b>Display &amp; units</b><small id="stDisplaySub">Look, clock, units</small></span><span class="chev">›</span></button>
-      <button class="st-row" type="button" data-open="notify" id="notifyRow"><span class="st-ic">🔔</span><span class="st-tx"><b>Notifications</b><small>When your ride changes</small></span><span class="chev">›</span></button>
-      <button class="st-row" type="button" data-open="install" id="installRow"><span class="st-ic">📱</span><span class="st-tx"><b>Add to Home Screen</b><small>Opens like an app</small></span><span class="chev">›</span></button>
+      <button class="st-row" type="button" data-open="display"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></span><span class="st-tx"><b>Display &amp; units</b><small id="stDisplaySub">Look, clock, units</small></span><span class="chev">›</span></button>
+      <button class="st-row" type="button" data-open="notify" id="notifyRow"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><span class="st-tx"><b>Notifications</b><small>When your ride changes</small></span><span class="chev">›</span></button>
+      <button class="st-row" type="button" data-open="install" id="installRow"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></span><span class="st-tx"><b>Add to Home Screen</b><small>Opens like an app</small></span><span class="chev">›</span></button>
     </div>
     <div class="st-gt">Help</div>
     <div class="st-group">
-      <button class="st-row" type="button" data-open="guide"><span class="st-ic">📖</span><span class="st-tx"><b>Help &amp; Guide</b><small>Step by step</small></span><span class="chev">›</span></button>
-      <button class="st-row" type="button" data-open="feedback"><span class="st-ic">💬</span><span class="st-tx"><b>Feedback</b><small>Tell us anything</small></span><span class="chev">›</span></button>
-      <a class="st-row" href="mailto:cabwait.thermally.yours@gmail.com?subject=Ride%20Up" id="contactRow"><span class="st-ic">✉️</span><span class="st-tx"><b>Reach Out</b><small>Write an email</small></span><span class="chev">›</span></a>
+      <button class="st-row" type="button" data-open="guide"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg></span><span class="st-tx"><b>Help &amp; Guide</b><small>Step by step</small></span><span class="chev">›</span></button>
+      <button class="st-row" type="button" data-open="feedback"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="st-tx"><b>Feedback</b><small>Tell us anything</small></span><span class="chev">›</span></button>
+      <a class="st-row" href="mailto:cabwait.thermally.yours@gmail.com?subject=Ride%20Up" id="contactRow"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="12" rx="1.5"/><path d="M4 7l8 6 8-6"/></svg></span><span class="st-tx"><b>Reach Out</b><small>Write an email</small></span><span class="chev">›</span></a>
     </div>
     <div class="st-gt">About</div>
     <div class="st-group">
-      <button class="st-row" type="button" data-open="info:about"><span class="st-ic">🪂</span><span class="st-tx"><b>About Ride Up</b><small>Our story</small></span><span class="chev">›</span></button>
-      <button class="st-row" type="button" data-open="info:forecasts"><span class="st-ic">⛅</span><span class="st-tx"><b>About the forecasts</b><small>Sources and limits</small></span><span class="chev">›</span></button>
-      <button class="st-row" type="button" data-open="info:legal"><span class="st-ic">🔒</span><span class="st-tx"><b>Terms &amp; Privacy</b></span><span class="chev">›</span></button>
-      <button class="st-row" type="button" data-open="info:credits"><span class="st-ic">📜</span><span class="st-tx"><b>Licences &amp; Credits</b></span><span class="chev">›</span></button>
-      <button class="st-row" type="button" data-open="share"><span class="st-ic">↗</span><span class="st-tx"><b>Share Ride Up</b><small>Spread the word</small></span><span class="chev">›</span></button>
+      <button class="st-row" type="button" data-open="info:about"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10c3-5 15-5 18 0"/><path d="M5 10l7 7M19 10l-7 7M12 10v7"/><circle cx="12" cy="19" r="1.6"/></svg></span><span class="st-tx"><b>About Ride Up</b><small>Our story</small></span><span class="chev">›</span></button>
+      <button class="st-row" type="button" data-open="info:forecasts"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 7 18z"/></svg></span><span class="st-tx"><b>About the forecasts</b><small>Sources and limits</small></span><span class="chev">›</span></button>
+      <button class="st-row" type="button" data-open="info:legal"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="11" width="12" height="9" rx="1.5"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/></svg></span><span class="st-tx"><b>Terms &amp; Privacy</b></span><span class="chev">›</span></button>
+      <button class="st-row" type="button" data-open="info:credits"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><span class="st-tx"><b>Licences &amp; Credits</b></span><span class="chev">›</span></button>
+      <button class="st-row" type="button" data-open="share"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5M19 5l-8 8M18 14v5H5V6h5"/></svg></span><span class="st-tx"><b>Share Ride Up</b><small>Spread the word</small></span><span class="chev">›</span></button>
     </div>
-    <div class="st-group st-del"><button class="st-row st-red" type="button" id="stDelete"><span class="st-ic">🗑</span><span class="st-tx"><b>Delete saved data</b><small>Everything on this phone</small></span></button></div>
+    <div class="st-group st-del"><button class="st-row st-red" type="button" id="stDelete"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg></span><span class="st-tx"><b>Delete saved data</b><small>Everything on this phone</small></span></button></div>
     <button class="version" type="button" id="versionLine" aria-label="Version and what's new"></button>
   </div>
 </div>
@@ -2564,6 +2576,16 @@
     <div class="field-error" id="wcErr">Add your name and a WhatsApp number, or tap Later</div>
     <button class="submit-btn" id="wcGo" type="button">Save</button>
     <button class="rp-cancel" type="button" id="wcSkip">Later: I'm just looking</button>
+    <p class="pop-fine">By saving, you agree to the <a href="#" data-open="info:legal">Terms &amp; Privacy</a>.</p>
+  </div>
+</div>
+<!-- Sheet 76: the full-taxi picture when the phone has no share sheet for pictures -->
+<div class="overlay hidden pop-ov" id="fullPicPop">
+  <div class="pop" role="dialog" aria-labelledby="fullPicT">
+    <button class="pop-x" type="button" data-close aria-label="Close">✕</button>
+    <h2 class="pop-t" id="fullPicT">Your full taxi</h2>
+    <img id="fullPicImg" alt="Full taxi: your car on the Billing road" style="width:100%;border-radius:8px;display:block">
+    <p class="pop-sub">Press and hold the picture to save it or share it.</p>
   </div>
 </div>
 <!-- feedback, level 1: a face, nothing to type -->
@@ -2688,13 +2710,13 @@
     <input id="detailsName" type="text" placeholder="e.g. Praval" data-rotate="name" autocomplete="name">
     <div class="field-hint" id="detailsNameHint"></div>
     <!-- each row: tap it to edit; the switch on the right shares the number / shows the car (off = the row greys out) -->
-    <div class="pf-row pf-swrow" id="pfPhoneRow"><button class="st-row" type="button" data-pop="pfPhonePop"><span class="st-ic">📞</span><span class="st-tx"><b>WhatsApp number</b><small id="pfPhoneSub">Not added</small></span></button><input type="checkbox" class="st-sw" id="pfShareSw" aria-label="Share my number with my rides" hidden></div>
-    <div class="pf-row pf-swrow" id="pfCarRow" hidden><button class="st-row" type="button" data-pop="pfCarPop"><span class="st-ic">🚗</span><span class="st-tx"><b>Your car, for lifts</b><small id="pfCarSub">Not added</small></span></button><input type="checkbox" class="st-sw" id="pfCarSw" aria-label="Show my car on lifts I offer"></div>
-    <button class="st-row pf-row" type="button" data-pop="pfDisplayPop" hidden><span class="st-ic">◐</span><span class="st-tx"><b>Display &amp; units</b><small><span id="coloursSub">Automatic</span> · <span id="unitsSub">12 h · km/h · °C · metres</span></small></span><span class="chev">›</span></button>
-    <button class="st-row pf-row" type="button" data-open="install" id="pfInstallRow" hidden><span class="st-ic">📱</span><span class="st-tx"><b>Add to Home Screen</b></span><span class="chev">›</span></button>
+    <div class="pf-row pf-swrow" id="pfPhoneRow"><button class="st-row" type="button" data-pop="pfPhonePop"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4h3l1.5 4-2 1.5a10 10 0 0 0 5.5 5.5L16 13l4 1.5v3a2 2 0 0 1-2 2A15 15 0 0 1 4.5 6a2 2 0 0 1 2-2z"/></svg></span><span class="st-tx"><b>WhatsApp number</b><small id="pfPhoneSub">Not added</small></span></button><input type="checkbox" class="st-sw" id="pfShareSw" aria-label="Share my number with my rides" hidden></div>
+    <div class="pf-row pf-swrow" id="pfCarRow" hidden><button class="st-row" type="button" data-pop="pfCarPop"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16V12l2-5h10l2 5v4z"/><path d="M5 12h14"/><circle cx="8" cy="16.5" r="1.5"/><circle cx="16" cy="16.5" r="1.5"/></svg></span><span class="st-tx"><b>Your car, for lifts</b><small id="pfCarSub">Not added</small></span></button><input type="checkbox" class="st-sw" id="pfCarSw" aria-label="Show my car on lifts I offer"></div>
+    <button class="st-row pf-row" type="button" data-pop="pfDisplayPop" hidden><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></span><span class="st-tx"><b>Display &amp; units</b><small><span id="coloursSub">Automatic</span> · <span id="unitsSub">12 h · km/h · °C · metres</span></small></span><span class="chev">›</span></button>
+    <button class="st-row pf-row" type="button" data-open="install" id="pfInstallRow" hidden><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></span><span class="st-tx"><b>Add to Home Screen</b></span><span class="chev">›</span></button>
     <div class="sheet-actions"><button class="submit-btn" id="detailsSave">Save</button></div>
     <button id="startFresh" hidden></button>
-    <button class="st-row st-red pf-del" type="button" id="stFresh" hidden><span class="st-ic">🗑</span><span class="st-tx"><b>Delete saved data</b><small>Your name, number and rides on this device</small></span></button>
+    <button class="st-row st-red pf-del" type="button" id="stFresh" hidden><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg></span><span class="st-tx"><b>Delete saved data</b><small>Your name, number and rides on this device</small></span></button>
   </div>
 </div>
 
@@ -2829,9 +2851,9 @@
           <ol><li>Tap a ride: it opens in place with who's in.</li><li>Friends coming? Pick +1, +2…</li><li>Tap <b>Join</b>. The first time, add your name and WhatsApp number.</li></ol>
           <p>Only the people in your ride see your number, and it's wiped an hour after.</p>
         </article>
-        <article class="g-page" id="help-inside" data-kw="your ride bar open share change time change car friends leave cancel seat menu" data-shot="ride-mine">
+        <article class="g-page" id="help-inside" data-kw="your ride bar open share change time change car friends leave cancel seat menu full picture" data-shot="ride-mine">
           <h3>Your Ride</h3>
-          <ol><li>Your ride takes the place of Going up? in the bottom bar: tap it to open.</li><li>WhatsApp anyone in it, or <b>Share to WhatsApp</b> to fill the seats.</li><li>⋯ : change the time or the car (if you started it), friends, or leave.</li></ol>
+          <ol><li>Your ride takes the place of Going up? in the bottom bar: tap it to open.</li><li>WhatsApp anyone in it, or <b>Share to WhatsApp</b> to fill the seats.</li><li>⋯ : change the time or the car (if you started it), friends, or leave.</li><li>When it's full, <b>Share the picture</b>: your taxi on the Billing road, with only your name on it.</li></ol>
         </article>
         <article class="g-page" id="help-notes" data-kw="notes chat message meeting point late send 200" data-shot="ride-notes">
           <h3>Notes</h3>
@@ -3692,6 +3714,9 @@ if (window.CW_FRAME) {
     if (m.indexOf("need_details") !== -1) return "Add your name and WhatsApp number first (Settings).";
     if (/fetch|network|load failed|timed? ?out|abort/i.test(m)) return "No signal right now, so it wasn't saved. Try again in a moment.";
     if (m.indexOf("Could not find the function") !== -1) return "The database needs updating — run supabase-setup.sql in Supabase.";
+    // the video "12 mistakes" (01.12.2026): never just "try again"; say what happened
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return "No signal right now, so it didn't go through. Try again when you're back online.";
+    if (fallback && / — try again\.$/.test(fallback)) return fallback.replace(/ — try again\.$/, ": Ride Up's server didn't answer. Try again in a minute.");
     return fallback;
   }
 
@@ -5225,6 +5250,7 @@ if (window.CW_FRAME) {
     if (a === "wa") openWhatsApp(b.dataset.pid, b.dataset.pname, b.dataset.gid, b.dataset.gname);
     if (a === "plan-remove") removePlan(b.dataset.id, b);
     if (a === "share-cab-wa" && session) shareCabToWhatsApp(session);
+    if (a === "full-pic" && session) shareFullPicture(session);
     if (a === "share-plan") sharePlanToWhatsApp(b.dataset.id);
   });
 
@@ -8050,6 +8076,7 @@ if (window.CW_FRAME) {
         (p.id === c.starterId ? '<small>started this ride</small>' : '') + '</span>' + reach + '</div>';
     }).join("") + '</div>';
     out += r2NotesHtml(c, mine);
+    if (mine && c.isFull && !c.hasLeft) out += fullPicHtml(c);   // Sheet 76: a picture of your full taxi, to share if you like
     if (!mine && !c.isFull && !c.hasLeft) out += r2JoinHtml(c);
     if (mine && !c.hasLeft) {
       out += '<div class="r2-acts">' + (iStarted ? '<button class="r2-b" data-action="share-cab-wa" data-id="' + c.s.id + '">Share</button>' : '') +
@@ -8071,6 +8098,52 @@ if (window.CW_FRAME) {
       (window.RU_VARIO ? r2ResultHtml(c, n) : '') +
       '<button class="r2-go2" data-r2="join" data-id="' + c.s.id + '">Join ' + escapeHtml(r2Starter(c).name) + '\'s ride' + (window.RU_VARIO && n ? ' with ' + n + ' ' + plural(n, "friend", "friends") : '') + '</button></div>';
   }
+  // ---------- Sheet 76 (approved 01.12.2026): THE FULL-TAXI PICTURE ----------
+  // When your taxi is full, your ride card offers a painted picture of your own car on the Billing road (art/game/card-*.webp,
+  // made from the game's paintings) with "Full taxi", the time and the seats, drawn on the phone (no server). Only your own
+  // first name is on it. You choose to share it: the phone's share sheet, or the picture to press and hold to save.
+  var CARD_ART = { ALTO: "alto", BOLERO: "bolero", EECO: "eeco" }, NUM_W = ["", "one", "two", "three", "four", "five", "six", "seven", "eight"];
+  function cardArt(c) { return "art/game/card-" + (CARD_ART[String(c.s.car_type || "").toUpperCase()] || "tank") + ".webp"; }
+  function fullPicHtml(c) {
+    var n = c.passengers.reduce(function (a, p) { return a + 1 + (p.extra || 0); }, 0);
+    return '<div class="r2-fullpic"><img src="' + cardArt(c) + '" alt=""><div><b>FULL TAXI</b><span>You ' + (NUM_W[n] || n) + ' are going up. A picture of your taxi on the Billing road, to share with friends.</span><small>No names but yours on it.</small></div></div>' +
+      '<button class="r2-go2" data-action="full-pic" data-id="' + c.s.id + '">Share the picture</button>';
+  }
+  function loadImg(src) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = src; }); }
+  // (plain functions wrapping async ones: the main code sits in a block, where async function declarations would stay
+  // invisible to the button handler further up)
+  function fullPicBlob(c) { return (async function () {
+    var W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H; var g = cv.getContext("2d");
+    try { await document.fonts.load('700 40px "RU Data"'); await document.fonts.load('600 30px "RU Data"'); } catch (e) {}
+    var scene = await loadImg(cardArt(c)), icon = await loadImg("icon-192.png").catch(function () { return null; });
+    g.drawImage(scene, 0, 0, W, H);
+    var F = '"RU Data", -apple-system, sans-serif', car = String(c.s.car_type || "").toUpperCase(), carN = car === "ALTO" ? "ALTO" : car === "BOLERO" ? "BOLERO" : car === "EECO" ? "EECO" : "TAXI";
+    var seats = []; c.passengers.forEach(function (p) { for (var k = 0; k <= (p.extra || 0); k++) seats.push(r2Colour(p.name)); });
+    var cap = c.s.capacity || seats.length, line = (clock(r2When(c)) + " · BIR LANDING → BILLING").toUpperCase();
+    g.font = "700 104px " + F; var w1 = g.measureText("FULL TAXI").width; g.font = "600 40px " + F; var w2 = g.measureText(line).width;
+    var bw = Math.max(w1, w2, cap * 60 + 230) + 64, bh = 262;
+    g.fillStyle = "#FFFFFF"; g.strokeStyle = "#0C0D0E"; g.lineWidth = 4; g.beginPath(); g.roundRect(48, 48, bw, bh, 12); g.fill(); g.stroke();
+    g.fillStyle = "#0C0D0E"; g.textBaseline = "alphabetic"; g.font = "700 104px " + F; g.fillText("FULL TAXI", 80, 160);
+    g.font = "600 40px " + F; g.fillText(line, 80, 216);
+    for (var i = 0; i < cap; i++) { g.fillStyle = seats[i] || "#C9CCCF"; g.beginPath(); g.roundRect(80 + i * 60, 236, 46, 46, 6); g.fill(); }
+    g.fillStyle = "#0C0D0E"; g.font = "700 40px " + F; g.fillText(seats.length + " OF " + cap + " · " + carN, 80 + cap * 60 + 14, 274);
+    g.fillStyle = "#0C0D0E"; g.fillRect(0, H - 124, W, 124);
+    if (icon) { g.save(); g.beginPath(); g.roundRect(48, H - 98, 72, 72, 16); g.clip(); g.drawImage(icon, 48, H - 98, 72, 72); g.restore(); }
+    var me = ((getProfile().name || "").trim().split(/\s+/)[0] || "WE").toUpperCase(), others = seats.length - 1;
+    g.fillStyle = "#FFFFFF"; g.font = "700 44px " + F; g.fillText(me + (others > 0 ? " + " + others + " " + (others === 1 ? "PILOT" : "PILOTS") : ""), 142, H - 62);
+    g.fillStyle = "#C9CED3"; g.font = "600 30px " + F; g.fillText("Going up to fly · Ride Up", 142, H - 24);
+    g.font = "700 34px " + F; var url = "RIDEUP.PAGES.DEV", uw = g.measureText(url).width + 44;
+    g.fillStyle = "#F26B1D"; g.beginPath(); g.roundRect(W - 48 - uw, H - 92, uw, 60, 10); g.fill(); g.fillStyle = "#111111"; g.fillText(url, W - 48 - uw + 22, H - 50);
+    return await new Promise(function (ok) { cv.toBlob(ok, "image/png"); });
+  })(); }
+  function shareFullPicture(session) { return (async function () {
+    var c = describeCab(session), b;
+    try { b = await fullPicBlob(c); } catch (e) { toast("The picture couldn't be made on this phone. The ride is still full and on its way.", "bad"); return; }
+    logEvent("full_pic");
+    var f = new File([b], "ride-up-full-taxi.png", { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], text: "Full taxi up to Billing · rideup.pages.dev" }); } catch (e) {} return; }
+    $("fullPicImg").src = URL.createObjectURL(b); openSheet("fullPicPop");   // no share sheet: press and hold the picture
+  })(); }
   // Sheet 74 · idea 3: what joining does, before you join. Fares: the usual taxi fare from the landing to take-off for the
   // cars we know (an assumption, said so: Alto ₹800, Eeco and Bolero ₹1,000; user 30.11.2026). Other can be any vehicle,
   // so there is no way to know the split: the card says just that.
@@ -8095,7 +8168,7 @@ if (window.CW_FRAME) {
     if (mine && !c.hasLeft) {
       var used = list.filter(function (n) { return n.passenger_id === mine.passenger_id; }).length;
       html += used >= 10 ? '<div class="r2-nfull">You\'ve sent 10 notes on this ride.</div>' :
-        '<div class="r2-nbox"><input id="r2Note-' + c.s.id + '" class="r2-in" maxlength="200" placeholder="Add a note"><button class="r2-send" data-r2="send" data-id="' + c.s.id + '">Send</button></div>';
+        '<div class="r2-nbox"><input id="r2Note-' + c.s.id + '" class="r2-in" maxlength="200" placeholder="Add a note" aria-describedby="r2NH-' + c.s.id + '"><button class="r2-send" data-r2="send" data-id="' + c.s.id + '">Send</button></div><div class="r2-nhelp" id="r2NH-' + c.s.id + '">Only the pilots in this ride see notes.</div>';
     }
     return html;
   }
@@ -8191,8 +8264,10 @@ if (window.CW_FRAME) {
     $("r2List").innerHTML = html;
     Object.keys(keep).forEach(function (id) { var el = $(id); if (el) el.value = keep[id]; });
     if (focId && $(focId)) { var fe = $(focId); fe.focus({ preventScroll: true }); try { fe.setSelectionRange(sel[0], sel[1]); } catch (e) {} }
-    $("r2Empty").innerHTML = !rides.length && !r2.q && r2.at === null ? r2EmptyHtml() + r2GameHtml() : "";
-    var noRides = !rides.length && !r2.q && r2.at === null && !r2.gone && !r2Offline;
+    var r2Loading = !r2LastOk && !r2Offline && !allSessions.length;   // the first rides haven't arrived yet
+    $("r2Empty").innerHTML = r2Loading ? '<div class="r2-load" aria-live="polite"><p>Checking rides at the taxi stand…</p><i></i><i></i><i></i></div>'
+      : !rides.length && !r2.q && r2.at === null ? r2EmptyHtml() + r2GameHtml() : "";
+    var noRides = !r2Loading && !rides.length && !r2.q && r2.at === null && !r2.gone && !r2Offline;
     if (noRides !== !!window.r2NoRides) { window.r2NoRides = noRides; placeStageCard(); }
     // Going up? ↔ your ride
     var bar = $("r2Mine"), go = $("r2Go");
@@ -9213,7 +9288,7 @@ if (window.CW_FRAME) {
       var sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(key.data) });
       if (await pushSave(sub)) { toast("Notifications on 🔔", "good"); logEvent("push", "on"); return true; }
     } catch (e) { reportFail("push subscribe", e); }
-    toast("Couldn't turn notifications on — try again.", "bad"); return false;
+    toast("Couldn't turn notifications on. Check that this phone allows notifications for Ride Up, then try again.", "bad"); return false;
   }
   // after any new ride or pickup: link it quietly (only if notifications are on)
   async function pushRelink() {

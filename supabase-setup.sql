@@ -828,12 +828,16 @@ begin
   select capacity into v_cap from cab_sessions where id = new.session_id;
   select v_cap - coalesce(sum(1 + extra), 0) into v_left from cab_passengers where session_id = new.session_id and left_at is null;
   if tg_op = 'INSERT' then
-    perform push_to_ride(new.session_id, new.id, 'join', new.name || case when new.extra > 0 then ' +' || new.extra else '' end || ' joined your ' || push_ride_label(new.session_id),
-      case when v_left > 1 then push_spots(v_left) || ' left'
-           when v_left = 1 then '1 spot left, then it''s full'
-           else 'Your ride is full' || coalesce(' · leaving ' || (select push_bir_clock(leave_at) from cab_sessions where id = new.session_id), '') end);
+    -- Sheet 77 (approved 01.12.2026): the title says what happened, the second line what it means / what you can do
+    perform push_to_ride(new.session_id, new.id, 'join',
+      case when v_left <= 0 then 'Your taxi is full!'
+           else new.name || case when new.extra > 0 then ' +' || new.extra || ' are in for your ' else '''s in for your ' end || push_ride_label(new.session_id) end,
+      case when v_left > 1 then push_spots(v_left) || ' left. Share the ride to fill it faster.'
+           when v_left = 1 then 'One more pilot and your taxi is full.'
+           else 'Leaving ' || coalesce((select push_bir_clock(leave_at) from cab_sessions where id = new.session_id), 'soon') || ' from the landing taxi stand. See you there.' end);
   elsif old.left_at is null and new.left_at is not null then
-    perform push_to_ride(new.session_id, new.id, 'join', new.name || ' left your ' || push_ride_label(new.session_id), push_spots(v_left) || ' open again');
+    perform push_to_ride(new.session_id, new.id, 'join', new.name || ' can''t make your ' || push_ride_label(new.session_id),
+      case when v_left = 1 then '1 spot is open again, so others can join.' else push_spots(v_left) || ' are open again, so others can join.' end);
   end if;
   return null;
 end $$;
@@ -843,13 +847,13 @@ create trigger push_passenger after insert or update of left_at on cab_passenger
 create or replace function push_on_session() returns trigger language plpgsql security definer set search_path = public as $$
 begin
   if new.status = 'cancelled' and old.status is distinct from 'cancelled' then
-    perform push_to_ride(new.id, null, 'time', 'Your ' || coalesce(push_bir_clock(old.leave_at) || ' ride', 'ride') || ' was called off', 'Start or join another ride on Ride Up');
+    perform push_to_ride(new.id, null, 'time', 'Your ' || coalesce(push_bir_clock(old.leave_at) || ' ride', 'ride') || ' is off', 'It won''t go. Tap Going up? to find another or start one.');
   elsif new.leave_at is distinct from old.leave_at and new.status in ('waiting', 'full') then
     perform push_to_ride(new.id, (select id from cab_passengers where session_id = new.id order by joined_at limit 1), 'time',
       coalesce((select name from cab_passengers where session_id = new.id order by joined_at limit 1), 'The starter') || ' moved your ride to ' || coalesce(push_bir_clock(new.leave_at), 'now'),
-      case when new.leave_at is null then 'It''s leaving now from the landing taxi stand'
-           when old.leave_at is null then 'From the landing taxi stand'
-           else round(abs(extract(epoch from new.leave_at - old.leave_at)) / 60) || ' min ' || case when new.leave_at > old.leave_at then 'later' else 'earlier' end || ' · from the landing taxi stand' end);
+      case when new.leave_at is null then 'It''s leaving now from the landing taxi stand.'
+           when old.leave_at is null then 'From the landing taxi stand. Can''t make it? Leave the ride in the app.'
+           else round(abs(extract(epoch from new.leave_at - old.leave_at)) / 60) || ' min ' || case when new.leave_at > old.leave_at then 'later' else 'earlier' end || ', still from the landing taxi stand. Can''t make it? Leave the ride in the app.' end);
   end if;
   return null;
 end $$;
@@ -860,16 +864,16 @@ create or replace function push_on_pickup() returns trigger language plpgsql sec
 begin
   if tg_op = 'INSERT' then
     insert into push_queue (sub_id, title, body, url)
-    select s.id, 'Someone needs a pickup', new.name || ' · ' || new.place || ' → ' || new.going_to, '/'
+    select s.id, new.name || ' landed out ' || new.place, 'Needs a ride back to ' || new.going_to || '. Can you help?', '/'
       from push_subs s where coalesce((s.prefs->>'need')::boolean, false)
        and not exists (select 1 from push_links l where l.sub_id = s.id and l.pickup_id = new.id);
   elsif new.status = 'coming' and old.status = 'open' then
     insert into push_queue (sub_id, title, body, url)
-    select l.sub_id, new.helper_name || ' is on the way to pick you up', 'Tap to WhatsApp ' || new.helper_name, '/'
+    select l.sub_id, new.helper_name || ' is coming to get you', 'Stay where you are. Tap to WhatsApp ' || new.helper_name || '.', '/'
       from push_links l join push_subs s on s.id = l.sub_id where l.pickup_id = new.id and l.role = 'asker' and coalesce((s.prefs->>'pickup')::boolean, true);
   elsif new.status = 'open' and old.status = 'coming' then
     insert into push_queue (sub_id, title, body, url)
-    select l.sub_id, old.helper_name || ' can''t come after all', 'Your pickup is open again for the others', '/'
+    select l.sub_id, old.helper_name || ' can''t come after all', 'Your request is open again, so others still see it.', '/'
       from push_links l join push_subs s on s.id = l.sub_id where l.pickup_id = new.id and l.role = 'asker' and coalesce((s.prefs->>'pickup')::boolean, true);
   end if;
   return null;
@@ -882,9 +886,9 @@ create or replace function push_tick() returns void language plpgsql security de
 declare r record;
 begin
   for r in select id, leave_at from cab_sessions where status in ('waiting', 'full') and leave_at between now() + interval '9 minutes' and now() + interval '10 minutes' loop
-    if not exists (select 1 from push_queue q where q.url = '/#ride-' || r.id and (q.title like 'Your ride leaves in 10 minutes%' or q.title like 'Your taxi leaves in 10 minutes%')) then
-      perform push_to_ride(r.id, null, 'soon', 'Your taxi leaves in 10 minutes', 'At ' || push_bir_clock(r.leave_at) || ' from the landing taxi stand · ' ||
-        (select coalesce(sum(1 + extra), 0) from cab_passengers where session_id = r.id and left_at is null) || ' going');
+    if not exists (select 1 from push_queue q where q.url = '/#ride-' || r.id and (q.title like 'Your ride leaves in 10 minutes%' or q.title like 'Your taxi leaves in 10 minutes%' or q.title like '10 minutes to your taxi%')) then
+      perform push_to_ride(r.id, null, 'soon', '10 minutes to your taxi', push_bir_clock(r.leave_at) || ' from the landing taxi stand · ' ||
+        (select coalesce(sum(1 + extra), 0) from cab_passengers where session_id = r.id and left_at is null) || ' of you going.');
     end if;
   end loop;
   delete from push_queue where created_at < now() - interval '2 days';
@@ -906,7 +910,7 @@ begin
    where status in ('waiting', 'full') and vehicle <> 'own' and (coalesce(leave_at, created_at) at time zone 'Asia/Kolkata')::date = v_today;
   insert into push_queue (sub_id, title, body, url)
   select s.id, '☀ Billing looks flyable from ' || p_from,
-         case when v_rides = 0 then 'Nobody is going up yet: start the first ride' when v_rides = 1 then '1 ride going up today' else v_rides || ' rides going up today' end, '/'
+         case when v_rides = 0 then 'Nobody is going up yet. Start the first ride.' when v_rides = 1 then '1 taxi is going up today. Join it, or start yours.' else v_rides || ' taxis are going up today. Join one, or start yours.' end, '/'
     from push_subs s where coalesce((s.prefs->>'morning')::boolean, false);
   get diagnostics v_n = row_count;
   return v_n;
