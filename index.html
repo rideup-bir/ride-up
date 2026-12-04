@@ -743,6 +743,7 @@
   /* each section: a small green label, then one card per point, numbered 1, 2, 3… within the section */
   .g-sec-h { font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--green); margin: 24px 4px 10px; }
   section:first-child > .g-sec-h { margin-top: 6px; }
+  [id^="r2c-"] { scroll-margin: calc(70px + env(safe-area-inset-top, 0px)) 0 calc(88px + env(safe-area-inset-bottom, 0px)); }
   .g-page { margin: 0 0 10px; padding: 12px 14px 10px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); font-size: 15.5px; line-height: 1.45; scroll-margin-top: calc(150px + env(safe-area-inset-top, 0px)); transition: border-color .3s; }
   .g-page h3 { font-size: 19px; line-height: 1.25; margin: 0 0 8px; }
   .g-page h3::before { content: "•"; color: var(--green); margin-right: 8px; }
@@ -8359,7 +8360,10 @@ if (window.CW_FRAME) {
     var k = b.dataset.r2, session = allSessions.filter(function (s) { return s.id === b.dataset.id; })[0];
     if (k === "row") {
       if (e.target.closest("button, input, a, label, .ride-menu")) return;
-      r2.open = r2.open === b.dataset.id ? null : b.dataset.id; r2.join.n = 0; rideMenuFor = null; renderSessions(); return;
+      r2.open = r2.open === b.dataset.id ? null : b.dataset.id; r2.join.n = 0; rideMenuFor = null; renderSessions();
+      // time to "You're in": an opened ride shows its Join button whole, never hidden under the bottom bar (scrolls only if needed)
+      if (r2.open) { var oid = r2.open; setTimeout(function () { var el = $("r2c-" + oid); if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 60); }
+      return;
     }
     if (k === "day" || k === "tday") { r2.day = b.dataset.d; if (r2.at !== null && k === "day") r2.at = null; if (k === "tday") r2Tray(); renderSessions(); return; }
     if (k === "at") { r2.at = parseInt(b.dataset.m, 10); if (b.dataset.d) r2.day = b.dataset.d; r2.q = ""; $("r2Q").blur(); r2OpenTray(false); renderSessions(); logEvent("search", "time"); return; }
