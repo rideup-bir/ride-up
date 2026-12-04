@@ -2877,7 +2877,7 @@
         <article class="g-page" id="help-weather" data-kw="weather now take-off billing landing wind gusts verdict go fly careful avoid" data-shot="wx-now">
           <h3>Weather · Now</h3>
           <ol><li>The view from Billing take-off with the weather on it.</li><li><b>Go Fly · Careful · Avoid</b>, with the reason in a sentence below.</li><li>Wind at take-off and landing, cloud base, the next hours.</li></ol>
-          <p>It's a quick reading of forecasts, not a flying briefing. You decide.</p>
+          <p>It's a quick reading of forecasts, not a flying briefing. Gusts are shown but not judged (Settings → About the forecasts). You decide.</p>
         </article>
         <article class="g-page" id="help-compass" data-kw="compass arrow windsock head wind cross tail wind direction north" data-shot="wx-compass">
           <h3>The Compass and Windsock</h3>
@@ -3031,6 +3031,7 @@
       <p><b>Their limits.</b> Mountains make their own weather. Models can be wrong, especially about wind, thermals, cloud base and afternoon storms, and more so the further ahead you look.</p>
       <p><b>When models disagree,</b> Ride Up shows the safer number with a red outline. Tap it to see what each model said.</p>
       <p><b>Go Fly · Careful · Avoid</b> is a quick reading of the numbers against cautious limits for most pilots, not a permission to fly. Later days get no verdict: they're too uncertain.</p>
+      <p><b>Gusts are shown but not judged.</b> On a sunny day the models forecast gusts about three times the wind, even when it's calm and flyable, because thermals count as gusts. So Go Fly · Careful · Avoid and the morning message look at the wind, rain, storms and cloud, never the gust number. Read the gusts yourself, and watch the windsock.</p>
       <p class="info-hl">You decide. Look at the sky, talk to local pilots and instructors, and when in doubt, don't launch.</p>
     </div>
     <!-- 3. Licences & Credits: a short summary, then two folds -->
@@ -6653,7 +6654,7 @@ if (window.CW_FRAME) {
       else if (cur === 45 || cur === 48) kind = "fog";
       else if (snowNow) kind = "snow";
       else if (rainNow) kind = "rain";
-      else if (gust > 32 || wind > 25) kind = "wind";
+      else if (wind > 25) kind = "wind";   // wind only: gusts are not judged (About the forecasts)
       else if (overBack) kind = "back";
       else if (cape > 1000) kind = m < 12 * 60 ? "build" : "buildLate";
       else if (cur === 3 || lc.cloud_cover > 75) kind = "grey";
@@ -9011,7 +9012,7 @@ if (window.CW_FRAME) {
   // pilots; Later days get no verdict. See Settings → About the forecasts.
   var WX2 = { sw: { lat: 32.0574, lon: 76.7439, elev: 2404, face: 240 }, se: { lat: 32.0587, lon: 76.7451, elev: 2407, face: 125 }, land: { lat: 32.0422, lon: 76.7078, elev: 1400 } };
   var WX2_VIEW = 232;   // the painting looks toward 232° (SW) from the take-off
-  var WX2_LIM = { go: { w: 15, g: 20, gap: 8 }, careful: { w: 24, g: 28, gap: 12 } };   // km/h: cautious, from published P2 guidance
+  var WX2_LIM = { go: { w: 15 }, careful: { w: 24 } };   // km/h: cautious, from published P2 guidance; gusts not used (see About the forecasts)
   var wx2 = null, wx2m = null, wx2At = 0, wx2Tab = "now", wx2Day = null, wx2Hours = false, wx2SunFlip = false;
   var WX2_H = "temperature_2m,dew_point_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation_probability,precipitation,weather_code,cloud_cover,cloud_cover_low,cape,lifted_index,boundary_layer_height,visibility,wind_speed_700hPa,wind_direction_700hPa,is_day";
   async function loadWx2(force) {
@@ -9058,11 +9059,11 @@ if (window.CW_FRAME) {
     var avoid = [], careful = [];
     if (code >= 95 || storm === "High") avoid.push("storms likely");
     if (rain >= 60 || pr >= 1) avoid.push("rain");
-    if (w > WX2_LIM.careful.w) avoid.push("strong wind (" + windStr(w) + ")"); else if (g > WX2_LIM.careful.g) avoid.push("strong gusts (" + windStr(g) + ")");
+    // gusts are not part of the verdict (user, 04.12.2026): the models give daytime gusts about 3x the wind on every thermal day
+    if (w > WX2_LIM.careful.w) avoid.push("strong wind (" + windStr(w) + ")");
     if (cb < WX2.sw.elev + 100) avoid.push("cloud on the take-off");
     if (avoid.length) return { v: "avoid", why: avoid, w: w, g: g, dir: dir, rel: rel, relSE: relSE, cb: cb, storm: storm };
     if (w > WX2_LIM.go.w) careful.push("a strong breeze (" + windStr(w) + ")");
-    if (g > WX2_LIM.go.g) careful.push("gusts to " + windStr(g)); else if (gap > WX2_LIM.go.gap) careful.push("gusty air");
     if (rel === "Tail wind" && w >= 6) careful.push(relSE === "Head wind" ? "wind from behind the SW take-off (better at the SE one)" : "wind from behind the take-off");
     if (rel === "Cross wind" && w >= 12) careful.push("a cross wind");
     if (rain >= 30) careful.push("a chance of rain (" + rain + "%)");
