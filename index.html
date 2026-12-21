@@ -70,6 +70,11 @@
   .brand .ver { display: flex; flex-direction: column; gap: 7px; }
   .brand .ver .bar { flex: none; width: 100%; }
   .bar { flex: 1; display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; height: 12px; }
+  /* the bar is the way into the little game (game/play.js): LOADING -> intro -> game */
+  .play { display: flex; flex-direction: column; gap: 8px; width: 100%; padding: 6px 0 8px; margin: -6px 0 -8px; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; touch-action: manipulation; }
+  .play .hint { display: flex; justify-content: space-between; align-items: flex-start; }
+  .play:focus-visible { outline: 3px solid #8FE3B0; outline-offset: 4px; }
+  .play:active .bar i.on { background: var(--cream); }
   .bar i { background: #26314F; }
   .bar i.on { background: var(--amber); box-shadow: inset 0 -3px 0 #C9801F; }
   .bar i.blink { animation: blink 1s steps(1) infinite; }
@@ -102,7 +107,8 @@
 
   <div class="brand">
     <div class="line"><canvas class="t" data-t="RIDE UP" data-s="3" data-c="amber" role="img" aria-label="Ride Up"></canvas><span>share a taxi from the Bir landing ground up to <span class="nw">take-off</span></span></div>
-    <div class="ver" role="img" aria-label="Version 2, launching soon"><canvas class="t" data-t="VERSION 2: LAUNCHING SOON" data-s="2" data-c="cream" aria-hidden="true"></canvas><div class="bar" id="bar" aria-hidden="true"></div></div>
+    <div class="ver"><canvas class="t" data-t="VERSION 2: LAUNCHING SOON" data-s="2" data-c="cream" role="img" aria-label="Version 2: launching soon"></canvas>
+      <button class="play" id="play" type="button" aria-label="Loading. Tap to play a small game while you wait"><span class="bar" id="bar" aria-hidden="true"></span><span class="hint" aria-hidden="true"><canvas class="t" data-t="LOADING..." data-s="2" data-c="dim"></canvas><canvas class="t" id="playHint" data-t="TAP TO PLAY >" data-s="2" data-c="amber"></canvas></span></button></div>
   </div>
 
   <div class="px strip">
@@ -140,7 +146,7 @@
     "?":"01110100010000100010001000000000100", "+":"00000001000010011111001000010000000", "-":"00000000000000011111000000000000000",
     ">":"10000110001110011110111001100010000", " ":"00000000000000000000000000000000000"
   };
-  var COL = { amber: "#F5B13D", cream: "#F3E6C8", red: "#F2707A" };
+  var COL = { amber: "#F5B13D", cream: "#F3E6C8", red: "#F2707A", dim: "#A9B3C7" };
   // lowercase and marks: variable width, 9 rows (0-1 ascenders, 2-6 body, 7-8 descenders); "x" = a dot
   var L = {
     a:[2,".xx.","...x",".xxx","x..x",".xxx"], b:[0,"x...","x...","xxx.","x..x","x..x","x..x","xxx."], c:[2,".xxx","x...","x...","x...",".xxx"],
@@ -190,6 +196,17 @@
   for (var i = 0; i < 12; i++) bar.appendChild(document.createElement("i"));
   var n = 0;
   (function step() { if (n < 10) { bar.children[n++].className = "on"; setTimeout(step, still ? 0 : 140); } else bar.children[10].className = "blink"; })();
+
+  // ---------- tap the bar: LOADING, then the intro, then the game (all in game/play.js, fetched only now) ----------
+  $("play").onclick = function () {
+    var H = window.HTH = window.HTH || {}, hint = $("playHint");
+    try { H.ac = H.ac || new (window.AudioContext || window.webkitAudioContext)(); H.ac.resume(); } catch (e) {}   // sound may only start from a tap
+    if (H.open) return H.open(); if (H.busy) return; H.busy = true; pixelText(hint, "STARTING...", 2, COL.amber);
+    var s = document.createElement("script"); s.src = "game/play.js";
+    s.onload = function () { H.busy = false; pixelText(hint, hint.dataset.t, 2, COL.amber); H.open(); };
+    s.onerror = function () { H.busy = false; s.remove(); pixelText(hint, "NO SIGNAL. TRY AGAIN", 2, COL.amber); };
+    document.body.appendChild(s);
+  };
 
   // ---------- weather now: Open-Meteo, Billing take-off and Bir landing (the same spots as the app) ----------
   // 9x9 pixel icons: . empty, a amber, c cream, g grey, b blue
