@@ -59,14 +59,14 @@
      https address, so update these if the site's address changes. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ride Up">
-<meta property="og:title" content="Ride Up · Bir-Billing">
-<meta property="og:description" content="Share a taxi from the landing ground up to take-off. No sign-up.">
+<meta property="og:title" content="Ride Up">
+<meta property="og:description" content="Share a taxi up to take-off at Bir">
 <meta property="og:url" content="https://rideup.pages.dev/">
-<meta property="og:image" content="https://rideup.pages.dev/share-card.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A polaroid of the Bir landing ground under the Dhauladhar ridge, with the handwritten line: A Community Tool for a Few Pilot People to plan &amp; share a Ride Up for next take-off, and more..">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://rideup.pages.dev/share/icon.png">
+<meta property="og:image:width" content="160">
+<meta property="og:image:height" content="160">
+<meta property="og:image:alt" content="The Ride Up icon">
+<meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon-48.png" type="image/png">
@@ -2352,6 +2352,93 @@
   html.r90 #feedbackOverlay .sheet > label { margin: 20px 0 10px; } html.r90 #settingsOverlay .st-av { width: 44px; height: 44px; font-size: 20px; } html.r90 .overlay:not(#askOverlay):not(.pop-ov):not(#chatOverlay) > .sheet > .sheet-head { min-height: 60px; }  html.r90 .overlay:not(#askOverlay):not(.pop-ov):not(#chatOverlay) .sheet-x { height: 60px; }
   html.r90 .ab-g { padding-top: 11px; padding-bottom: 10px; }
   html.r90 #rideOverlay .rp-link { font-weight: 700; font-size: 14px; } html.r90 #rideOverlay .rp-cancel { text-decoration: underline; text-underline-offset: 3px; }
+  /* ===== CALM (24.12.2026, the user: "too cluttered and busy, space out items, declutter"). One loud thing on a page: the
+     orange button. Pixel letters only on page titles and that button. Cards are a plain fill: no frame, no inner line, no shadow.
+     Lines are thin and pale. What is chosen gets an amber line under it. */
+  html.vario.r90 { --p-tsh: transparent; --f-line: var(--f-hair); --calm: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  html.vario.r90:not([data-mode="dark"]) { --v-bg: #F4ECD9; --v-card: #FFFBF1; --v-hair: #E4D9BF; }
+  html.vario.r90[data-mode="dark"] { --v-hair: #263352; --p-tsh: transparent; --f-line: var(--f-hair); }
+  html.vario.r90 :is(#calm, .r2c, .r2-emp, .r2-game, .r2-fullpic, .w2-hrs, .w2-best, .w2-cbc, .ab-g, .ab-gh, .st-group, .sos-card, .help-radio, .help-row, .w2-day, .w2-day.px, .ab-rows, .sos-what, .g-card, .ss-tile) { border: 0 !important; border-image: none !important; box-shadow: none !important; background-color: var(--v-card) !important; }
+  html.vario.r90 :is(.pop, .pop-sheet, .more-menu, .ride-menu) { box-shadow: none !important; }
+  html.vario.r90 .pad { padding-left: 20px; padding-right: 20px; }
+
+  /* small buttons and choices: plain letters, a thin line */
+  html.vario.r90 :is(.r2-chipset button, .fp-g button, .rp-friends button, .go-r .go-j, .go-r button, .sos-card button, .r2-b, .ab-x a, .ab-x button, #feedbackTopic .pick) { font: 600 15px/1.1 var(--calm) !important; text-transform: none !important; letter-spacing: 0 !important; box-shadow: none !important; }
+  html.vario.r90 :is(.r2-chipset button, #feedbackTopic .pick, .rp-friends button, .fp-g button).on { box-shadow: none !important; font-weight: 700 !important; }
+  /* day and section tabs: words on the page, an amber line under the chosen one */
+  html.vario.r90 :is(#r2Chips, .r2-seg) { gap: 22px; background: none; align-items: center; justify-content: flex-start; }
+  html.vario.r90 :is(#r2Chips button:not(.ic), .r2-seg button), html.vario.r90[data-mode="light"] #r2Chips button:not(.on):not(.ic) { flex: 0 0 auto; width: auto; min-height: 44px; padding: 0 2px !important; font: 600 17px/1 var(--calm) !important; letter-spacing: 0 !important; text-transform: none !important; background: none !important; border: 0 !important; border-image: none !important; color: var(--v-soft) !important; box-shadow: none !important; }
+  html.vario.r90 :is(#r2Chips button:not(.ic), .r2-seg button).on { color: var(--v-ink) !important; font-weight: 700 !important; box-shadow: inset 0 -3px 0 var(--v-cta) !important; }
+  html.vario.r90 #r2Chips { margin: 0 0 14px !important; padding: 0; } html.vario.r90 #r2Chips::before { content: none !important; }
+  html.vario.r90 #r2Chips .ic, html.vario.r90[data-mode="light"] #r2Chips .ic:not(.on), html.vario.r90[data-mode="light"] #tab-now:has(.r2c.open) #r2Chips .ic:not(.on) { flex: 0 0 44px; width: 44px; height: 44px; margin-right: -4px; background: none !important; border: 0 !important; border-image: none !important; box-shadow: none !important; color: var(--v-ink) !important; }
+  html.vario.r90 #r2Chips .ic + .ic { margin-left: -18px; } html.vario.r90 #r2Chips .ic.on { box-shadow: inset 0 -3px 0 var(--v-cta) !important; }
+
+  /* the picture: two words and the weather on it, no boxes */
+  html.vario.r90 #stage::after { height: 0; } html.vario.r90 .ru-body { padding-top: 12px; }
+  html.vario.r90 #stage::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 92px; background: linear-gradient(180deg, rgba(5, 9, 18, .62), rgba(5, 9, 18, 0)); pointer-events: none; }
+  html.vario.r90 #stage :is(.ru-name, .ru-wx, .ru-gear) { z-index: 2; background: none !important; box-shadow: none !important; min-width: 0; }
+  html.vario.r90 .ru-name { left: 20px; padding: 0; top: calc(14px + env(safe-area-inset-top, 0px)); } html.vario.r90 #stage .ru-wx { left: 20px; padding: 0; top: calc(38px + env(safe-area-inset-top, 0px)); text-shadow: 0 1px 3px rgba(5, 9, 18, .8); }
+  html.vario.r90 .ru-gear { right: 8px; top: calc(8px + env(safe-area-inset-top, 0px)); }
+
+  /* rides */
+  html.vario.r90 .ru-body { padding-left: 20px !important; padding-right: 20px !important; } html.vario.r90 .r2 { padding-left: 0 !important; padding-right: 0 !important; } html.vario.r90 .r2c { margin: 0 0 12px; padding: 18px 18px 16px; }
+  html.vario.r90 .r2-top { grid-template-columns: 118px 1fr; gap: 14px; } html.vario.r90 .r2-time b { font-size: 28px; color: var(--v-ink); } html.vario.r90 .r2-time span { font: 500 13px/1.3 var(--calm); letter-spacing: 0; text-transform: none; color: var(--v-soft); display: block; margin-top: 5px; }
+  html.vario.r90 .r2-mid { margin-top: 1px; } html.vario.r90 .r2-l1 b { margin-top: 3px; }
+  html.vario.r90 .r2c.mine:not(#calm) { box-shadow: inset 4px 0 0 var(--v-go) !important; } html.vario.r90 .r2c.open { padding-bottom: 20px; }
+  html.vario.r90 .r2c.open .r2-top :is(.r2d, .r2-dots) { display: none; } html.vario.r90 .r2-p small { display: none; } html.vario.r90 .r2-car { font-size: 14px; color: var(--v-soft); }
+  html.vario.r90 .r2-people { display: grid; gap: 12px; margin: 14px 0 6px; } html.vario.r90 .r2-hr, html.vario.r90 .r2c.open .r2-ppl, html.vario.r90 .r2-open { border-top: 1px solid var(--v-hair) !important; }
+  html.vario.r90 .r2-join { gap: 18px; } html.vario.r90 .r2-join > .r2-fr { margin-top: 12px; } html.vario.r90 .r2-fr > span { display: block; margin-bottom: 10px; font-size: 14.5px; color: var(--v-ink); }
+  html.vario.r90 .r2-res { display: block; border: 0 !important; border-image: none !important; background: none !important; padding: 0; } html.vario.r90 .r2-res span { display: block; font-size: 16px; line-height: 1.45; } html.vario.r90 .r2-res small { display: block; margin-top: 3px; font-size: 13px; color: var(--v-soft); }
+  html.vario.r90 .r2-as { order: 9; text-align: center; font-size: 14px; color: var(--v-soft); margin: -8px 0 -10px; }
+  html.vario.r90 .r2-emp { padding: 30px 20px; margin: 4px 0 0; } html.vario.r90 .r2-emp span { margin-top: 8px; line-height: 1.45; } html.vario.r90 .r2-game { margin-top: 14px; padding: 18px 20px; } html.vario.r90 .r2-game b { color: var(--v-ink); } html.vario.r90 .r2-game span { color: var(--v-soft); }
+  /* on a page with its own orange button, the one in the bar goes quiet */
+  html.vario.r90 body:has(#tab-now.active .r2c.open .r2-go2) .r2-gobtn, html.vario.r90 body:has(#feedbackOverlay:not(.hidden)) .r2-gobtn { background: none !important; color: var(--v-ink) !important; box-shadow: none !important; border-image: var(--f-hair) 2 / 2px !important; }
+  html.vario.r90 .tabbar { border-top: 1px solid var(--v-hair) !important; box-shadow: none; } html.vario.r90 .tab-btn .tab-label { text-transform: none; letter-spacing: 0; font-size: 12px; }
+
+  /* page heads */
+  html.vario.r90 .pg-head, html.vario.r90 .overlay:not(#askOverlay):not(.pop-ov) .sheet-head, html.vario.r90 .ab-ghead { background: var(--v-bg); border-bottom: 0; } html.vario.r90 .pg-head { padding-left: 20px; }
+  html.vario.r90 .hq { background: none; border: 0; border-image: none; color: var(--v-soft); } html.vario.r90 #tab-map .ab-head .ab-hq, html.vario.r90 #tab-map .ab-head .ab-back { background: none !important; }
+  html.vario.r90 :is(.st-gt, .st-sec, .sos-sec, .r2-h) { font: 600 14px/1.3 var(--calm) !important; letter-spacing: 0 !important; text-transform: none; color: var(--v-soft) !important; }
+
+  /* pop-ups */
+  html.vario.r90 .pop { padding: 24px 22px 22px !important; } html.vario.r90 .pop-t, html.vario.r90 #rpCar { color: var(--v-ink); }
+  html.vario.r90 .go-sw { border: 0 !important; border-image: none !important; background: none; } html.vario.r90 .go-strip { background-color: transparent !important; } html.vario.r90 .go-hint, html.vario.r90 #rpNeed { display: none; }
+  html.vario.r90 .go-live { border: 0 !important; padding: 0 !important; background: none !important; margin: 14px 0 4px; }
+  html.vario.r90 .go-r { border: 0 !important; border-image: none !important; background: none; padding: 10px 0; margin: 0; border-top: 1px solid var(--v-hair) !important; } html.vario.r90 .go-r b { color: var(--v-ink); } html.vario.r90 .go-r button { color: var(--p-amber) !important; border: 0 !important; border-image: none !important; background: none !important; font-weight: 700 !important; min-height: 44px; margin-right: -8px; }
+  html.vario.r90 #goStart { margin-top: 16px; } html.vario.r90 #rideOverlay .pop { gap: 18px; } html.vario.r90 #rpCar { font: 700 17px/1.2 var(--calm) !important; text-transform: none; }
+
+  /* weather */
+  html.vario.r90 .wx2-seg { margin: 0 0 14px; } html.vario.r90 .wx2 { padding-top: 0; } html.vario.r90 .wx2 #wx2Body { padding-top: 0; margin-top: 0; } html.vario.r90 #wx2Body { display: flex; flex-direction: column; gap: 16px; } html.vario.r90 #wx2Body > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+  html.vario.r90 :is(#wxRadar, .w2-art) { border: 0 !important; border-image: none !important; } html.vario.r90 .w2-vd { font: 700 15px/1.1 var(--calm); text-transform: none; padding: 8px 11px; } html.vario.r90 .w2-say { font-size: 16px; line-height: 1.45; font-weight: 500; }
+  html.vario.r90 :is(.w2-cards, .w2-small.three) { display: block; background: var(--v-card); padding: 4px 18px; }
+  html.vario.r90 :is(#calm, .w2-cards .w2-c, .w2-small.three .w2-s) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; width: 100%; box-sizing: border-box; padding: 13px 0 !important; border: 0 !important; border-image: none !important; background: none !important; box-shadow: none !important; text-align: left; align-items: baseline; }
+  html.vario.r90 :is(#calm, .w2-cards .w2-c + .w2-c, .w2-small.three .w2-s + .w2-s) { border-top: 1px solid var(--v-hair) !important; }
+  html.vario.r90 :is(.w2-c, .w2-s) small { grid-column: 1; grid-row: 1; font: 600 15px/1.3 var(--calm) !important; color: var(--v-ink); } html.vario.r90 .w2-c .w2-rel { grid-column: 1; grid-row: 2; font-weight: 400; font-size: 13.5px; color: var(--v-soft); text-align: left; }
+  html.vario.r90 :is(.w2-c, .w2-s) b { grid-column: 2; grid-row: 1; text-align: right; font: 700 18px/1.2 var(--v-data) !important; } html.vario.r90 .w2-c > span:not(.w2-rel), html.vario.r90 .w2-s > span { grid-column: 2; grid-row: 2; text-align: right; font-size: 13.5px; color: var(--v-soft); }
+  html.vario.r90 .w2-best { padding: 20px 18px; gap: 6px; } html.vario.r90 .w2-hrs { padding: 14px 18px; } html.vario.r90 .w2-best small { font: 600 15px/1.3 var(--calm) !important; color: var(--v-soft); }
+  html.vario.r90 .w2-day.px { padding: 15px 18px; } html.vario.r90 .w2-cal { background: none; box-shadow: none; } html.vario.r90 .w2-cal i { color: var(--v-ink); } html.vario.r90 .w2-cal b { color: var(--v-soft); }
+  html.vario.r90 #wx2Body:has(.w2-day) { gap: 10px; } html.vario.r90 #wxReport { background: none !important; color: var(--v-ink) !important; box-shadow: none !important; border-image: var(--f-hair) 2 / 2px !important; font: 600 16px/1.1 var(--calm) !important; text-transform: none; width: 100%; } html.vario.r90 .w2-det .w2-cbc small { display: none; }
+
+  /* SOS, Around Bir, Settings, Feedback */
+  html.vario.r90 .sos2 { display: flex; flex-direction: column; gap: 14px; } html.vario.r90 .sos2 > * { margin-top: 0 !important; margin-bottom: 0 !important; } html.vario.r90 .sos-sec { margin-top: 12px !important; }
+  html.vario.r90 .sos-big a { border: 0; box-shadow: none !important; border-image: none; padding: 18px 14px; } html.vario.r90 .sos-card, html.vario.r90 .help-radio { padding: 16px 18px; }
+  html.vario.r90 .sos-what button, html.vario.r90 .ab-rows .ab-r { border-bottom: 1px solid var(--v-hair) !important; } html.vario.r90 .sos-what button { min-height: 54px; padding: 0 18px !important; } html.vario.r90 .ab-rows .ab-r { padding: 15px 18px; }
+  html.vario.r90 .ab-n { background: none; color: var(--v-soft); }
+  html.vario.r90 .ab-grid { gap: 12px; } html.vario.r90 .ab-grid .ab-g { display: flex; flex-direction: row; align-items: center; gap: 12px; min-height: 68px; padding: 12px 14px; } html.vario.r90 .ab-grid .ab-g > span:not(.ab-ic) { display: none; } html.vario.r90 .ab-ic { margin: 0; flex: 0 0 26px; } html.vario.r90 .ab-grid .ab-g u { display: none; } html.vario.r90 .ab-grid .ab-g b { margin: 0; }
+  html.vario.r90 #tab-map .ab-head { background-position: 50% 46% !important; } html.vario.r90 #tab-map .ab-head::after { background: linear-gradient(180deg, rgba(5, 9, 18, .66), rgba(5, 9, 18, .12) 45%, rgba(5, 9, 18, .7)); }
+  html.vario.r90 .st-group { padding: 4px 18px; } html.vario.r90 .st-group > .st-row + .st-row, html.vario.r90 .more-menu button { border-top: 1px solid var(--v-hair); } html.vario.r90 .st-row { min-height: 56px; } html.vario.r90 .st-row .st-tx small { display: none; }
+  html.vario.r90 .st-gt { margin-top: 24px; margin-bottom: 8px; } html.vario.r90 .community-note { background: none; border: 0; border-image: none; padding: 0; margin-bottom: 4px; } html.vario.r90 .community-note p { font-size: 15px; line-height: 1.45; }
+  html.vario.r90 .rm-i { border-bottom: 1px solid var(--v-hair); }
+  html.vario.r90 #wxRadar { position: relative; z-index: 0; isolation: isolate; } html.vario.r90 .pg-head { z-index: 60; }
+  html.vario.r90 .ss-sky { background-position: 40% 38% !important; } html.vario.r90 .w2-det summary, html.vario.r90 .w2-more { color: var(--p-amber) !important; }
+  html.vario.r90 #r2Search { border: 0 !important; box-shadow: none !important; background: none !important; } html.vario.r90 .r2-tray { background: var(--v-card) !important; border: 0 !important; box-shadow: none !important; padding: 14px; } html.vario.r90 .fp-h h2 { color: var(--v-ink); }
+  html.vario.r90 #whatPop .pop :is(a, button).sos-res, html.vario.r90 #whatPop .wd-res { border: 2px solid transparent !important; border-image: var(--f-hair) 2 / 2px !important; }
+  html.vario.r90 #tab-now:has(.r2c.open) #r2Chips button:not(.on) { background: none !important; border: 0 !important; border-image: none !important; }
+  html.vario.r90 .go-pop > * { flex: none; } html.vario.r90 #whatPop .sos-big.sm .sos-res { border: 2px solid transparent !important; border-image: var(--f-hair) 2 / 2px !important; }
+  html.vario.r90 .g-toc :is(button, summary, b, h3, h4) { color: var(--v-ink); } html.vario.r90 .g-toc :is([aria-current], .on, .cur) { background: none !important; color: var(--p-amber) !important; } html.vario.r90 .g-idx-btn { color: var(--v-ink); border-color: var(--v-hair); }
+  @media (max-height: 640px) { html.vario.r90 .go-pop { padding: 16px 18px 14px !important; } html.vario.r90 .go-pop .go-r { padding: 2px 0; } html.vario.r90 .go-pop .go-live { margin: 4px 0; } html.vario.r90 #goStart { margin-top: 8px; } }
+  html.vario.r90 .r2-send { background: none !important; color: var(--v-ink) !important; box-shadow: none !important; border-image: var(--f-hair) 2 / 2px !important; font: 600 15px/1.1 var(--calm) !important; text-transform: none; }
+  html.vario.r90 #guideOverlay :is(.g-page, article) { border: 0 !important; box-shadow: none !important; } html.vario.r90 #guideOverlay .sheet-head h2 { line-height: 60px !important; } html.vario.r90 #guideOverlay .g-search button { background: none !important; color: var(--v-ink) !important; } html.vario.r90 .g-fab { background: var(--v-card) !important; color: var(--v-ink) !important; box-shadow: none !important; border: 2px solid var(--v-hair) !important; }
 /*R90-END*/
 </style>
 </head>
@@ -4880,7 +4967,8 @@ if (window.CW_FRAME) {
       // whole dots on the phone's own dots where that fits, so every dot is the same size; the field stays in view, above the buttons
       place: function (st, sw, sh) {
         var d = window.devicePixelRatio || 1, k0 = Math.max(sw / W, sh / H), k = Math.ceil(k0 * d - .0005) / d; if (k / k0 > 1.12) k = k0;
-        var c = $("stageScene"); c.style.width = W * k + "px"; c.style.height = H * k + "px"; c.style.top = sh - H * k + "px"; c.style.left = Math.round((sw - W * k) * .62) + "px"; c.style.transform = "";
+        var c = $("stageScene"); c.style.width = W * k + "px"; c.style.height = H * k + "px"; c.style.top = -Math.round(Math.max(0, Math.min(128, 338 - sh / k, H - sh / k)) * k) + "px";   // the peaks (dots 135-200) are always in view, the field ends near dot 338
+         c.style.left = Math.round((sw - W * k) * .62) + "px"; c.style.transform = "";
       }
     };
   })();
@@ -5392,7 +5480,7 @@ if (window.CW_FRAME) {
     if (!contactsLoaded[groupId]) { toast("Still loading numbers — try again in a moment."); return; }
     var phone = contactCache[personId];
     if (!phone) { toast(personName + " isn't sharing a WhatsApp number."); return; }
-    openWa(phone, "Hi " + personName + ", about " + groupName + " on Ride Up");
+    openWa(phone, "Hi " + personName + ", about " + groupName);
   }
 
   function seatsHtml(people, capacity, mineId) {
@@ -6685,7 +6773,8 @@ if (window.CW_FRAME) {
     return SITE_URL + "p/" + (+date.slice(8)) + "-" + ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"][+date.slice(5, 7) - 1] + clockFlag();
   }
   function planShareText(date, time) {
-    return "🪂 Heading up to fly " + onDay(date) + " around " + slotLabel(time) + ". Anyone sharing a taxi? Add your plan on Ride Up 👇\n" + planLink(date);
+    var d = new Date(date + "T00:00:00Z"), bir = function (n) { return new Date(Date.now() + 330 * 60000 + n * 86400000).toISOString().slice(0, 10); }, wd = date === bir(0) ? "today" : date === bir(1) ? "tomorrow" : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d.getUTCDay()] + " " + d.getUTCDate() + " " + ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][d.getUTCMonth()];
+    return "🪂 Flying " + wd + ", " + slotLabel(time) + "\n" + planLink(date);
   }
 
   // ---------- THE MOOD LINE ----------
@@ -6819,7 +6908,8 @@ if (window.CW_FRAME) {
       H = Math.max(180, Math.round(ruTall() * 0.26));   // 2.0: rides start higher up the screen
       if ($("ruBody").classList.contains("is-empty")) H = Math.max(H, Math.round(ruTall() * 0.37) + ($("heroBody").offsetHeight || 0));
       if (window.r2NoRides) H = Math.max(H, Math.round(ruTall() * (window.RU_90 ? 0.26 : 0.40)));   // nobody going: the painting gets more room (Sheet 74)
-      if (window.RU_VARIO) H += 66;   // Vario (Sheet 74): Today, Tomorrow, search and sort sit on the painting
+      if (window.RU_90) H = Math.max(212, Math.round(ruTall() * .33));   // peaks to field; the day buttons sit below it
+      else if (window.RU_VARIO) H += 66;   // Vario (Sheet 74): Today, Tomorrow, search and sort sit on the painting
     }
     st.style.height = H + "px";
     if (window.RU_90) { pxScene.place(st, W, H); return; }
@@ -8378,13 +8468,12 @@ if (window.CW_FRAME) {
     if (DEMO) { toast("In live Ride Up, this opens WhatsApp with your message ready. You pick the group."); return; }
     openWa("", text);
   }
-  // "🚕 Sharing a taxi up to take-off (Alto), 2 seats left." (the sender's own clock setting); a lift: "🚗 Lift up to take-off from Landing area at 10:30 am, …".
-  // The link opens this ride, and its WhatsApp preview shows car · seats · time (never names).
+  // Few words, only what this link is about (24.12.2026): a ride = "🚕 10:30 am, 2 seats left", a plan = "🪂 Flying …, 9:00 am".
+  // The link's own preview (small icon) says the car, the seats and the time (never names).
   function shareCabToWhatsApp(session) {
     var c = describeCab(session), seats = c.needed + " " + plural(c.needed, "seat", "seats") + " left";
-    var head = c.s.vehicle === "own" ? "🚗 Lift up to take-off" + (c.s.pickup ? " from " + c.s.pickup : "") + (c.leaveAt ? " at " + clock(c.leaveAt) : "") + ", " + seats
-      : "🚕 Sharing a taxi up to take-off (" + carName(c) + "), " + (c.leaveAt ? "leaving " + leaveWords(c.leaveAt) + ", " : "") + seats;
-    shareToWhatsApp(head + ". Hop in on Ride Up 👇\n" + SITE_URL + "r/" + c.s.id.slice(0, 6) + clockFlag(), "cab");
+    var head = (c.s.vehicle === "own" ? "🚗 " : "🚕 ") + (r2Day(r2When(c)) === "tomorrow" ? "Tomorrow " : "") + clock(r2When(c)) + ", " + seats;
+    shareToWhatsApp(head + "\n" + SITE_URL + "r/" + c.s.id.slice(0, 6) + clockFlag(), "cab");
   }
   function sharePlanToWhatsApp(planId) {
     var p = allPlans.filter(function (x) { return x.id === planId; })[0]; if (!p) return;
@@ -8393,7 +8482,7 @@ if (window.CW_FRAME) {
   }
   async function shareApp() {
     logEvent("share_app");
-    var text = "Sharing a taxi from the Bir landing up to take-off, made easy. Try Ride Up 👇";
+    var text = "Share a taxi up to take-off at Bir";
     if (navigator.share) { try { await navigator.share({ title: "Ride Up", text: text, url: SITE_URL }); } catch (e) {} }
     else openWa("", text + "\n" + SITE_URL);
   }
@@ -8553,7 +8642,7 @@ if (window.CW_FRAME) {
     try { b = await fullPicBlob(c); } catch (e) { toast("The picture couldn't be made on this phone. The ride is still full and on its way.", "bad"); return; }
     logEvent("full_pic");
     var f = new File([b], "ride-up-full-taxi.png", { type: "image/png" });
-    if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], text: "Full taxi up to Billing · rideup.pages.dev" }); } catch (e) {} return; }
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], text: "Full taxi up to Billing" }); } catch (e) {} return; }
     $("fullPicImg").src = URL.createObjectURL(b); openSheet("fullPicPop");   // no share sheet: press and hold the picture
   })(); }
   // Sheet 74 · idea 3: what joining does, before you join. Fares: the usual taxi fare from the landing to take-off for the
@@ -8565,6 +8654,7 @@ if (window.CW_FRAME) {
     var cap = c.s.capacity || 0, after = Math.min(cap, cap - c.needed + 1 + n), remain = cap - after, car = String(c.s.car_type || "").toUpperCase(), fare = CAR_FARE[car];
     if (!cap) return "";
     var who = n ? "You and " + n + " " + plural(n, "friend", "friends") + " make it " : "You make it ";
+    if (window.RU_90 && fare) return '<div class="r2-res"><span><strong>' + who + after + ' of ' + cap + '.</strong> ' + (remain > 0 ? '' : 'That fills the taxi. ') + 'About ₹' + Math.round(fare / after).toLocaleString("en-IN") + ' each' + (remain > 0 ? ', ₹' + Math.round(fare / cap).toLocaleString("en-IN") + ' if it fills' : '') + '.</span><small>' + CAR_A[car] + ' is usually ₹' + fare.toLocaleString("en-IN") + '.</small></div>';
     return '<div class="r2-res"><b>' + after + '/' + cap + '</b><span><strong>' + who + after + ' of ' + cap + '.</strong> ' + (remain > 0 ? "" : "That fills the taxi. ") +
       (fare ? 'About ₹' + Math.round(fare / after).toLocaleString("en-IN") + ' each' + (remain > 0 ? ', ₹' + Math.round(fare / cap).toLocaleString("en-IN") + ' if it fills' : '') + ' (' + CAR_A[car].replace(/^A/, "a") + ' is usually ₹' + fare.toLocaleString("en-IN") + ').' : '') + '</span>' +
       (fare ? ''
@@ -8830,14 +8920,14 @@ if (window.CW_FRAME) {
         return '<div class="go-r"><b>' + clock(r2When(c)) + '</b><span>' + escapeHtml(r2Starter(c).name) + ' · ' + (c.isFull ? "full" : c.needed + " " + plural(c.needed, "spot", "spots")) + '</span>' +
           (mine ? '<em>yours</em>' : c.isFull ? '' : '<button type="button" data-go="join" data-id="' + c.s.id + '">Join</button>') + '</div>';
       }).join("");
-    $("goStart").textContent = "＋ Start my own at " + minsLabel(mins);
+    $("goStart").textContent = (window.RU_90 ? "＋ Start at " : "＋ Start my own at ") + minsLabel(mins);
     if (window.RU_VARIO) {   // Sheet 74 · idea 1: a question, the time to swipe, and the answer as you swipe
       var nm = (getProfile().name || "").trim().split(/\s+/)[0];
       $("goTitle").textContent = nm ? "Going up, " + nm + "?" : "Going up?";
       if (rebuild || goStripDay !== go2.day) goStripBuild();
       goStripShow(mins, !rebuild);
       var spots = near.reduce(function (a, c) { return a + (c.isFull ? 0 : c.needed); }, 0);
-      $("goLive").innerHTML = near.length ? '<b>' + near.length + ' ' + plural(near.length, "ride", "rides") + '</b> around ' + minsLabel(mins) + ' · ' + spots + ' ' + plural(spots, "spot", "spots") + ' between them'
+      $("goLive").innerHTML = near.length ? '<b>' + near.length + ' ' + plural(near.length, "ride", "rides") + '</b> around ' + minsLabel(mins) + (window.RU_90 ? '' : ' · ' + spots + ' ' + plural(spots, "spot", "spots") + ' between them')
         : 'Nobody is going around ' + minsLabel(mins) + ' yet. Start one and others join.';
     }
   }
@@ -9243,7 +9333,7 @@ if (window.CW_FRAME) {
     }
     if (k === "map" && mh) { window.open("https://maps.google.com/?q=" + mh.lat + "," + mh.lon, "_blank", "noopener"); return; }
     if (k === "wa") {
-      if (mh && mh.id === id) { openWa(mh.phone, "Hi " + mh.name + ", I'm coming to pick you up (Ride Up)"); return; }
+      if (mh && mh.id === id) { openWa(mh.phone, "Hi " + mh.name + ", I'm coming to pick you up"); return; }
       if (mp && mp.id === id) { var c = await supabase.rpc("get_pickup_contact", { p_pickup: id, p_token: mp.token }); if (c.data && c.data.phone) openWa(c.data.phone, "Hi " + (c.data.name || "") + ", thanks for coming!"); return; }
     }
     if (k === "back" || k === "cancel" || k === "cant") {
@@ -9582,9 +9672,10 @@ if (window.CW_FRAME) {
     var peak = function (k) { var m = -1, at = null; hrs.forEach(function (h) { var x = hv(S, k, h) || 0; if (x > m) { m = x; at = h; } }); return { v: m, at: at }; };
     var rain = peak("precipitation_probability"), gust = { v: Math.max.apply(null, hrs.map(topGust)) }, capeP = peak("cape");
     var stormFrom = null; hrs.forEach(function (h) { if (!stormFrom && stormLevel(hv(S, "cape", h) || 0, hv(S, "lifted_index", h) == null ? 5 : hv(S, "lifted_index", h), hv(S, "weather_code", h)) !== "Low") stormFrom = h; });
-    var out = '<div class="w2-today"><div class="w2-tmap" id="wxRadar"><div class="map-loading">Loading the rain radar…</div></div>' +
+    var top = '', out = '<div class="w2-today"><div class="w2-tmap" id="wxRadar"><div class="map-loading">Loading the rain radar…</div></div>' +
       '<div class="w2-vd v-' + nowV.v + ' sm">' + VWORD[nowV.v] + (wx2Till ? " till " + wx2Till : "") + '</div>' + bar + '<div class="cb-key"><span><i class="v-go"></i>Go Fly</span><span><i class="v-careful"></i>Careful</span><span><i class="v-avoid"></i>Avoid</span><span><i class="v-night"></i>Night</span></div></div>';
-    out += '<div class="w2-best"><small>Best time to fly today</small><b class="' + (best ? "" : "none") + '">' + (best || (careH.length ? "Careful hours only, till " + clock(new Date(new Date(S.hourly.time[careH[careH.length - 1].h] + ":00+05:30").getTime() + 3600000)) : "No flying hours left today")) + '</b>' + (best || careH.length ? '' : '<span>Tomorrow is under Later.</span>') + (best ? '<span>' + escapeHtml(verdictLine(verdictAt(goH[goH.length - 1].h + 1 < S.hourly.time.length ? goH[goH.length - 1].h + 1 : goH[0].h)).replace(/^Flyable, but with /, "after that: ")) + '</span>' : '') + '</div>';
+    top = '<div class="w2-best"><small>Best time to fly today</small><b class="' + (best ? "" : "none") + '">' + (best || (careH.length ? "Careful hours only, till " + clock(new Date(new Date(S.hourly.time[careH[careH.length - 1].h] + ":00+05:30").getTime() + 3600000)) : "No flying hours left today")) + '</b>' + (best || careH.length ? '' : '<span>Tomorrow is under Later.</span>') + (best ? '<span>' + escapeHtml(verdictLine(verdictAt(goH[goH.length - 1].h + 1 < S.hourly.time.length ? goH[goH.length - 1].h + 1 : goH[0].h)).replace(/^Flyable, but with /, "after that: ")) + '</span>' : '') + '</div>';
+    out = window.RU_90 ? top + out : out + top;
     out += '<div class="w2-small three"><div class="w2-s"><small>Rain</small><b>' + rain.v + '%</b><span>' + (rain.v > 0 ? "at " + clock(new Date(S.hourly.time[rain.at] + ":00+05:30")) : "all day") + '</span></div>' +
       '<div class="w2-s"><small>Storm risk</small><b>' + (stormFrom ? "from " + clock(new Date(S.hourly.time[stormFrom] + ":00+05:30")) : "Low") + '</b><span>' + (stormFrom ? "watch the sky" : "all day") + '</span></div>' +
       '<div class="w2-s"><small>Top gust</small><b>' + windNum(gust.v) + ' ' + windUnit() + '</b><span>at take-off</span></div></div>';
@@ -9592,12 +9683,12 @@ if (window.CW_FRAME) {
     var W = 320, H = 150, minA = WX2.land.elev - 200, maxA = Math.max(WX2.sw.elev + 1500, Math.max.apply(null, hrs.map(cloudBase)) + 200);
     var X = function (k) { return 30 + k * (W - 40) / Math.max(1, hrs.length - 1); }, Y = function (a) { return H - 20 - (a - minA) / (maxA - minA) * (H - 30); };
     var line = hrs.map(function (h, k) { return (k ? "L" : "M") + X(k).toFixed(1) + " " + Y(cloudBase(h)).toFixed(1); }).join(" ");
-    out += '<div class="w2-cbc"><small>Cloud base today</small><svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><path d="' + line + ' L' + X(hrs.length - 1) + ' 0 L30 0 Z" class="cb-cloud"/>' +
+    out += (window.RU_90 ? '<details class="w2-det cb"><summary>Cloud base through the day</summary>' : '') + '<div class="w2-cbc"><small>Cloud base today</small><svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><path d="' + line + ' L' + X(hrs.length - 1) + ' 0 L30 0 Z" class="cb-cloud"/>' +
       '<path d="' + line + '" class="cb-line"/><line x1="30" x2="' + (W - 10) + '" y1="' + Y(WX2.sw.elev) + '" y2="' + Y(WX2.sw.elev) + '" class="cb-to"/><line x1="30" x2="' + (W - 10) + '" y1="' + Y(WX2.land.elev) + '" y2="' + Y(WX2.land.elev) + '" class="cb-ld"/>' +
       '<text x="2" y="' + (Y(WX2.sw.elev) + 4) + '">' + WX2.sw.elev + '</text><text x="2" y="' + (Y(WX2.land.elev) + 4) + '">' + WX2.land.elev + '</text>' +
       hrs.filter(function (h, k) { return k % 2 === 0; }).map(function (h) { var k = hrs.indexOf(h); return '<text x="' + (X(k) - 4) + '" y="' + (H - 4) + '">' + (+S.hourly.time[h].slice(11, 13) % 12 || 12) + '</text>'; }).join("") + '</svg>' +
-      '<div class="cb-key"><span><i class="k1"></i>forecast cloud base</span><span><i class="k2"></i>take-off</span><span><i class="k3"></i>landing</span></div>' +
-      '<button type="button" class="r2-start" id="wxReport">Report what you see</button></div>';
+      '<div class="cb-key"><span><i class="k1"></i>forecast cloud base</span><span><i class="k2"></i>take-off</span><span><i class="k3"></i>landing</span></div>' + (window.RU_90 ? '</div></details>' : '') +
+      '<button type="button" class="r2-start" id="wxReport">Report what you see</button>' + (window.RU_90 ? '' : '</div>');
     var st = sunTimes(0), left = Math.max(0, Math.round((st.set - Date.now()) / 60000));
     out += '<p class="wx2-fine">Sunrise ' + clock(st.rise) + ' · Sunset ' + clock(st.set) + (left ? ' · ' + Math.floor(left / 60) + ' h ' + (left % 60) + ' min daylight left' : '') + '</p>';
     setTimeout(wxRadar, 30);
@@ -9619,7 +9710,7 @@ if (window.CW_FRAME) {
     } catch (e) {}
   }
   function wxLaterHtml() {
-    var S = wx2[0], d = S.daily, out = '<p class="wx2-fine">The next 5 days. No verdicts: further ahead is less sure.</p>';
+    var S = wx2[0], d = S.daily, out = '<p class="wx2-fine">' + (window.RU_90 ? "" : "The next 5 days. ") + 'No verdicts: further ahead is less sure.</p>';
     for (var k = 1; k <= 5 && k < d.time.length; k++) {
       var date = new Date(d.time[k] + "T12:00:00+05:30"), h = S.hourly.time.indexOf(d.time[k] + "T12:00"), open = wx2Day === k;
       if (h < 0) continue;

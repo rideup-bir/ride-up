@@ -19,13 +19,13 @@ export async function onRequestGet({ request, params }) {
   const raw = String(params.date || "").toLowerCase();
   const date = /^\d{4}-\d{2}-\d{2}$/.test(raw) ? raw : fromShort(raw);
   const h24 = new URL(request.url).searchParams.has("24");
-  if (!date) return page(request, { title: "Who's flying at Bir · Ride Up", description: "See who's heading up, and add your plan.", go: "/#plan" });
+  if (!date) return page(request, { title: "Who's flying at Bir", description: "Add your plan", go: "/#plan" });
   let plans = [];
   try { plans = (await read("flight_plans?plan_date=eq." + date + "&select=time_slot")) || []; } catch (e) {}
   const day = new Date(date + "T00:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
   const times = plans.map((p) => p.time_slot).filter((t) => /^\d\d:\d\d$/.test(t || "")).sort();
   const n = plans.length;
   const title = n ? day + " · " + n + (n === 1 ? " pilot" : " pilots") + " heading up" : "Flying at Bir on " + day;
-  const description = n && times.length ? "From " + clockOf(+times[0].slice(0, 2), +times[0].slice(3), h24) + ". Add your plan" : "See who's flying, and add your plan";
+  const description = n && times.length ? "From " + clockOf(+times[0].slice(0, 2), +times[0].slice(3), h24) : "Add your plan";
   return page(request, { title, description, go: "/#plan-" + date });
 }
