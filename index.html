@@ -16,11 +16,26 @@
     var live = location.hostname === "rideup.pages.dev", q = location.search, k = null;
     try {
       if (!live && /[?&]look=classic\b/.test(q)) localStorage.setItem("rideup_look", "classic");
-      if (/[?&]look=vario\b/.test(q)) localStorage.removeItem("rideup_look");
+      if (!live && /[?&]look=vario\b/.test(q)) localStorage.setItem("rideup_look", "vario");
+      if (/[?&]look=90s\b/.test(q)) localStorage.removeItem("rideup_look");
       k = localStorage.getItem("rideup_look");
     } catch (e) {}
     window.RU_VARIO = live || k !== "classic";
+    window.RU_90 = live || (k !== "classic" && k !== "vario");
     if (window.RU_VARIO) document.documentElement.className += " vario";
+    if (window.RU_90) document.documentElement.className += " r90";
+  })();
+  // The 90s look (Sheets 78, 79, 81, 82) sits on top of Vario: night navy and cream daylight. "Auto" follows the sun over
+  // Bir: sunrise / sunset per month, Bir time, in minutes after midnight (32.04 N, 76.71 E). ?t=HHMM previews a time.
+  window.ruSun = function () {
+    var RISE = [440, 425, 395, 360, 335, 325, 335, 355, 375, 395, 420, 440], SET = [1060, 1090, 1115, 1135, 1155, 1170, 1170, 1145, 1110, 1075, 1045, 1040];
+    var d = new Date(Date.now() + 330 * 60000), m = d.getUTCMonth(), now = d.getUTCHours() * 60 + d.getUTCMinutes(), q = /[?&]t=(\d{2}):?(\d{2})/.exec(location.search);
+    if (q && location.hostname !== "rideup.pages.dev") now = +q[1] * 60 + +q[2];
+    return { now: now, rise: RISE[m], set: SET[m], day: now >= RISE[m] && now < SET[m] };
+  };
+  if (window.RU_90) (function () {   // the right colours from the first moment, before the app itself has loaded
+    var mode = "auto"; try { var sv = JSON.parse(localStorage.getItem("rideup_colours")) || {}; if (sv.v === 2 && sv.mode) mode = sv.mode; } catch (e) {}
+    document.documentElement.dataset.mode = mode === "auto" ? (window.ruSun().day ? "light" : "dark") : mode;
   })();
 </script>
 <style>
@@ -759,14 +774,6 @@
   .g-none, .g-foot { color: var(--ink-soft); font-size: 14px; margin: 16px 2px 90px; }
   .g-fab { position: fixed; z-index: 28; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); border: 0; border-radius: 999px; padding: 11px 16px; background: var(--green); color: #fff; font: inherit; font-weight: 800; font-size: 14.5px; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); cursor: pointer; }
   .g-top { position: fixed; z-index: 28; right: 22px; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 19px; font-weight: 700; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); cursor: pointer; }
-  /* sideways phones: the contents, once opened, stay open as a column; the pages take the rest */
-  @media (orientation: landscape) and (max-height: 520px) {
-    .overlay#guideOverlay .sheet.guide { max-width: none; }
-    body.toc-on .g-wrap { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 22px; align-items: start; }
-    body.toc-on .g-toc { position: sticky; top: calc(116px + env(safe-area-inset-top, 0px)); z-index: 1; width: auto; max-height: calc(100vh - 130px); transform: none; box-shadow: none; padding: 0 12px 20px 0; background: none; }
-    body:not(.toc-on) .g-toc { display: none; }
-    .g-scrim, .g-toc-h { display: none !important; }
-  }
   /* tablets and computers: the contents are always there in a column */
   @media (min-width: 760px) and (min-height: 521px) {
     .overlay#guideOverlay .sheet.guide { max-width: 1040px; }
@@ -1019,32 +1026,16 @@
     #tab-now > :not(.stage) { grid-column: 2; }
     #tab-now > .below { padding-top: 18px; }
   }
-  @media (orientation: landscape) and (max-height: 520px) {
-    :root { --nav-h: 62px; }
-    .tabbar { bottom: calc(env(safe-area-inset-bottom, 0px) + 6px); max-width: 600px; }
-    .app, .tabbar-inner { max-width: 920px; }
-    .app { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
-    .tab-btn { flex-direction: row; gap: 6px; font-size: 13px; }
-    .tab-btn svg { width: 20px; height: 20px; }
-    .two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 12px; }
-    .stage { min-height: 300px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
-    .overlay { align-items: center; }
-    .sheet { max-height: 94vh; border-radius: 22px; max-width: 600px; }
-  }
 
   /* =================== RIDE UP (Oct 2026 redesign): WhatsApp-like shell =================== */
   :root { --display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; --nav-h: 64px; --surface: #F0F2F4; --green-ink: #0C5B37; --green-head: #01806A; }
   body { background: var(--bg); color: var(--ink); }
   .app { padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 24px); }
-  /* portrait only: sideways phones get a gentle "turn upright" screen */
-  .turn-upright { display: none; }
-  @media (orientation: landscape) and (max-height: 520px) {
-    .turn-upright { display: flex; position: fixed; inset: 0; z-index: 9999; background: var(--bg); color: var(--ink); align-items: center; justify-content: center; flex-direction: column; gap: 10px; font-size: 16px; font-weight: 600; text-align: center; padding: 24px; }
-    .turn-upright span { font-size: 40px; }
-    /* ...except the full-screen painting, the game and Help & Guide, which work sideways too */
-    body.art-view .turn-upright, body.game-on .turn-upright, body:has(#guideOverlay:not(.hidden)) .turn-upright { display: none !important; }
-    body.art-view .stage { display: block; min-height: 0; }
-  }
+  /* the app never turns with the phone (user, 21.12.2026): held sideways, the whole app is turned back, so it stays as it was
+     on the phone's own screen. See ruUpright(). While turned, .app scrolls instead of the page. */
+  html.turned, html.turned body { overflow: hidden !important; }
+  html.turned body { position: fixed; margin: 0; box-sizing: border-box; border-top: var(--notch, 0px) solid var(--v-card, var(--card)); }
+  html.turned .app { height: 100%; min-height: 0 !important; overflow-y: auto; box-sizing: border-box; -webkit-overflow-scrolling: touch; }
   /* pull to refresh: the page itself slides down, uncovering a quiet turning arrow in the gap above it; pulled far
      enough, "Release to refresh" appears UNDER the arrow (the arrow never moves sideways) */
   .ptr { position: fixed; z-index: 9000; left: 50%; top: calc(14px + env(safe-area-inset-top, 0px)); width: 22px; height: 22px; margin-left: -11px;
@@ -1065,9 +1056,6 @@
   .ru-wx { position: absolute; left: 12px; bottom: 12px; z-index: 3; max-width: calc(100% - 70px); background: rgba(11,20,26,.42); color: #fff; font-size: 12.5px; font-weight: 600; border-radius: 999px; padding: 5px 11px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ru-wx svg { width: 16px !important; height: 16px !important; vertical-align: -3px; margin-right: 5px; display: inline-block; }
   /* Highway to Heaven (sheets 70-71): the overlay; game.js brings its own styles */
-  .game-ov { position: fixed; inset: 0; z-index: 90; background: #0f1a24; touch-action: none; -webkit-user-select: none; user-select: none; }
-  .game-ov[hidden] { display: none !important; }
-  body.game-on { overflow: hidden; }
   .ru-expand.play { width: auto; height: 30px; padding: 0 10px; font-size: 13px; font-weight: 800; border-radius: 999px; background: rgba(14,22,32,.62); text-shadow: none; }
   .ru-expand { position: absolute; right: 10px; bottom: 10px; z-index: 3; width: 34px; height: 34px; background: none; color: #fff; font-size: 20px; font-weight: 700; padding: 0; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
   .ru-grab { position: absolute; left: 50%; bottom: 5px; transform: translateX(-50%); width: 34px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.7); z-index: 3; }
@@ -1671,6 +1659,7 @@
   .r2-week { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
   .r2-week > b { font-size: 15px; } .r2-week > span { font-size: 13px; color: var(--ink-soft); } .r2-week em { font-style: normal; color: var(--amber); font-weight: 700; }
   .r2-wsky { position: relative; height: 48px; border-radius: 10px; background: url(art/bg2-autumn-day.webp) 30% 22% / 300% auto; }
+  html.turned .ss-page { max-height: none !important; }
   .ss-page { max-height: 100vh; height: 100%; border-radius: 0; display: flex; flex-direction: column; gap: 10px; }
   .ss-sky { position: relative; height: 190px; flex: none; border-radius: 16px; overflow: hidden; background: url(art/bg2-autumn-day.webp) 32% 24% / 260% auto; }
   .ss-w { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; background: none; border: 0; border-radius: 50%; display: grid; place-items: center; line-height: 0; }
@@ -2134,6 +2123,236 @@
   .r2-load { display: flex; flex-direction: column; gap: 8px; } .r2-load p { margin: 4px 2px 0; font-size: 14px; color: var(--v-soft, var(--ink-soft)); }
   .r2-load i { display: block; height: 74px; border-radius: 6px; background: var(--v-card, var(--card)); border: 2px solid var(--v-hair, var(--line)); animation: r2pulse 1.4s ease-in-out infinite; }
   @keyframes r2pulse { 50% { opacity: .55; } }
+
+  /* ===== The 90s look (Sheets 78, 79, 81 night navy, 82 cream daylight; approved 19 + 23.12.2026). On top of Vario, all under
+     html.r90, so ?look=vario on a test copy still shows the look before. Rules: pixel letters only at 20 / 30 / 40 px (whole
+     dots), small labels in the normal font, Rajdhani for times and numbers, dark letters on orange, 2-px stepped frames. */
+  @font-face { font-family: "RU Pixel"; src: url(fonts/ru-pixel.woff2) format("woff2"); font-display: swap; }
+  html.vario.r90 { color-scheme: light; --v-bg: #F1E6CC; --v-card: #FFF9EC; --v-ink: #17203A; --v-soft: #4F5668; --v-box: #17203A; --v-hair: #D6C7A2; --v-cta: #EE6A1E; --v-on-cta: #160A02; --v-go: #146B3B; --v-go-bg: #DCEFD8;
+    --p-amber: #9C5800; --p-red: #B3303B; --p-on-red: #FFFFFF; --p-red-bg: #F8DEDC; --p-care: #8A5200; --p-care-bg: #F9E6BF; --p-sh: #17203A; --p-tsh: #E2D2AB; --p-glass: #3E7DB8; --p-field: #FFFFFF; --p-card2: #F6ECD4; --p-dim: rgba(23, 32, 58, .6); --p-ic: #17203A; --p-snow: #6F93BD; --p-bar: #FFF9EC;
+    --px: "RU Pixel", "RU Data", -apple-system, "Segoe UI", sans-serif; --surface: #F6ECD4 !important;
+    --blue: #2B639A !important; --blue-soft: #DDE9F2 !important; --sunset: #C25412 !important; --sunset-bg: #FBE3CC !important; --sunset-ink: #8A3C08 !important; --green: #146B3B !important; --green-head: #146B3B !important; --foot-ink: #4F5668 !important; --on-green: #FFFFFF !important; --danger: #B3303B !important;
+    --say-go: #146B3B; --say-careful: #8A5200; --say-avoid: #B3303B;
+    --f-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='%2317203A' d='M2 0h2v2H2zM2 4h2v2H2zM0 2h2v2H0zM4 2h2v2H4z'/%3E%3C/svg%3E");
+    --f-hair: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='%23BFAE84' d='M2 0h2v2H2zM2 4h2v2H2zM0 2h2v2H0zM4 2h2v2H4z'/%3E%3C/svg%3E");
+    --f-amber: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='%239C5800' d='M2 0h2v2H2zM2 4h2v2H2zM0 2h2v2H0zM4 2h2v2H4z'/%3E%3C/svg%3E");
+    --f-go: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='%23146B3B' d='M2 0h2v2H2zM2 4h2v2H2zM0 2h2v2H0zM4 2h2v2H4z'/%3E%3C/svg%3E");
+    --f-sh: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='%2317203A' d='M2 0h2v2H2zM2 4h2v2H2zM0 2h2v2H0zM4 2h2v2H4z'/%3E%3C/svg%3E"); }
+  html.vario.r90[data-mode="dark"] { color-scheme: dark; --v-bg: #0E1628; --v-card: #131E37; --v-ink: #F3E6C8; --v-soft: #A9B3C7; --v-box: #E9DDBF; --v-hair: #2C3B60; --v-cta: #F26B1D; --v-on-cta: #170B03; --v-go: #4FD18B; --v-go-bg: #11301F;
+    --p-amber: #F5B13D; --p-red: #F2707A; --p-on-red: #1A0508; --p-red-bg: #3A1620; --p-care: #F5B13D; --p-care-bg: #3A2A10; --p-sh: #050912; --p-tsh: #050912; --p-glass: #5CA9E6; --p-field: #0B1222; --p-card2: #1A2747; --p-dim: rgba(5, 9, 18, .74); --p-ic: #F3E6C8; --p-snow: #FFFFFF; --p-bar: #131E37;
+    --surface: #1A2747 !important; --blue: #7DBDF0 !important; --blue-soft: #16304E !important; --sunset: #F5A15A !important; --sunset-bg: #3A2413 !important; --sunset-ink: #F8C795 !important; --green: #4FD18B !important; --green-head: #4FD18B !important; --foot-ink: #A9B3C7 !important; --on-green: #06180E !important; --danger: #F2707A !important;
+    --say-go: #4FD18B; --say-careful: #F5B13D; --say-avoid: #F2707A;
+    --f-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='%23E9DDBF' d='M2 0h2v2H2zM2 4h2v2H2zM0 2h2v2H0zM4 2h2v2H4z'/%3E%3C/svg%3E");
+    --f-hair: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='%23435682' d='M2 0h2v2H2zM2 4h2v2H2zM0 2h2v2H0zM4 2h2v2H4z'/%3E%3C/svg%3E");
+    --f-amber: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='%23F5B13D' d='M2 0h2v2H2zM2 4h2v2H2zM0 2h2v2H0zM4 2h2v2H4z'/%3E%3C/svg%3E");
+    --f-go: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='%234FD18B' d='M2 0h2v2H2zM2 4h2v2H2zM0 2h2v2H0zM4 2h2v2H4z'/%3E%3C/svg%3E");
+    --f-sh: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='%23050912' d='M2 0h2v2H2zM2 4h2v2H2zM0 2h2v2H0zM4 2h2v2H4z'/%3E%3C/svg%3E"); }
+  html.r90 body :not(.leaflet-container *) { border-radius: 0 !important; }
+  html.r90 .ico { display: inline-block; flex: none; vertical-align: middle; }
+  html.r90 .px-cv { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+
+  /* frames: the solid ones carry the cream (night) or navy (day) line, the quiet ones a hairline */
+  html.r90 :is(.r2c, .r2-emp, .r2-fullpic, .w2-c, .w2-hrs, .w2-s, .w2-best, .w2-cbc, .w2-art, .ab-g, .st-group, .sos-card, .help-radio, .help-row, .pop, .more-menu, .pop-sheet, .w2-day, .ab-gh, .g-card, .ss-tile, .bot-card, #wxRadar) { border: 2px solid transparent !important; border-image: var(--f-line) 2 / 2px !important; background-clip: padding-box !important; }
+  html.r90 :is(.r2c, .r2-emp, .w2-c, .w2-hrs, .w2-s, .w2-best, .w2-cbc, .ab-g, .st-group, .sos-card, .help-radio, .pop, .ab-gh) { background-color: var(--v-card) !important; box-shadow: inset 0 0 0 2px var(--v-card), inset 0 0 0 3px var(--v-hair) !important; }
+  html.r90 .r2c.mine { border-image-source: var(--f-go) !important; background-color: var(--v-card) !important; }
+  html.r90 .r2c.open { border-image-source: var(--f-amber) !important; } html.r90 .r2c.open.mine { border-image-source: var(--f-go) !important; }
+  html.r90 :is(.r2-res, .r2-game, .r2-n, .go-sw, .go-r, .r2-in, .r2-sbrow, .r2-load i, .du-row, .r2-tray button, .r2-link.box) { border: 2px solid transparent !important; border-image: var(--f-hair) 2 / 2px !important; background-clip: padding-box !important; background-color: var(--v-card); }
+  html.r90 :is(.r2-res, .r2-game) { background-color: var(--p-card2) !important; }
+  html.r90 :is(input[type="text"], input[type="tel"], input[type="search"], input[type="email"], input[type="time"], input:not([type]), textarea, select):not(.r2-sbrow input, .ab-search input) { border: 2px solid transparent !important; border-image: var(--f-hair) 2 / 2px !important; background-clip: padding-box !important; background-color: var(--p-field) !important; color: var(--v-ink) !important; box-shadow: none !important; }
+  html.r90 :is(input, textarea)::placeholder { color: var(--v-soft); opacity: 1; }
+  html.r90 .r2-sbrow { background-color: var(--p-field) !important; }
+
+  /* letters */
+  html.r90 :is(.pg-head h1, .sheet-head h2, .pop-t, .r2-emp b, .ru-name, .r2-game b, .r2-fullpic b, .ab-tt b, .ab-ghead b) { font: 400 20px/1.15 var(--px) !important; letter-spacing: 0 !important; text-shadow: 2px 2px 0 var(--p-tsh); }
+  html.r90 :is(.pg-head h1, .sheet-head h2, .pop-t, .r2-emp b, .r2-game b, .ab-tt b, .ab-ghead b) { text-transform: uppercase; }
+  html.r90 .pop-t { color: var(--p-amber); }
+  html.r90 :is(.st-gt, .st-sec, .sos-sec, .r2-h) { font: 700 12px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important; letter-spacing: .08em !important; text-transform: uppercase; color: var(--p-amber) !important; }
+  html.r90 .r2-time b { font-size: 36px; line-height: .95; color: var(--p-amber); text-shadow: 2px 2px 0 var(--p-tsh); }
+  html.r90 .r2-time span { font: 700 11px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .06em; color: var(--v-ink); opacity: 1; }
+  html.r90 .r2-top { grid-template-columns: 124px 1fr; }
+  html.r90 .r2-res > b { font: 400 30px/1 var(--px); color: var(--p-amber); text-shadow: 2px 2px 0 var(--p-tsh); }
+
+  /* buttons */
+  html.r90 :is(.r2-go2, .r2-start, .r2-eb, .submit-btn, .r2-qj, .r2-gobtn, .r2-send, .bc-go, .welcome-go) { background: var(--v-cta) !important; color: var(--v-on-cta) !important; border: 2px solid transparent !important; border-image: var(--f-sh) 2 / 2px !important; background-clip: padding-box !important; font: 400 20px/1.1 var(--px) !important; letter-spacing: 0 !important; text-transform: uppercase; box-shadow: 3px 4px 0 var(--p-sh), inset 0 3px 0 rgba(255, 255, 255, .28), inset 0 -4px 0 rgba(0, 0, 0, .18) !important; min-height: 48px; }
+  html.r90 :is(.r2-go2, .r2-start, .r2-eb, .submit-btn, .r2-qj, .r2-gobtn, .r2-send):active { transform: translate(2px, 3px); box-shadow: 1px 1px 0 var(--p-sh), inset 0 3px 0 rgba(0, 0, 0, .12) !important; }
+  html.r90 :is(.r2-chips button, .r2-seg button, .r2-b, .r2-chipset button, .r2-qa button, .go-r button, .go-r .go-j, .sos-card button, .ab-mapbtn, .ab-x a, .ab-x button, .fp-g button, .rp-friends button) { background: var(--v-card) !important; color: var(--v-ink) !important; border: 2px solid transparent !important; border-image: var(--f-line) 2 / 2px !important; background-clip: padding-box !important; box-shadow: none !important; }
+  html.r90 :is(.r2-chips button:not(.ic), .r2-seg button, .go-r button, .go-r .go-j) { font: 400 20px/1 var(--px) !important; letter-spacing: 0 !important; text-transform: uppercase; }
+  html.r90 :is(.r2-chips button, .r2-seg button, .r2-chipset button, .fp-g button, .rp-friends button).on { color: var(--p-amber) !important; border-image-source: var(--f-amber) !important; box-shadow: inset 0 0 0 2px var(--v-card), inset 0 0 0 4px color-mix(in srgb, var(--p-amber) 32%, transparent) !important; }
+
+  /* the banner and its small buttons sit on the picture: always cream on dark */
+  html.r90 .ru-name { color: #F3E6C8; text-shadow: 2px 2px 0 #050912; letter-spacing: 0; }
+  html.r90 #stage .ru-wx { background: rgba(5, 9, 18, .72); color: #F3E6C8; font-size: 15px; padding: 6px 10px; top: calc(42px + env(safe-area-inset-top, 0px)); left: 12px; }
+  html.r90 #stage .ru-wx .chip-v { background: none; padding: 0; } html.r90 #stage .ru-wx .v-g { color: #7BE0A6; } html.r90 #stage .ru-wx .v-c { color: #F5C15E; } html.r90 #stage .ru-wx .v-a { color: #FF9AA2; }
+  html.r90 .ru-gear { background: rgba(5, 9, 18, .66); color: #F3E6C8; box-shadow: inset 0 0 0 2px #E9DDBF; }
+  html.r90 #stage::after { background: var(--v-box); height: 2px; }
+
+  /* the bottom bar, like the strip of an old game */
+  html.r90 .tabbar { background: var(--p-bar) !important; border-top: 2px solid var(--v-box) !important; box-shadow: inset 0 2px 0 var(--v-card), inset 0 4px 0 var(--v-hair); }
+  html.r90 .tab-btn { color: var(--v-soft) !important; } html.r90 .tab-btn.active, html.r90 .tab-btn.tab-sos.active { color: var(--p-amber) !important; }
+  html.r90 .tab-btn .tab-label { font-weight: 700; }
+  html.r90 .pg-head { background: var(--v-card); border-bottom: 2px solid var(--v-box); } html.r90 .overlay:not(#askOverlay):not(.pop-ov) .sheet-head { background: var(--v-card); border-bottom: 2px solid var(--v-box); }
+  html.r90 .hq { background: var(--v-card); color: var(--v-ink); border: 2px solid transparent; border-image: var(--f-line) 2 / 2px; background-clip: padding-box; font: 400 20px/1 var(--px); }
+  html.r90 .overlay.pop-ov { background: var(--p-dim) !important; }
+  html.vario.r90 body::before { opacity: .35; }
+
+  /* rows with a dashed line between them */
+  html.r90 .st-group { padding: 2px 14px; } html.r90 .st-group > .st-row + .st-row, html.r90 .more-menu button { border-top: 2px dashed var(--v-hair); } html.r90 .more-menu button:first-child { border-top: 0; }
+  html.r90 .st-ic, html.r90 .st-group .st-ic { background: none; color: var(--v-ink); } html.r90 .st-red .st-ic, html.r90 .st-red b { color: var(--p-red); }
+  html.r90 .st-av { background: var(--v-cta) !important; color: var(--v-on-cta) !important; }
+
+  /* SOS */
+  html.r90 .sos-big { gap: 12px; } html.r90 .sos-big a { border: 2px solid transparent; border-image: var(--f-sh) 2 / 2px; background-clip: padding-box; box-shadow: 3px 4px 0 var(--p-sh); }
+  html.r90 .sos-112 { background-color: var(--p-red); color: var(--p-on-red) !important; } html.r90 .sos-res { background-color: var(--v-card); color: var(--v-ink) !important; border-image-source: var(--f-line) !important; box-shadow: none !important; }
+  html.r90 .sos-big b { font: 400 20px/1.1 var(--px); text-transform: uppercase; } html.r90 .sos-big span { font-size: 13px; opacity: 1; }
+  html.r90 .help-row { color: var(--v-ink); } html.r90 .hr-av { background: none !important; }
+
+  /* Weather */
+  html.r90 .w2-vd { font: 400 20px/1.1 var(--px); letter-spacing: 0; } html.r90 .w2-c b, html.r90 .w2-c strong { color: var(--v-ink); }
+  html.r90 .toast { border: 2px solid transparent; border-image: var(--f-amber) 2 / 2px; background-clip: padding-box; box-shadow: none; }
+  .du-auto { font-size: 13px; color: var(--ink-soft); margin: 8px 2px 4px; } html:not(.r90) .du-auto { display: none; }
+  html.r90 .du-mini.lt { background: #F1E6CC; box-shadow: inset 0 0 0 2px #17203A; } html.r90 .du-mini.lt i { background: #FFF9EC; box-shadow: 0 0 0 1px #17203A; } html.r90 .du-mini.lt i:first-child { background: #EE6A1E; }
+  html.r90 .du-mini.dk { background: #0E1628; box-shadow: inset 0 0 0 2px #E9DDBF; } html.r90 .du-mini.dk i { background: #1A2747; box-shadow: 0 0 0 1px #E9DDBF; } html.r90 .du-mini.dk i:first-child { background: #F26B1D; }
+  html.r90 .du-mini.au { background: linear-gradient(135deg, #F1E6CC 50%, #0E1628 50%); box-shadow: inset 0 0 0 2px var(--v-box); } html.r90 .du-mini.au i:first-child { background: #F26B1D; }
+  /* first round of fixes after seeing every screen (24.12.2026) */
+  html.r90 .ico, html.r90 .ico * { stroke: none !important; } html.r90 .ico { fill: none; }
+  html.r90 .ru-name { background: rgba(5, 9, 18, .72); padding: 6px 10px 4px; left: 12px; top: calc(12px + env(safe-area-inset-top, 0px)); } html.r90 #stage .ru-wx { top: calc(47px + env(safe-area-inset-top, 0px)); }
+  html.r90 #stage .chip-v { background: none; padding: 0; } html.r90 #stage .v-go { color: #7BE0A6; } html.r90 #stage .v-careful { color: #F5C15E; } html.r90 #stage .v-avoid { color: #FF9AA2; } html.r90 #stage .v-night { color: #C9D2E3; }
+  html.r90 #stage .ru-wx .ico { --p-amber: #F5B13D; --p-ic: #F3E6C8; --p-snow: #FFFFFF; }
+  html.r90 .r2-top { grid-template-columns: 128px 1fr; } html.r90 .r2-time b { font-size: 34px; }
+  html.r90 .tab-btn > .ico { height: 20px !important; width: auto !important; } html.r90 .tab-btn:not(.active) > .ico { opacity: .85; }
+  html.r90 .st-sw { border: 2px solid var(--v-box) !important; background: var(--p-card2); } html.r90 .st-sw::after { top: 2px; left: 2px; width: 18px; height: 18px; background: var(--v-ink); } html.r90 .st-sw:checked { background: var(--v-go); } html.r90 .st-sw:checked::after { left: 20px; background: var(--v-card); }
+  .pop input.st-sw { width: 44px; min-width: 44px; padding: 0; }
+  html .ab-head .ab-hq { position: absolute; } html.r90 .ab-back { background: rgba(5, 9, 18, .72); color: #F3E6C8; } html.r90 .ab-ghead .ab-back { background: none; color: var(--v-ink); } html.r90 .ab-tt b { color: #F3E6C8; text-shadow: 2px 2px 0 #050912; }
+  html.r90 .w2-day.px { display: flex; align-items: center; gap: 14px; padding: 12px 14px; background: var(--v-card); box-shadow: inset 0 0 0 2px var(--v-card), inset 0 0 0 3px var(--v-hair); color: var(--v-ink); }
+  html.r90 .w2-day.px .w2-dt b, html.r90 .w2-day.px .w2-dt span { text-shadow: none; } html.r90 .w2-day.px .w2-dt b { font-size: 16px; } html.r90 .w2-day.px .w2-dt span { font-size: 13.5px; color: var(--v-soft); }
+  html.r90 .w2-sky { width: 40px; display: grid; place-items: center; flex: none; }
+  html.r90 .w2-cal { background: var(--p-card2); color: var(--p-amber); width: 44px; padding: 5px 0; box-shadow: inset 0 0 0 2px var(--v-hair); } html.r90 .w2-cal b { font-size: 11px; color: var(--v-ink); } html.r90 .w2-cal i { font: 700 22px/1 var(--v-data); }
+  html.r90 .r2-game b { color: var(--p-amber); } html.r90 .r2-game i, html.vario.r90[data-mode="dark"] .r2-game i { font: 400 20px/1 var(--px); text-transform: uppercase; color: var(--p-amber); display: inline-flex; gap: 6px; align-items: center; }
+  /* what was blue or green in the old look: chips, notes, the guide's search and contents, info boxes */
+  html.r90 :is(.qn button, .chip, .fb-chips button, .note-chips button, .fb-kind button, #fbKinds button, #noteChips button, .quick button) { background: var(--v-card) !important; color: var(--v-ink) !important; border: 2px solid transparent !important; border-image: var(--f-line) 2 / 2px !important; background-clip: padding-box !important; }
+  html.r90 .g-search { border: 2px solid transparent; border-image: var(--f-hair) 2 / 2px; background: var(--p-field); background-clip: padding-box; } html.r90 .g-search input { border: 0 !important; border-image: none !important; background: none !important; }
+  html.r90 .g-fab { background: var(--v-cta); color: var(--v-on-cta); box-shadow: 3px 4px 0 var(--p-sh); }
+  html.r90 .pick { background: var(--v-card); color: var(--v-ink); border: 2px solid transparent; border-image: var(--f-line) 2 / 2px; background-clip: padding-box; padding: 8px 12px; }
+  html.r90 .pick.on { color: var(--p-amber); border-image-source: var(--f-amber); }
+  html.r90 .fp-h h2 { font: 400 20px/1.15 var(--px); text-transform: uppercase; color: var(--p-amber); text-shadow: 2px 2px 0 var(--p-tsh); }
+  html.r90 .r2-sbrow .ico { margin-left: 4px; }
+  /* pixel stills, the scene's picture behind the small headers, the plain ground of Sheets 81 + 82 */
+  html.r90 :is(.w2-base, .story-art, .r2-fullpic img, .ss-w img, .lv-pic img, .lv-art img) { image-rendering: pixelated; }
+  html.r90 { --bir: url(art/bir-px-day.webp); } html.r90[data-mode="dark"] { --bir: url(art/bir-px-night.webp); }
+  html.r90 :is(.r2-wsky, .ss-sky, .phone-bg), html.r90 #tab-map .ab-head { background-image: var(--bir) !important; image-rendering: pixelated; }
+  html.r90 #tab-map .ab-head { background-size: 400px auto !important; background-position: 50% 62% !important; } html.r90 .ss-sky { background-size: 400px auto !important; background-position: 40% 8% !important; } html.r90 .r2-wsky { background-size: 400px auto !important; background-position: 40% 20% !important; }
+  html.vario.r90 body::before { display: none; }
+  html.r90 #wxRadar .leaflet-tile-pane { image-rendering: pixelated; } html.r90 #wxRadar .leaflet-tile { image-rendering: pixelated; }
+  html.r90[data-mode="dark"] #wxRadar .px-rel { filter: brightness(.5) sepia(.35) hue-rotate(185deg) saturate(2.4) contrast(1.15); } html.r90[data-mode="light"] #wxRadar .px-rel { filter: brightness(.86) sepia(.45) saturate(1.2); }
+  html.r90 #wxRadar { background: var(--p-card2); }
+  html.r90 .ru-expand.play { left: auto; right: 12px; top: calc(66px + env(safe-area-inset-top, 0px)); bottom: auto; height: 36px; padding: 0 10px; font: 400 20px/1 var(--px); text-transform: uppercase; background: rgba(5, 9, 18, .72); color: #F5B13D; box-shadow: inset 0 0 0 2px #E9DDBF; border: 0; }
+  #hth { z-index: 8000 !important; } #hth .stage, #hth .card, #hth button { border-radius: 0 !important; box-shadow: none !important; } #hth .stage { background: none; }   /* the app's own .stage and .card stay out of the game */
+  html.r90 .ru-name { text-shadow: 2px 2px 0 #050912 !important; }
+  html.r90 .pop input.st-sw, html.r90 .pop .fp-t input.st-sw { flex: 0 0 44px !important; width: 44px !important; max-width: 44px; height: 26px !important; margin: 0 !important; padding: 0 !important; } html.r90 .pop .fp-t span { flex: 1; min-width: 0; }
+  html.r90 .g-search input { border: 0 !important; border-image: none !important; background: none !important; padding: 0 !important; }
+  html.r90 #tab-map .ab-g.wide { display: flex; width: 100%; box-sizing: border-box; margin: 12px 0; } html.r90 .ab-g { padding-top: 12px; }
+  html.r90 .r2-chipset, html.r90 .fp-g { gap: 6px !important; }
+  /* the ride's ⋯ menu opens just above its button, on the card (it used to fall to the top of the page) */
+  .r2c.open { position: relative; } .r2c .ride-menu { top: auto; bottom: 64px; right: 12px; min-width: 210px; }
+  html.r90 .ride-menu { background: var(--v-card); border: 2px solid transparent; border-image: var(--f-line) 2 / 2px; border-radius: 0; box-shadow: 4px 5px 0 var(--p-sh); } html.r90 .rm-i { min-height: 46px; border-bottom: 2px dashed var(--v-line, rgba(127,127,127,.35)); }
+  /* no old blues and greens left */
+  html.r90 .seg button.on { background: var(--v-card); color: var(--p-amber); box-shadow: none; border: 2px solid transparent; border-image: var(--f-amber) 2 / 2px; border-radius: 0; }
+  html.r90 .rep-place { background: var(--v-card); color: var(--v-ink); border: 2px solid transparent; border-image: var(--f-line) 2 / 2px; border-radius: 0; font: 400 20px/1.1 var(--px); letter-spacing: 0; }
+  html.r90 .sl-btns .sl-sms { background: var(--v-card); color: var(--v-ink); border: 2px solid transparent; border-image: var(--f-line) 2 / 2px; } html.r90 .lp-picks button.on { background: var(--v-card); color: var(--p-amber); border-color: var(--p-amber); }
+  html.r90 input[type="checkbox"]:not(.st-sw), html.r90 input[type="range"] { accent-color: var(--p-amber); } html.r90 .meta a, html.r90 .rr-addf { color: var(--v-go); }
+  html.r90 .wi { display: flex; gap: 9px; align-items: flex-start; } html.r90 .wi .ico { flex: none; margin-top: 3px; } html.r90 #installOverlay .steps [data-icon] { background: var(--p-card2) !important; color: var(--v-ink); display: grid; place-items: center; }
+  html.r90 #askOverlay .sheet { border-top: 2px solid var(--v-box); }
+  /* phones 320-360 wide: everything still fits */
+  @media (max-width: 365px) {
+    html.r90 #r2Chips button:not(.ic) { padding: 0 6px; } html.r90 #r2Chips { gap: 5px; } html.r90 #r2Chips .ic { flex: 0 0 40px; width: 40px; } html.r90 .sl-btns button { font-size: 13px; }
+    html.r90 .w2-cards { grid-template-columns: 1fr 1fr; } html.r90 .w2-cards > :nth-child(3) { grid-column: 1 / -1; }
+    html.r90 .r2-c-seats, html.r90 .r2-l1 { min-width: 0; }
+  }
+  html.r90 #r2Chips .ic { flex-shrink: 0; }
+  /* closer to Sheets 81 + 82: lists in one frame with dashed lines, amber links, two short lines beside the time */
+  .help-radio b small { font: inherit; } .help-radio b small::after { content: ": "; } .help-radio b .sf-n { display: inline; font: inherit; color: inherit; }
+  html.r90 .help-radio b small { display: block; font: 400 13px/1.3 -apple-system, "Segoe UI", sans-serif; color: var(--v-soft); } html.r90 .help-radio b small::after { content: none; }
+  html.r90 .help-radio b .sf-n { display: block; font: 700 26px/1.1 var(--v-data); color: var(--p-amber); text-shadow: 2px 2px 0 var(--p-tsh); }
+  html.r90 .ab-rows, html.r90 .sos-what { display: block; border: 2px solid transparent; border-image: var(--f-line) 2 / 2px; background: var(--v-card); background-clip: padding-box; padding: 0; }
+  html.r90 .ab-rows .ab-r { border: 0 !important; border-image: none !important; background: none !important; box-shadow: none !important; margin: 0; padding: 11px 12px; border-bottom: 2px dashed var(--v-hair) !important; border-radius: 0; } html.r90 .ab-rows .ab-r:last-child { border-bottom: 0 !important; }
+  html.r90 .ab-n { background: var(--v-hair); color: var(--v-ink); border-radius: 0; }
+  html.r90 .sos-what button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; padding: 0 14px !important; margin: 0; border: 0 !important; border-image: none !important; background: none !important; box-shadow: none !important; border-bottom: 2px dashed var(--v-hair) !important; border-radius: 0; font-size: 15px; text-align: left; color: var(--v-ink); } html.r90 .sos-what button:last-child { border-bottom: 0 !important; }
+  html.r90 .r2-sep { display: none; } html.r90 .r2-l1 b { display: block; font-size: 14.5px; margin-top: 1px; }
+  html.r90 .r2-game b { margin-bottom: 4px; } html.r90 .r2-game i { display: inline-flex; align-items: center; gap: 8px; }
+  html.r90 .tab-btn .tab-label { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; }
+  html.r90 .go-strip button.on, html.r90 .go-strip button.on.u { color: var(--p-amber); text-shadow: 2px 2px 0 var(--p-tsh); }
+  html.r90 :is(.rp-link, .r2-link, .r2-as .r2-link, .meta a, .rr-addf, .pop-fine a, .g-link, .tiny-link):not(.box) { color: var(--p-amber) !important; text-decoration: underline; text-underline-offset: 3px; }
+  html.r90 .community-note { background: var(--p-card2); color: var(--v-ink); border: 2px solid transparent; border-image: var(--f-hair) 2 / 2px; border-radius: 0; }
+  html.r90[data-mode="light"] #r2Chips button:not(.on) { background: rgba(13, 22, 42, .82) !important; color: #F3E6C8 !important; border-image-source: none !important; border-color: rgba(13, 22, 42, .82) !important; }
+  html.r90 .ab-r { background: none !important; border: 2px solid transparent; border-image: none !important; box-shadow: none !important; }
+  html.r90 .ab-ghead { background: var(--v-card); border-bottom: 2px solid var(--v-box); padding-bottom: 12px; } html.r90 .ab-ghead:not([hidden]) ~ .ab-pad .ab-search { margin-top: 14px; }
+  html.r90 .sos-sub { color: var(--v-ink); } html.r90 .g-page .g-h, html.r90 .g-page ol > li::marker { color: var(--p-amber); }
+  html.r90 .wx2-fine a, html.r90 .ss-farerow b, html.r90 .link-btn { color: var(--p-amber) !important; }
+  html.r90 .g-search input#guideQ { border: 0 !important; border-image: none !important; background: none !important; padding: 0 !important; } html.r90 .g-search { padding-left: 12px; }
+  html.r90 .overlay:not(#askOverlay):not(.pop-ov):not(#chatOverlay) > .sheet > .sheet-head { min-height: 54px; box-sizing: border-box; align-items: center; } html.r90 .overlay:not(#askOverlay):not(.pop-ov):not(#chatOverlay) .sheet-x { height: 54px; top: env(safe-area-inset-top, 0px); display: grid; place-items: center; } html.r90 .overlay:not(#askOverlay):not(.pop-ov):not(#chatOverlay) .sheet-x::before { line-height: 1; }
+  html.vario.r90 .r2d.empty { border: 2px solid var(--v-soft); }
+  html.r90 .ab-d b { font: 700 17px/1.2 var(--v-data); } html.r90 .sc.free { border-style: solid !important; border-color: var(--v-soft) !important; }
+  html.r90 .fb-faces button { font-size: 26px; }
+  html.r90 .sheet-x.px-back::before { content: none !important; } html.r90 .sheet-x.px-back { color: var(--v-ink); }
+  html.r90 .overlay:not(.pop-ov):not(#askOverlay):not(#chatOverlay) > .sheet { background: var(--v-bg); }
+  html.r90 body.full-page .tabbar { display: block; } html.r90 #tab-map .ab-pad { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }   /* Around Bir keeps the bottom bar (Sheets 81 + 82) */
+  /* after the first judges (24.12.2026) */
+  html.r90 .tab-btn:not(.active) > .ico { opacity: 1; } html.r90 .tab-btn { gap: 4px; }
+  html.r90 .r2-l1 { font-weight: 600; font-size: 15.5px; } html.r90 .r2-l1 b { font-weight: 600; } html.r90 .r2-mid { margin-top: -2px; }
+  html.r90 #r2Chips { margin-bottom: 18px; } html.r90 .r2-hr, html.r90 .r2c.open .r2-ppl { border-color: var(--v-hair); }
+  html.r90 .r2-chipset button, html.r90 .sos-card button, html.r90 #feedbackTopic .pick { font: 400 20px/1 var(--px) !important; text-transform: uppercase; letter-spacing: 0; min-height: 44px; }
+  html.r90 .r2-av, html.r90 .sc.me, html.r90 .sc.fr, html.r90 .st-av, html.r90 .pf-av { color: #160A02 !important; } html.r90 .st-av { background: var(--me, var(--v-cta)) !important; }
+  html.r90 .r2-as { margin: 2px 0; } html.r90 .r2-as .r2-link { margin-left: 2px; padding: 0 6px; } html.r90 .r2-join { gap: 10px; }
+  html.r90 .r2-res span { font-size: 15px; line-height: 1.35; } html.r90 .r2-res strong { font-weight: 700; } html.r90 .r2-res small { font-size: 12.5px; }
+  html.r90 .r2-game { padding: 16px; margin-top: 16px; } html.r90 .r2-game span { color: var(--v-ink); font-size: 14.5px; line-height: 1.35; } html.r90 .r2-emp { padding: 22px 16px; } html.r90 .r2-emp strong { color: var(--v-ink); }
+  html.r90 .overlay.pop-ov { padding: 10px; } html.r90 .overlay.pop-ov .pop { max-width: 360px; } html.r90 #welcomeOverlay .pop-sub { color: var(--v-ink); font-size: 15px; } html.r90 #welcomeOverlay .rp-cancel { text-decoration: underline; text-underline-offset: 3px; min-height: 44px; color: var(--v-ink); }
+  html.r90 .r2-seg button { min-height: 46px; } html.r90 .go-r b { color: var(--p-amber); text-shadow: 2px 2px 0 var(--p-tsh); } html.r90 .go-strip button:not(.on) { color: var(--v-ink) !important; opacity: .85 !important; }
+  html.r90 .pop-x .ico { display: block; margin: auto; } html.r90 #rpCar { font: 400 20px/1.1 var(--px); text-transform: uppercase; color: var(--p-amber); text-shadow: 2px 2px 0 var(--p-tsh); } html.r90 #rpWhenText { font-weight: 700; } html.r90 .rp-link { min-height: 44px; padding: 0 6px; }
+  html.r90 .w2-bar { height: 16px; } html.r90 .w2-bar i { border-radius: 0; opacity: 1; } html.r90 .w2-bar i.now { outline: 2px solid var(--v-ink); outline-offset: 1px; z-index: 1; }
+  html.r90 :is(.w2-bar, .cb-key) i.v-go { background: var(--say-go); } html.r90 :is(.w2-bar, .cb-key) i.v-careful { background: #C77E12; } html.r90 :is(.w2-bar, .cb-key) i.v-avoid { background: var(--say-avoid); } html.r90 :is(.w2-bar, .cb-key) i.v-night { background: #8792A6; }
+  html.r90 .w2-barl { font-size: 12px; } html.r90 .w2-best b { font: 700 26px/1.15 var(--v-data); color: var(--say-go); } html.r90 .w2-best b.none { font-size: 20px; color: var(--v-ink); } html.r90 .w2-best span::first-letter { text-transform: uppercase; } html.r90 .w2-best span { font-size: 13.5px; }
+  html.r90 .w2-small.three .w2-s b { font: 700 22px/1.15 var(--v-data); }
+  html.r90 .pg-head { padding-left: 18px; padding-right: 10px; } html.r90 .hq { width: 38px; height: 38px; } html.r90 .pg-gear { color: var(--v-ink) !important; width: 44px; height: 44px; } html.r90 #tab-sos .pg-head h1 { color: var(--p-red); }
+  html.r90 .leaflet-control-attribution { background: var(--p-card2) !important; color: var(--v-soft); font-size: 10px; } html.r90 .leaflet-control-attribution a { color: var(--v-soft); } html.r90 .leaflet-attribution-flag { display: none !important; }
+  html.r90 .wx2-fine a, html.r90 .wx2-fine button { display: inline-flex; align-items: center; min-height: 44px; }
+  .sc-ic:empty { display: none; } html.r90 .sc-ic { flex: 0 0 24px; display: grid; place-items: center; color: var(--v-ink); } html.r90 .sos-card > div { flex: 1; min-width: 0; } html.r90 .help-radio { gap: 10px; } html.r90 .help-radio > .ico { flex: 0 0 24px; }
+  html.r90 #tab-map .ab-head:not([hidden]) ~ .ab-pad .ab-search { margin-top: 14px; } html.r90 #tab-map .ab-head::after { background: linear-gradient(180deg, rgba(10, 16, 22, 0) 30%, rgba(10, 16, 22, .7)); } html.r90 .ab-g { padding: 13px 13px 14px; gap: 3px; } html.r90 .ab-ic { height: 20px; display: flex; align-items: center; margin-bottom: 4px; }
+  html.r90 .ab-r .ab-t span, html.r90 .ab-r .ab-d span { font-size: 13px; line-height: 1.3; } html.r90 .ab-rows { background-color: var(--v-card); box-shadow: inset 0 0 0 2px var(--v-card), inset 0 0 0 3px var(--v-hair); } html.r90 .ab-ghead { align-items: flex-start; }
+  html.r90 .st-gn { margin-top: -4px; margin-bottom: 14px; } html.r90 textarea { resize: none; }
+  html.r90 body:has(:is(#settingsOverlay, #feedbackOverlay):not(.hidden)):not(:has(.overlay:not(.hidden):not(#settingsOverlay):not(#feedbackOverlay))):not(:has(#feedbackOverlay :is(input, textarea):focus)) .tabbar { z-index: 7000; }
+  html.r90 :is(#settingsOverlay, #feedbackOverlay) > .sheet { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important; }
+  html.r90 .w2-day ~ .wx2-fine { margin: 0 2px -8px; } html.r90 .w2-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } html.r90 .w2-c { min-width: 0; padding-left: 9px; padding-right: 7px; } html.r90 .w2-c em.dis { white-space: nowrap; } html.r90 .w2-c .w2-rel { white-space: normal; }
+  @media (max-width: 365px) { html.r90 .w2-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } html.r90 #wx2Upd { display: none; } }
+  /* after the second judges (24.12.2026) */
+  html.r90 .ru-name, html.r90 #stage .ru-wx { box-sizing: border-box; min-width: 178px; } html.r90 .ru-name { padding: 7px 10px 3px; } html.r90 #stage .ru-wx { top: calc(44px + env(safe-area-inset-top, 0px)); padding: 3px 10px 7px; justify-content: flex-start; text-align: left; }
+  html.r90 #tab-now:has(.r2c.open) #r2Chips::before { content: ""; position: absolute; z-index: -1; left: -14px; right: -14px; top: -12px; bottom: -12px; background: var(--v-card); border-bottom: 2px solid var(--v-box); }
+  html.r90[data-mode="light"] #tab-now:has(.r2c.open) #r2Chips button:not(.on) { background: var(--v-card) !important; color: var(--v-ink) !important; border-color: transparent !important; border-image-source: var(--f-line) !important; box-shadow: none; }
+  html.r90 .r2-hr, html.r90 .r2c.open .r2-ppl { border-top-style: dashed; } html.r90 .r2-join { gap: 8px; } html.r90 .r2-join > .r2-fr { margin-top: 8px; } html.r90 .r2-as { margin: 0; }
+  html.r90 .r2-emp span { text-wrap: balance; } html.r90 .r2-emp strong { white-space: nowrap; }
+  body:has(#rideOverlay:not(.hidden)) #goSheet .pop { visibility: hidden; }
+  html.r90 #welcomeOverlay input::placeholder, html.r90 #profileOverlay input::placeholder { color: var(--v-soft); opacity: .75; } html.r90 #welcomeOverlay .rp-cancel { margin-bottom: -10px; }
+  html.r90 #goTitle, html.r90 #rpTitle { color: var(--v-ink); } html.r90 .go-strip { -webkit-mask-image: none; mask-image: none; background-color: var(--p-field) !important; } html.r90 .go-strip button:not(.on) { opacity: 1 !important; }
+  html.r90 #rideOverlay .pop { gap: 12px; } html.r90 #rideOverlay .rp-head { margin-bottom: -2px; } html.r90 #rideOverlay .rp-link { min-height: 44px; margin: -12px 0; } html.r90 #rpNeed { margin-top: -6px; margin-bottom: 4px; } html.r90 .rp-friends { color: var(--v-ink); font-size: 15px; margin: 6px 0; }
+  html.r90 .w2-tmap { height: 196px; } html.r90 .w2-pin { font-size: 13px; } html.r90 .w2-vd.v-night { background: #131E37; color: #F3E6C8; } html.r90[data-mode="dark"] :is(.w2-bar, .cb-key) i.v-careful { background: #F5B13D; }
+  html.r90 .cb-key { font-size: 12.5px; } html.r90 .cb-key i { width: 11px; height: 11px; vertical-align: -1px; } html.r90 .w2-day .stormy { color: var(--p-red) !important; font-weight: 600; }
+  html.r90 .w2-day ~ .wx2-fine { margin: 0 2px -14px; } html.r90 .w2-day ~ .wx2-fine a { padding: 0 6px; }
+  html.r90 .sos-big a { padding-top: 10px; padding-bottom: 10px; } html.r90[data-mode="dark"] .sos-big .sos-112 { background: #C93441; color: #FFFFFF; } html.r90[data-mode="dark"] .sos-big .sos-112 * { color: #FFFFFF; } html.r90 .sos-sec { margin-top: 12px; margin-bottom: -4px; }
+  html.r90 .ab-ic { color: var(--v-ink); --p-ic: var(--v-ink); } html.r90 .ab-g.miss b { color: var(--p-amber); } html.r90 .ab-head .ab-hq { background: rgba(5, 9, 18, .72) !important; color: #F3E6C8 !important; } html.r90 #tab-map .ab-head::after { background: linear-gradient(180deg, rgba(10, 16, 22, 0) 35%, rgba(10, 16, 22, .62)); }
+  html.r90 .ab-r .ab-t span:empty { display: none; }
+  html.r90 #feedbackTopic .pick.on { color: var(--p-amber) !important; border-image-source: var(--f-amber) !important; box-shadow: inset 0 0 0 2px var(--v-card), inset 0 0 0 4px color-mix(in srgb, var(--p-amber) 32%, transparent) !important; }
+  /* after the third and last judges (24.12.2026) */
+  html.r90 body:has(#rideOverlay:not(.hidden)) #r2List { visibility: hidden; }
+  html.r90 #tab-now:has(.r2c.open) #r2Chips::before { top: -20px; }
+  html.r90 .r2-join .r2-go2, html.r90 .pop .submit-btn { min-height: 54px; } html.r90 .r2-as { font-size: 15px; color: var(--v-ink); }
+  html.r90 .go-r b { flex: 0 0 84px; } html.r90 .go-r { margin-top: 10px; }
+  html.r90 .w2-bar i.past { opacity: .32; } html.r90 .w2-vd { box-shadow: none; } html.r90 .w2-best b:not(.none) { font-size: 28px; text-shadow: 2px 2px 0 var(--p-tsh); }
+  html.r90 body:has(:is(#settingsOverlay, #feedbackOverlay):not(.hidden)) .tab-btn.active { color: var(--v-soft) !important; } html.r90 body:has(:is(#settingsOverlay, #feedbackOverlay):not(.hidden)) .tab-btn.active .ico { --p-amber: var(--v-soft); }
+  html.r90[data-mode="light"] .w2-sky .ico { --p-snow: #3A6EA5; }
+  html.r90 .hq { width: 44px; height: 44px; } html.r90 .ab-head .ab-back { width: 44px; height: 44px; } html.r90 .ru-gear { right: 12px; top: calc(12px + env(safe-area-inset-top, 0px)); }
+  html.r90 #feedbackOverlay .sheet > label { margin: 20px 0 10px; } html.r90 #settingsOverlay .st-av { width: 44px; height: 44px; font-size: 20px; } html.r90 .overlay:not(#askOverlay):not(.pop-ov):not(#chatOverlay) > .sheet > .sheet-head { min-height: 60px; }  html.r90 .overlay:not(#askOverlay):not(.pop-ov):not(#chatOverlay) .sheet-x { height: 60px; }
+  html.r90 .ab-g { padding-top: 11px; padding-bottom: 10px; }
+  html.r90 #rideOverlay .rp-link { font-weight: 700; font-size: 14px; } html.r90 #rideOverlay .rp-cancel { text-decoration: underline; text-underline-offset: 3px; }
+/*R90-END*/
 </style>
 </head>
 <body data-tab="now">
@@ -2218,7 +2437,7 @@
       <div class="ab-head" id="abHead"><button class="ab-back" type="button" id="abBack" aria-label="Back">‹</button><button class="hq ab-hq" type="button" data-open="guide:map" aria-label="Help for this page">?</button><div class="ab-tt"><b>Around Bir</b><span>Places near the landing, checked by local pilots</span></div></div>
       <div class="ab-ghead" id="abGHead" hidden><button class="ab-back s" type="button" id="abGBack" aria-label="Back">‹</button><div><b id="abGTitle"></b><span id="abGSub"></span></div></div>
       <div class="pad ab-pad">
-        <div class="r2-search ab-search"><div class="r2-sbrow"><span class="r2-ic" aria-hidden="true">⌕</span><input id="abQ" type="search" placeholder="Find a place: ATM, pharmacy, hostel…" autocomplete="off" aria-label="Find a place"></div></div>
+        <div class="r2-search ab-search"><div class="r2-sbrow"><span class="r2-ic" aria-hidden="true">⌕</span><input id="abQ" type="search" placeholder="ATM, pharmacy, hostel…" autocomplete="off" aria-label="Find a place"></div></div>
         <div id="abBody"></div>
         <div class="ab-mapwrap" id="abMapWrap" hidden><div class="ab-map" id="abMap"></div></div>
         <div hidden><div id="mapChips"></div><div id="birMap"></div><button id="mapPrev"></button><button id="mapNext"></button><input id="mapZoom" type="range"><button id="mapZoomIn"></button><button id="mapZoomOut"></button><button id="mapBack"></button></div>
@@ -2230,11 +2449,11 @@
     <section class="tab-page" id="tab-sos">
       <header class="pg-head"><h1>SOS</h1><span class="hq-sp"></span><button class="hq" type="button" data-open="guide:safety" aria-label="Help for this page">?</button><button class="pg-gear" type="button" data-menu aria-label="More"><span aria-hidden="true">⋮</span></button></header>
       <div class="pad sos2">
-        <p class="sos-sub">Ride Up is not a rescue service: call first.</p>
+        <p class="sos-sub"><b>Ride Up is not a rescue service: call first.</b></p>
         <div class="sos-big"><a class="sos-112" href="tel:112"><i>📞</i><b>Call 112</b><span>Police · fire · ambulance</span></a><a class="sos-res" id="sosRescue" href="tel:"><i>🪂</i><b>Call Rescue</b><span>Billing Paragliding Association</span></a></div>
-        <div class="sos-card"><div><small>My location</small><div id="sosLocTx"><b>Tap to find where you are</b><span>GPS works without internet</span></div></div><button type="button" id="sosLocBtn">Find me</button></div>
-        <div class="help-radio"><svg class="radio-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v5"/><rect x="6" y="7" width="12" height="15" rx="2.5"/><rect x="8.5" y="9.5" width="7" height="4" rx="1"/><path d="M9 16.5h6M9 19h6"/></svg><div><b>Safety frequency: 144.500 MHz</b><span>Keep your radio on it while flying.</span></div></div>
-        <div class="sos-card"><div><small>My emergency info</small><div id="sosEmTx"></div></div><button type="button" id="sosEmBtn">Edit</button></div>
+        <div class="sos-card"><span class="sc-ic" data-pi="pin"></span><div><div id="sosLocTx"><b>My location</b><span>Works without internet</span></div></div><button type="button" id="sosLocBtn">Find me</button></div>
+        <div class="help-radio"><svg class="radio-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v5"/><rect x="6" y="7" width="12" height="15" rx="2.5"/><rect x="8.5" y="9.5" width="7" height="4" rx="1"/><path d="M9 16.5h6M9 19h6"/></svg><div><b><small>Safety frequency</small><span class="sf-n">144.500 MHz</span></b><span>Keep your radio on it while flying.</span></div></div>
+        <div class="sos-card"><span class="sc-ic" data-pi="card"></span><div><div id="sosEmTx"></div></div><button type="button" id="sosEmBtn">Edit</button></div>
         <div class="sos-sec">What to do</div>
         <div class="sos-what" id="sosWhat"><button data-wd="tree">Tree landing</button><button data-wd="hurt">Hurt after landing</button><button data-wd="out">Landed out, not hurt</button><button data-wd="missing">A friend is missing</button><button data-wd="call">When you call: what to say</button></div>
         <div class="help-list" id="helpList"></div>
@@ -2255,8 +2474,6 @@
   </nav>
 </div>
 
-<!-- Highway to Heaven (sheets 70-71): game.js fills this when the game opens -->
-<div class="game-ov" id="gameOv" hidden></div>
 <!-- ＋ Going up? (2.0): the time first, then who is going then -->
 <div class="overlay hidden pop-ov" id="goSheet">
   <div class="pop go-pop" role="dialog" aria-labelledby="goTitle">
@@ -2330,7 +2547,7 @@
 
 <!-- Notifications (2.0): asked once, and Settings → Notifications -->
 <div class="overlay hidden pop-ov" id="pushAsk"><div class="pop" role="dialog" aria-label="Notifications">
-  <h2 class="pop-t">🔔 Get a ping when your ride changes?</h2>
+  <h2 class="pop-t">Get a ping when your ride changes?</h2>
   <p class="pop-sub">When someone joins, the time moves, it's called off, or it's about to leave. And when your pickup is coming.</p>
   <button class="submit-btn" id="paAllow" type="button">Allow</button>
   <button class="rp-cancel" id="paLater" type="button">Not now</button>
@@ -2373,10 +2590,10 @@
     </div>
     <div class="st-gt">You</div>
     <div class="st-group">
-      <button class="st-row" type="button" data-open="season"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10c3-5 15-5 18 0"/><path d="M5 10l7 7M19 10l-7 7M12 10v7"/><circle cx="12" cy="19" r="1.6"/></svg></span><span class="st-tx"><b>Your season</b><small>Flying days and money saved</small></span><span class="chev">›</span></button>
-      <button class="st-row" type="button" data-open="emergency"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg></span><span class="st-tx"><b>My emergency info</b><small>For rescuers</small></span><span class="chev">›</span></button>
+      <button class="st-row" type="button" data-open="season"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10c3-5 15-5 18 0"/><path d="M5 10l7 7M19 10l-7 7M12 10v7"/><circle cx="12" cy="19" r="1.6"/></svg></span><span class="st-tx"><b>Your season</b><small>Flying days, kept on this phone</small></span><span class="chev">›</span></button>
+      <button class="st-row" type="button" data-open="emergency"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg></span><span class="st-tx"><b>My emergency info</b><small>For rescuers, kept on this phone</small></span><span class="chev">›</span></button>
     </div>
-    <div class="st-gn">Both stay on this phone.</div>
+    
     <div class="st-gt">App</div>
     <div class="st-group">
       <button class="st-row" type="button" data-open="display"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></span><span class="st-tx"><b>Display &amp; units</b><small id="stDisplaySub">Look, clock, units</small></span><span class="chev">›</span></button>
@@ -2405,7 +2622,6 @@
 <div class="toast-wrap" id="toasts" aria-live="polite"></div>
 <div class="sb-fill" id="sbFill" aria-hidden="true"></div>
 <div class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg><span>Release to refresh</span></div>
-<div class="turn-upright" role="alert"><span>📱</span>Turn your phone upright to use Ride Up.</div>
 <button class="to-top" id="toTop" aria-label="Back to top" hidden>↑</button>
 <button class="a2hs" id="a2hsHint" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v6M9 11h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Full screen? Add Ride Up to your Home Screen</button>
 
@@ -2452,10 +2668,10 @@
     <h2 class="pop-t" id="lpTitle">Offer a lift</h2>
     <div class="rp-hint">Someone's driving you up and there's room? Offer the seats.</div>
     <div class="lp-line"><span class="lp-k">Room for</span><div class="seg" id="lpRoom"><button type="button" class="on" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div></div>
-    <div class="lp-line"><span class="lp-k">📍 From</span><b id="lpPickupTx">Landing area</b><button type="button" class="rp-link" id="lpPickChange">change</button></div>
+    <div class="lp-line"><span class="lp-k">From</span><b id="lpPickupTx">Landing area</b><button type="button" class="rp-link" id="lpPickChange">change</button></div>
     <div class="lp-picks" id="lpPicks" hidden></div>
     <input id="lpPickupOther" type="text" placeholder="Where can people meet you?" maxlength="80" hidden>
-    <div class="lp-line"><span class="lp-k">🕒 Leaving</span><b>now</b><small class="rp-hint">change it on your card</small></div>
+    <div class="lp-line"><span class="lp-k">Leaving</span><b>now</b><small class="rp-hint">change it on your card</small></div>
     <label class="check-row lp-chk" id="lpCarRow"><input type="checkbox" id="lpCar"> <span>Show my car <b id="lpCarTx"></b></span></label>
     <div class="rp-hint" id="lpCarAddLine">Add your car? <button type="button" class="rp-link" id="lpCarAdd">Add (optional)</button></div>
     <label class="check-row lp-chk" id="lpShareRow"><input type="checkbox" id="lpShare" checked> <span>Share my number with people who join</span></label>
@@ -2744,10 +2960,11 @@
 <div class="overlay hidden pop-ov" id="pfDisplayPop"><div class="pop small" role="dialog" aria-label="Display and units">
   <button class="pop-x" type="button" data-close aria-label="Close">✕</button><h2 class="pop-t">Display &amp; units</h2>
   <div class="du-mode" id="colourMode" role="radiogroup" aria-label="Light or dark">
-    <button type="button" data-v="auto"><i class="du-mini au"><i></i><i></i><i></i></i>Automatic</button>
-    <button type="button" data-v="light"><i class="du-mini lt"><i></i><i></i><i></i></i>Light</button>
-    <button type="button" data-v="dark"><i class="du-mini dk"><i></i><i></i><i></i></i>Dark</button>
+    <button type="button" data-v="auto"><i class="du-mini au"><i></i><i></i><i></i></i>Auto</button>
+    <button type="button" data-v="light"><i class="du-mini lt"><i></i><i></i><i></i></i>Day</button>
+    <button type="button" data-v="dark"><i class="du-mini dk"><i></i><i></i><i></i></i>Night</button>
   </div>
+  <p class="du-auto">Auto: day from sunrise to sunset at Bir, night after that.</p>
   <div class="du-list">
     <div class="du-row"><button type="button" class="du-btn" data-menu="unitClock"><b>Clock</b><span id="duClock"></span></button>
       <div class="du-menu" id="unitClock" hidden><button type="button" data-v="12">12 h</button><button type="button" data-v="24">24 h</button></div></div>
@@ -2783,20 +3000,20 @@
 <!-- Feedback -->
 <div class="overlay hidden" id="feedbackOverlay">
   <div class="sheet">
-    <div class="sheet-head"><h2>Made by flyers, for flyers</h2><button class="sheet-x" data-close aria-label="Close">✕</button></div>
+    <div class="sheet-head"><h2>Made by flyers</h2><button class="sheet-x" data-close aria-label="Close">✕</button></div>
     <div class="community-note">
       <p data-w="fbIntro">Ride Up is built by and for the flying community at Bir. Tell us what to fix or add.</p>
       <p><b>You code too?</b> Come build it with us.</p>
     </div>
     <label>What's it about?</label>
-    <div class="picks" id="feedbackTopic"><button type="button" class="pick on">Idea</button><button type="button" class="pick">Something's broken</button><button type="button" class="pick">I can help build it</button><button type="button" class="pick">Suggest a quick note</button><button type="button" class="pick">Just saying hi</button></div>
+    <div class="picks" id="feedbackTopic"><button type="button" class="pick on">Idea</button><button type="button" class="pick" data-v="Something's broken">Broken</button><button type="button" class="pick" data-v="I can help build it">I can help</button><button type="button" class="pick" data-v="Suggest a quick note">Quick note</button><button type="button" class="pick" data-v="Just saying hi">Hi</button></div>
     <label for="feedbackMsg">Your message</label>
     <textarea id="feedbackMsg" placeholder="It would be great if…"></textarea>
     <div class="field-error" id="feedbackErr">Write a few words first</div>
     <label for="feedbackContact" id="feedbackContactLabel">How can we reach you? (optional)</label>
     <input id="feedbackContact" type="text" placeholder="Email or WhatsApp number">
     <div class="sheet-actions"><button class="submit-btn" id="feedbackSend">Send</button></div>
-    <button class="link-btn quiet-link" data-open="review">Got 2 minutes? Rate Ride Up ›</button>
+    <button class="link-btn quiet-link" data-open="review">Got 2 minutes? Rate Ride Up</button>
   </div>
 </div>
 
@@ -2828,7 +3045,7 @@
         <article class="g-page" id="help-app" data-kw="ride tab home page painting list rides what is ride up going up search" data-shot="ride-home">
           <h3>The Ride Tab</h3>
           <ol><li>The rides going up from the Bir landing, soonest first. Tap one to open it.</li><li><b>＋ Going up?</b> in the bottom bar: pick your time, join someone, or start your own.</li><li>Tabs: <b>Ride · Weather · SOS</b>. More (Around Bir, Settings, Help) is under <b>⋮</b>.</li></ol>
-          <p>The painting is the Bir landing, live.</p>
+          <p>The picture is the Bir landing: it follows the time and weather there.</p>
         </article>
         <article class="g-page" id="help-search" data-kw="search find time pilot name 930 tray quick times" data-shot="ride-search">
           <h3>Find a Ride</h3>
@@ -2840,7 +3057,7 @@
         </article>
         <article class="g-page" id="help-game" data-kw="game play highway to heaven billing road hairpin cows offline no signal waiting" data-shot="game">
           <h3>Highway to Heaven</h3>
-          <ol><li>When nobody is going up, or there's no signal, tap <b>Waiting? Highway to Heaven</b>.</li><li>Swipe left or right to change lanes, up to hop a pothole; at a hairpin, swipe the way the sign points. Pick up the pilots who wave.</li><li>It's the real road to Billing: 15.6 km and 13 hairpins. After one visit it works with no signal.</li></ol>
+          <ol><li>When nobody is going up, or there's no signal, tap <b>Waiting? Highway to Heaven</b>.</li><li>Swipe left or right to change lanes, up to hop a pothole (at the yellow line). At a hairpin or a fork a road sign shows: swipe its way, or do nothing to go straight on. The wrong way takes you over the edge. Pick up the pilots who wave.</li><li>It's the real road to Billing: 15.6 km and 13 hairpins. After one visit it works with no signal.</li></ol>
         </article>
         <article class="g-page" id="help-start" data-kw="start a ride taxi alto bolero eeco other seats friends time car" data-shot="ride-start">
           <h3>Start a Ride</h3>
@@ -2975,7 +3192,7 @@
     <div data-k="about">
       <p class="about-new">1.0.1 · Thanks to your feedback: full rides stay until you drive off, Change car fixed, notes for pick-ups, a new Help &amp; Guide, smoother travel plans, and bug fixes.</p>
       <div class="story" id="story">
-      <img class="story-art" src="art/origin-story.webp" alt="Ride Up's maker on the Bir landing ground with a laptop on his wing bag, paragliders over the Billing ridge">
+      <img class="story-art" src="art/origin-story-px.webp" alt="Ride Up's maker on the Bir landing ground with a laptop on his wing bag, paragliders over the Billing ridge">
       <div class="story-body">
       <h3 class="info-h story-h" role="button" tabindex="0" aria-expanded="true">Origin Story</h3>
       <div class="info-story">
@@ -3047,10 +3264,10 @@
       <p>• Weather and terrain data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).</p>
       <p>• Live data by <a href="https://supabase.com/" target="_blank" rel="noopener">Supabase</a>; hosted on Cloudflare Pages.</p>
       <p>• Map of Bir: places © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL); map tiles by OSM France / Humanitarian OpenStreetMap Team (Esri as backup); satellite view © Esri, Maxar, Earthstar Geographics; shown with Leaflet.</p>
-      <p>• The paintings of the landing ground (dawn, day, golden hour and night), the people, animals, cars and stalls in the scenery, the Weather pictures (the Sightline view and the sunglasses) and the Origin Story picture were made with AI image tools (Google Gemini and OpenAI's ChatGPT), art-directed by the Ride Up team from photos taken at Bir.</p>
+      <p>• The pictures of the landing ground (day, golden hour and night), the people, animals and cars in the scenery, the Weather pictures and the Origin Story picture were made with AI image tools (Google Gemini and OpenAI's ChatGPT), art-directed by the Ride Up team from photos taken at Bir, then turned into pixel art by our own code. The pixel letters and icons are our own.</p>
       <p>• Its hills are true to the real terrain: Copernicus GLO-30 elevation data, © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA. Buildings and roads placed from © OpenStreetMap contributors (ODbL).</p>
       <p>• Village names for pickups and the places in Around Bir © OpenStreetMap contributors (ODbL).</p>
-      <p>• Highway to Heaven, the game: the road's bends follow the real Bir–Billing road from © OpenStreetMap contributors (ODbL), its climb the same Copernicus GLO-30 elevation data. Its pictures (the valley, the hillside, the cars, cows, goats, pilots and roadside) were made with Google Gemini, art-directed for Ride Up; the horn is made by your phone.</p>
+      <p>• Highway to Heaven, the game: the road's bends follow the real Bir–Billing road from © OpenStreetMap contributors (ODbL), its climb the same Copernicus GLO-30 elevation data. Its pictures (the intro, the valley, the hillside, the cars, cows, goats, pilots and roadside) were made with Google Gemini, art-directed for Ride Up; the music and sounds are our own, made by your phone.</p>
       <p>• Emergency and hospital numbers from the Billing Paragliding Association and the Kangra district website.</p>
       <p>• Handwriting on the Sightline picture: the Caveat font by Impallari Type, under the SIL Open Font License 1.1.</p>
       <p>• The faint contour lines behind the pages are the real hill between Bir and Billing, drawn from the same Copernicus GLO-30 elevation data.</p>
@@ -3065,7 +3282,7 @@
 <div class="overlay hidden pop-ov" id="installOverlay">
   <div class="sheet pop-sheet">
     <div class="sheet-head"><h2>Add to your Home Screen</h2><button class="sheet-x" data-close aria-label="Close">✕</button></div>
-    <div class="a2-why"><b>Why add it</b><span>🔔 Get a ping when someone joins your ride or your pickup is coming (iPhone needs this)</span><span>⤢ Opens full screen, like an app — no app store needed</span><span>⚡ One tap from your Home Screen</span></div>
+    <div class="a2-why"><b>Why add it</b><span class="wi" data-px="bell">🔔 Get a ping when someone joins your ride or your pickup is coming (iPhone needs this)</span><span class="wi" data-px="device">⤢ Opens full screen, like an app. No app store needed</span><span class="wi" data-px="taxi">⚡ One tap from your Home Screen</span></div>
     <div class="steps">
       <div class="step"><span data-icon="apple"></span><div><b>iPhone (Safari)</b><span>Tap Share, then Add to Home Screen. Open Ride Up from the new icon and allow notifications.</span></div></div>
       <div class="step"><span data-icon="android"></span><div><b>Android (Chrome)</b><span>Tap ⋮, then Add to Home screen.</span></div></div>
@@ -3671,11 +3888,11 @@ if (window.CW_FRAME) {
   // Your initial's colour (only on your own phone; others see pilots in blue). Default blue; "random" gives a new
   // colour each time the app opens.
   var ME_BLUE = "#2F86D6";
-  var ME_COLOURS = [ME_BLUE, "#1EA962", "#E8833A", "#8C6BD8", "#D9677F", "#2FA39A", "#C9A227", "#E5584F"];
+  var ME_COLOURS = [ME_BLUE, "#1EA962", window.RU_90 ? "#F26B1D" : "#E8833A", "#8C6BD8", "#D9677F", "#2FA39A", "#C9A227", "#E5584F"];
   var ME_RANDOM = ME_COLOURS[Math.floor(Math.random() * ME_COLOURS.length)];
   function myColour() {
     var p = loadStored("rideup_profile", {});
-    if (!p.colourV2 || !p.colour || p.colour === "random") return ME_RANDOM;   // Random is the default (only you see it)
+    if (!p.colourV2 || !p.colour || p.colour === "random") return window.RU_90 ? (p.name ? r2Colour(p.name) : "#EE6A1E") : ME_RANDOM;   // Random is the default (only you see it)
     return p.colour;
   }
   function setMyColour(c) { var p = loadStored("rideup_profile", {}); p.colour = c; p.colourV2 = true; saveStored("rideup_profile", p); applyMyColour(); }
@@ -4475,6 +4692,7 @@ if (window.CW_FRAME) {
     var base = Math.floor(sceneMins() / 10) + "|" + seasonNow() + "|" + (inp.windFrom === null ? "-" : Math.round(inp.windFrom / 30)) + "|" + Math.round((inp.windSpeed || 0) / 10);
     var stage = $("stageScene");
     $("stage").classList.add("painted");
+    if (window.RU_90) { pxScene.set(); placeStageCard(); return; }
     placeStageCard();
     var pKey = "p|" + base + "|" + inp.taxis.join(",") + "|" + paintSet() + "|" + weatherMood();
     if (force || lastSceneKey.stage !== pKey) {
@@ -4492,8 +4710,183 @@ if (window.CW_FRAME) {
       updatePaint(el, sceneMins());
     });
   }
+
+  // ---------- PIXEL ICONS (the 90s look): our own, drawn dot by dot. Letters = colours; k = the text colour around it ----------
+  var PX_ICONS = {
+    taxi: ["....kkkk....","...kaaaak...","..kkkkkkkk..",".kbbkaakbbk.","kaaaaaaaaaak","kwaaaaaaaawk","kaaaaaaaaaak","kkkkkkkkkkkk",".kk......kk."],
+    wx: ["..a...a.....","...aaa......",".aaaaaa.....","..aaa.ccc...",".a.acccccc..","...cccccccc.","..cccccccccc",".cccccccccc."],
+    sos: [".rrrrrrrrr.","rrrrwwwrrrr","rrrrwwwrrrr","rwwwwwwwwwr","rwwwwwwwwwr","rwwwwwwwwwr","rrrrwwwrrrr","rrrrwwwrrrr",".rrrrrrrrr."],
+    search: ["..kkkk....",".k....k...","k......k..","k......k..","k......k..",".k....k...","..kkkkkk..","......kkk.",".......kkk","........kk"],
+    filter: ["..kkk......","kkkkkkkkkkk","..kkk......","...........","......kkk..","kkkkkkkkkkk","......kkk..","...........","...kkk.....","kkkkkkkkkkk","...kkk....."],
+    dots: ["kk","kk","..","..","kk","kk","..","..","kk","kk"],
+    back: ["...k......","..kk......",".kkkkkkkkk","kkkkkkkkkk",".kkkkkkkkk","..kk......","...k......"],
+    close: ["kk.....kk","kkk...kkk",".kkk.kkk.","..kkkkk..","...kkk...","..kkkkk..",".kkk.kkk.","kkk...kkk","kk.....kk"],
+    phone: ["kkk.......","kkkk......","kkkk......",".kk.......",".kk.......","..kk......","..kkk..kk.","...kkkkkkk","....kkkkkk","......kkk."],
+    pin: ["..kkkkk..",".kkkkkkk.","kkk...kkk","kk.....kk","kkk...kkk",".kkkkkkk.",".kkkkkkk.","..kkkkk..","...kkk...","....k...."],
+    radio: ["k.......","k.......","kkkkkkkk","k......k","k.kkkk.k","k......k","k.kkkk.k","k......k","k.k.k..k","k..k.k.k","kkkkkkkk"],
+    person: ["...kkkk...","..kkkkkk..","..kkkkkk..","...kkkk...","..........",".kkkkkkkk.","kkkkkkkkkk","kkkkkkkkkk"],
+    glider: ["...kkkkkk...",".kkkkkkkkkk.","kk........kk",".k.k....k.k.","..k.k..k.k..","....k..k....",".....kk.....",".....kk....."],
+    display: ["..kkkkkk..",".kkk...kk.","kkkk....kk","kkkk....kk","kkkk....kk","kkkk....kk",".kkk...kk.","..kkkkkk.."],
+    bell: ["....kk....","..kkkkkk..",".kkkkkkkk.",".kkkkkkkk.",".kkkkkkkk.",".kkkkkkkk.","kkkkkkkkkk","..........","....kk...."],
+    device: ["kkkkkkk","k.....k","k.....k","k.....k","k.....k","k.....k","k.....k","k.....k","k..k..k","kkkkkkk"],
+    book: ["kkkkk.kkkkk","k...k.k...k","k.kkk.kkk.k","k...k.k...k","k.kkk.kkk.k","k...k.k...k","kkkkkkkkkkk"],
+    chat: ["kkkkkkkkkkk","k.........k","k.kkkkkkk.k","k.........k","k.kkkkk...k","k.........k","kkkkkkkkkkk",".kk........",".k........."],
+    mail: ["kkkkkkkkkkk","kk.......kk","k.k.....k.k","k..k...k..k","k...kkk...k","k.........k","kkkkkkkkkkk"],
+    chev: ["k....","kk...",".kk..","..kk.","...kk","..kk.",".kk..","kk...","k...."],
+    card: ["kkkkkkkkkkk","k.........k","k.rr..kkk.k","k.rr......k","k.....kkk.k","k.kkk.....k","kkkkkkkkkkk"],
+    bus: [".kkkkkkkkkk.","kkkkkkkkkkkk","k.bb.bb.bb.k","k.bb.bb.bb.k","kkkkkkkkkkkk","kkkkkkkkkkkk","kwkkkkkkkkwk","kkkkkkkkkkkk",".kk......kk."],
+    coin: ["..aaaaaa..",".aa....aa.","aa.kkkk.aa","a....k...a","a.kkkkk..a","a..kk....a","aa...k..aa",".aa...k.a.","..aaaaaa.."],
+    medic: ["...rrr...","...rrr...","...rrr...","rrrrrrrrr","rrrrrrrrr","rrrrrrrrr","...rrr...","...rrr...","...rrr..."],
+    basket: ["...k....k...","..k......k..",".k........k.","kkkkkkkkkkkk",".kgkakgkakk.",".kkkkkkkkkk.","..kakgkakg..","..kkkkkkkk.."],
+    bed: ["k...........","k.kk........","k.kkkkkkkkkk","kkkkkkkkkkkk","kkkkkkkkkkkk","k..........k","k..........k"],
+    stupa: [".....a.....",".....a.....","....kkk....","...kkkkk...","..kkkkkkk..","..kkkkkkk..","...kkkkk...",".kkkkkkkkk.","kkkkkkkkkkk"],
+    sun: ["....a.a.....","a....a....a.",".a.aaaaa.a..","...aaaaaa...","..aaaaaaaa..","aaaaaaaaaa.a","..aaaaaaaa..","...aaaaaa...",".a.aaaaa.a..","a....a....a.","....a.a....."],
+    cloud: ["............","....ccc.....","...ccccc.cc.","..cccccccccc",".ccccccccccc","cccccccccccc","cccccccccccc",".cccccccccc."],
+    fog: ["............","kkkkkkk.....","............","..kkkkkkkkk.","............","kkkkkkkkk...","............","...kkkkkkkkk"],
+    rain: ["....ccc.....","...ccccc.cc.","..cccccccccc",".ccccccccccc","cccccccccccc",".cccccccccc.","..b...b...b.",".b...b...b..","b...b...b..."],
+    moon: ["...aaaa.....","..aaa.......",".aaa........","aaa.........","aaa.........","aaa.......a.",".aaa....aaa.","..aaaaaaaa..","....aaaa...."],
+    play: ["kk......","kkkk....","kkkkkk..","kkkkkkkk","kkkkkk..","kkkk....","kk......"],
+    edit: [".......kk","......kkk",".....kkk.","....kkk..","...kkk...","..kkk....",".kkk.....","kk.......","kkk......"],
+    snow: ["....ccc.....","...ccccc.cc.","..cccccccccc",".ccccccccccc","cccccccccccc",".cccccccccc.","..s...s...s.","............","s...s...s..."],
+    storm: ["....ccc.....","...ccccc.cc.","..cccccccccc",".ccccccccccc","cccccccccccc",".cccccccccc.",".....aa.....","....aaaa....","......a.....",".....a......"],
+    info: ["kkkk","kkkk","....","kkkk",".kkk",".kkk",".kkk","kkkk"],
+    lock: ["..kkkk..",".kk..kk.",".kk..kk.","kkkkkkkk","kkkaakkk","kkkaakkk","kkkkkkkk","kkkkkkkk"],
+    page: ["kkkkkk..","k....kk.","k.kk..kk","k......k","k.kkkk.k","k......k","k.kkkk.k","k......k","kkkkkkkk"],
+    share: [".....kkkkk","......kkkk",".kk....kkk","k.....kk.k","k....kk..k","k...kk....","k......k..","k......k..","kkkkkkkk.."],
+    bin: ["...kkkk...","kkkkkkkkkk","..........",".kkkkkkkk.",".kk.kk.kk.",".kk.kk.kk.",".kk.kk.kk.",".kkkkkkkk."]
+  };
+  var PX_COL = { a: "var(--p-amber)", c: "var(--p-ic)", r: "#E5484D", w: "#FFFFFF", b: "var(--p-glass)", g: "#3FAF6A", n: "#17203A", s: "var(--p-snow)" };
+  function pxIco(name, px) {
+    var rows = PX_ICONS[name], h = rows.length, w = 0, s = ""; rows.forEach(function (r) { w = Math.max(w, r.length); });
+    rows.forEach(function (r, y) {   // runs of one colour become one strip
+      for (var x = 0; x < r.length;) { var c = r[x], e = x + 1; while (r[e] === c) e++; if (c !== ".") s += '<rect x="' + x + '" y="' + y + '" width="' + (e - x) + '" height="1" style="fill:' + (PX_COL[c] || "currentColor") + '"/>'; x = e; }
+    });
+    return '<svg class="ico" width="' + w * px + '" height="' + h * px + '" style="width:' + w * px + 'px !important;height:' + h * px + 'px !important" viewBox="0 0 ' + w + " " + h + '" shape-rendering="crispEdges" aria-hidden="true">' + s + "</svg>";
+  }
+  function pxSky(code, isDay) {
+    return code >= 95 ? "storm" : (code >= 71 && code <= 77) || code === 85 || code === 86 ? "snow" : code >= 51 ? "rain" : code === 45 || code === 48 ? "fog" : code === 3 ? "cloud" : isDay === 0 || isDay === false ? "moon" : code >= 1 ? "wx" : "sun";
+  }
+  // the fixed icons of the page become pixel ones once, at the start
+  function pxDress() {
+    if (!window.RU_90) return;
+    var put = function (sel, name, px) { document.querySelectorAll(sel).forEach(function (el) { el.innerHTML = pxIco(name, px); }); };
+    [["now", "taxi"], ["weather", "wx"], ["sos", "sos"]].forEach(function (t) { var sv = document.querySelector('.tab-btn[data-tab="' + t[0] + '"] svg'); if (sv) sv.outerHTML = pxIco(t[1], 3); });
+    put(".ru-gear > span, .pg-gear > span, .ru-slim button > span", "dots", 2); put(".r2-ic", "search", 2);
+    var rows = { season: "glider", emergency: "card", display: "display", notify: "bell", install: "device", guide: "book", feedback: "chat", "info:about": "taxi", "info:forecasts": "wx", "info:legal": "lock", "info:credits": "page", share: "share" };
+    Object.keys(rows).forEach(function (k) { put('#settingsOverlay [data-open="' + k + '"] .st-ic', rows[k], 2); });
+    put("#contactRow .st-ic", "mail", 2); put("#stDelete .st-ic", "bin", 2); put("#settingsOverlay .chev", "chev", 2);
+    put(".sos-112 > i", "phone", 2); put(".sos-res > i", "glider", 2);
+    var rad = document.querySelector(".help-radio .radio-ico"); if (rad) rad.outerHTML = pxIco("radio", 2);
+    put("#abBack, #abGBack", "back", 2);
+    document.querySelectorAll(".overlay:not(.pop-ov):not(#askOverlay):not(#chatOverlay) > .sheet > .sheet-head > .sheet-x").forEach(function (b) { b.innerHTML = pxIco("back", 2); b.classList.add("px-back"); });
+    document.querySelectorAll("#sosWhat button").forEach(function (b) { b.insertAdjacentHTML("beforeend", pxIco("chev", 2)); });
+    document.querySelectorAll(".pop-x").forEach(function (b) { b.innerHTML = pxIco("close", 2); });
+    document.querySelectorAll(".sc-ic[data-pi]").forEach(function (el) { el.innerHTML = pxIco(el.dataset.pi, 2); });
+    var tabs = $("dock"); tabs.addEventListener("click", function () { ["feedbackOverlay", "settingsOverlay"].forEach(function (id) { if (!$(id).classList.contains("hidden")) closeSheet(id); }); }, true);   // Settings and Feedback keep the bottom bar: a tap there leaves them
+    document.querySelectorAll(".wi[data-px]").forEach(function (el) { el.innerHTML = pxIco(el.dataset.px, 1.5) + "<span>" + el.textContent.replace(/^\S+ /, "") + "</span>"; });
+    put('#installOverlay [data-icon="apple"]', "share", 2); put('#installOverlay [data-icon="android"]', "dots", 2);
+  }
+  pxDress();
+  // ---------- THE PIXEL SCENE (the 90s look): Bir by its own clock and weather, 12 pictures a second ----------
+  // art/bir-px-{day,sunset,night}.webp = the picture (400 x 400 dots), art/bir-life.webp = everything that moves, as drawn
+  // frames (both made by art-sources/scripts/pixel-scene/make_scene.py, which also prints LIFE below). ?t=, ?wx= preview it.
+  var pxScene = (function () {
+    var LIFE = {"g0":[[0,0,40,45]],"g1":[[0,46,14,15]],"g2":[[0,62,13,13]],"g3":[[0,76,9,10]],"g4":[[0,87,37,45]],"cloud":[[0,133,152,41]],"s0":[[0,175,40,45]],"s1":[[0,221,11,15]],"s2":[[0,237,13,14]],"s3":[[0,252,9,9]],"s4":[[0,262,37,45]],"pilot":[[0,308,12,20],[13,308,12,20],[26,308,12,20],[39,308,12,20],[52,308,12,20],[65,308,12,20]],"man":[[0,329,10,18],[11,329,10,18],[22,329,10,18],[33,329,10,18],[44,329,10,18],[55,329,10,18]],"woman":[[0,348,9,18],[10,348,9,18],[20,348,9,18],[30,348,9,18],[40,348,9,18],[50,348,9,18]],"cow":[[0,367,18,17],[19,367,18,17],[38,367,18,17],[57,367,18,17],[76,367,18,17],[95,367,18,17]],"graze":[[0,385,18,17],[19,385,18,17],[38,385,18,17]],"cyc":[[0,403,17,17],[18,403,17,17],[36,403,17,17],[54,403,17,17]],"kite":[[0,421,52,20]],"taxi":[[0,442,26,13]]};
+    var W = 400, H = 400, cv, g, bg = {}, atlas = {}, mode = "", sky = "clear", t = Math.floor(Math.random() * 4000), timer = 0;
+    var TINT = { sunset: "rgba(255,150,60,.2)", night: "rgba(10,18,52,.62)" };
+    function img(src, ok, n) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { setTimeout(function () { img(src, ok, (n || 0) + 1); }, 1500 * ((n || 0) + 1)); }; i.src = src; }   // a weak signal: try again, a little later each time
+    function need(m) {                                                // the picture for this time of day, and the figures in its light
+      if (bg[m]) return; bg[m] = "loading";
+      img("art/bir-px-" + m + ".webp", function (i) { bg[m] = i; draw(); });
+      img("art/bir-life.webp", function (i) {
+        var c = document.createElement("canvas"); c.width = i.width; c.height = i.height; var k = c.getContext("2d"); k.drawImage(i, 0, 0);
+        if (TINT[m]) { k.globalCompositeOperation = "source-atop"; k.fillStyle = TINT[m]; k.fillRect(0, 0, c.width, c.height); } atlas[m] = c;
+      });
+    }
+    function spr(name, f, x, y, flip, lean) {                         // x = middle, y = feet; lean = dots the top leans over (a wing swinging)
+      var r = LIFE[name][f % LIFE[name].length], a = atlas[mode], w = r[2], h = r[3]; x = Math.round(x - w / 2); y = Math.round(y - h);
+      if (flip) { g.save(); g.translate(x + w, 0); g.scale(-1, 1); x = 0; }
+      if (!lean) g.drawImage(a, r[0], r[1], w, h, x, y, w, h);
+      else for (var q = 0; q < h; q++) g.drawImage(a, r[0], r[1] + q, w, 1, x + Math.round(lean * (1 - q / h)), y + q, w, 1);
+      if (flip) g.restore();
+    }
+    function road(x) { return 306 - x * .031; }                       // where wheels touch the road in front of the houses
+    function walk(name, every, off, y, dir, speed) {                  // crosses the field once every so many ticks; its legs really step
+      var p = (t + off) % every, x = dir > 0 ? -14 + p * speed : W + 14 - p * speed;
+      if (x > -15 && x < W + 15) return { y: y, d: function () { spr(name, p >> 1, x, y, dir < 0); } };
+    }
+    function draw() {
+      if (!cv || !bg[mode] || bg[mode] === "loading") return;
+      g.globalAlpha = 1; g.drawImage(bg[mode], 0, 0); if (!atlas[mode]) return;
+      var ist = birParts(), hr = ist, dry = sky === "clear" || sky === "cloudy" || sky === "overcast", flying = dry && mode !== "night", all = [], i;
+      if (sky !== "clear" && sky !== "cloudy") { g.fillStyle = mode === "night" ? "rgba(20,26,44,.4)" : sky === "fog" ? "rgba(190,200,208,.34)" : sky === "overcast" || sky === "snow" ? "rgba(112,124,142,.36)" : "rgba(66,78,100,.5)"; g.fillRect(0, 0, W, H); }
+      // clouds
+      if (mode === "day" || sky !== "clear") for (i = 0; i < (sky === "clear" ? 1 : sky === "cloudy" ? 2 : 4); i++) {
+        g.globalAlpha = mode === "night" ? .3 : sky === "clear" || sky === "cloudy" ? 1 : .8; spr("cloud", 0, (t * (.04 + i * .012) + 120 + i * 173) % (W + 170) - 80, 96 + [0, 46, -14, 70][i], i % 2 === 1);
+      }
+      g.globalAlpha = 1;
+      if (mode === "night" && sky === "clear") for (i = 0; i < 9; i++) if ((t + i * 37) % 90 < 5) { g.fillStyle = "#FFFFFF"; g.fillRect((i * 97 + 31) % 390, (i * 53 + 17) % 118, 1, 1); }
+      if (flying) {
+        var s = mode === "sunset" ? "s" : "g";                        // far wings first; each one swings a little under its own weight
+        [[3, 322, 150, 26, 5, 900], [2, 292, 146, 34, 7, 1100], [1, 330, 118, 40, 10, 1300], [4, 330, 196, 46, 16, 1700], [0, 150, 176, 60, 20, 2100]].forEach(function (w) {
+          var a = (t % w[5]) / w[5] * 6.283; spr(s + w[0], 0, w[1] + Math.cos(a) * w[3], w[2] + Math.sin(a) * w[4], false, Math.sin(a * 9) * (w[0] % 4 ? .9 : 2.2)); });
+        var b = (t % 420) * 1.1 - 20; g.fillStyle = mode === "sunset" ? "#3B2A3A" : "#22304A";          // three birds, wings up, level, down
+        if (b < W + 30) for (i = 0; i < 3; i++) { var bx = Math.round(b - i * 9), by = 128 + i * 5 % 8 - Math.round(b * .05), f = ((t >> 1) + i) % 4; g.fillRect(bx, by, 1, 1); g.fillRect(bx - 1, by - (f === 0 ? 1 : f === 2 ? -1 : 0), 1, 1); g.fillRect(bx + 1, by - (f === 0 ? 1 : f === 2 ? -1 : 0), 1, 1); g.fillRect(bx - 2, by - (f === 0 ? 2 : f === 2 ? -1 : 0), 1, 1); g.fillRect(bx + 2, by - (f === 0 ? 2 : f === 2 ? -1 : 0), 1, 1); }
+        // someone practising with a wing on the field: it leans, the lines go to the pilot's hands
+        var ln = Math.sin(t / 19) * 5 + Math.sin(t / 7) * 1.5, kx = 151 + ln, ky = 262 + Math.abs(ln) * .4; g.strokeStyle = "rgba(240,236,220,.55)"; g.lineWidth = 1;
+        for (i = -3; i <= 3; i++) { if (!i) continue; g.beginPath(); g.moveTo(Math.round(kx + i * 7.5) + .5, ky - 3 - (3 - Math.abs(i)) * 4); g.lineTo(151 + (i > 0 ? 3 : -2) + .5, 295); g.stroke(); }
+        spr("kite", 0, kx, ky, false, 0);
+      }
+      // smoke from the kitchen: four puffs, each a little bigger, thinner and further along the wind
+      if (sky !== "rain" && sky !== "storm") for (i = 0; i < 4; i++) { var a2 = ((t / 7 | 0) + i * 5) % 20; g.fillStyle = "rgba(226,230,236," + (.5 - a2 * .024).toFixed(2) + ")"; var z = 1 + (a2 >> 3); g.fillRect(203 + (a2 * .7 | 0), 272 - a2 * 2, z + 1, z); }
+      // the taxi: comes along the road, waits by the stand, drives off up to Billing
+      if (hr >= 6 && hr < 21.5) {
+        var c = t % 640, tx = c < 100 ? 414 - (1 - Math.pow(1 - c / 100, 2)) * 158 : c < 330 ? 256 : c < 440 ? 256 + Math.pow((c - 330) / 110, 2) * 170 : 999, back = c >= 330;
+        if (tx < 430) all.push({ y: 299, d: function () { var ry = road(tx) + 1; spr("taxi", 0, tx, ry, back);
+          if (c < 100 || back) { g.fillStyle = t & 1 ? "#8A93A0" : "#1B2028"; g.fillRect(Math.round(tx - 8), ry - 2, 1, 1); g.fillRect(Math.round(tx + 7), ry - 2, 1, 1); }   // the wheels turn
+          if (mode === "night") { g.fillStyle = "rgba(255,226,140,.5)"; g.fillRect(Math.round(back ? tx + 13 : tx - 23), ry - 6, 10, 2); g.fillStyle = "#FFE9A8"; g.fillRect(Math.round(back ? tx + 12 : tx - 13), ry - 6, 1, 2); } } });
+      }
+      // cows hardly move; people cross now and then
+      var gz = [0, 0, 0, 0, 1, 1, 0, 0, 2, 2, 2, 2][(t / 14 | 0) % 12], gz2 = [2, 2, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0][(t / 17 | 0) % 12];
+      if (mode !== "night") all.push({ y: 311, d: function () { spr("graze", gz, 372, 311, true); } }); all.push({ y: 334, d: function () { spr("graze", gz2, 262, 334); } });
+      if (dry) {
+        if (mode !== "night") { all.push(walk("pilot", 900, 0, 338, 1, 1.2)); all.push(walk("pilot", 900, 860, 341, 1, 1.2)); all.push(walk("woman", 1150, 420, 330, -1, 1.1)); all.push(walk("cyc", 1300, 700, 305, 1, 2.1)); }
+        if (mode !== "night" || hr < 22 && hr > 12) all.push(walk("man", 1000, 520, 336, -1, 1.1));
+      }
+      all.filter(Boolean).sort(function (a, b) { return a.y - b.y; }).forEach(function (o) { o.d(); });
+      // rain, snow, fog
+      if (sky === "rain" || sky === "storm" || sky === "snow") {
+        var sn = sky === "snow"; g.fillStyle = sn ? "rgba(255,255,255,.85)" : "rgba(196,218,246,.55)";
+        for (i = 0; i < (sn ? 90 : 130); i++) { var rx = (i * 61 + (sn ? Math.round(Math.sin((t + i * 9) / 9) * 3) : -t * 2)) % W, ry2 = (i * 97 + t * (sn ? 2 : 17)) % H; g.fillRect(rx < 0 ? rx + W : rx, ry2, 1, sn ? 1 : 5); }
+        if (sky === "storm" && t % 150 < 2) { g.fillStyle = "rgba(240,244,255,.4)"; g.fillRect(0, 0, W, H); }
+      }
+      if (sky === "fog") for (i = 0; i < 26; i++) { g.fillStyle = "rgba(226,232,236," + (.16 + (i % 4) * .05) + ")"; var fw = 90 + (i * 37) % 120; g.fillRect(((i * 83 + t * (.1 + (i % 3) * .06)) % (W + fw) | 0) - fw, 150 + (i * 29) % 170, fw, 5 + (i % 3) * 3); }
+    }
+    function birParts() { return window.ruSun().now / 60; }
+    function tick() {
+      timer = setTimeout(tick, 83);
+      if (document.hidden || currentTab !== "now" || !cv || !cv.isConnected || document.documentElement.classList.contains("hth-open") || ruScrollY() > $("stage").offsetHeight || openOverlayIds().some(function (id) { return !$(id).classList.contains("pop-ov"); })) return;   // nobody sees it: no work
+      t++; draw();
+    }
+    return {
+      set: function () {
+        var s = window.ruSun();
+        mode = s.now < s.rise - 30 || s.now > s.set + 40 ? "night" : s.now < s.rise + 60 || s.now > s.set - 90 ? "sunset" : "day";
+        sky = weatherMood();   // the same reading the temperature uses, refreshed every 10 minutes
+        if (!cv) { cv = document.createElement("canvas"); cv.width = W; cv.height = H; cv.className = "px-cv"; cv.setAttribute("role", "img"); cv.setAttribute("aria-label", "The Bir landing ground now, drawn in pixels"); g = cv.getContext("2d"); }
+        var box = $("stageScene"); if (cv.parentNode !== box) { box.textContent = ""; box.appendChild(cv); }
+        need(mode); draw(); if (!timer) tick();
+      },
+      // whole dots on the phone's own dots where that fits, so every dot is the same size; the field stays in view, above the buttons
+      place: function (st, sw, sh) {
+        var d = window.devicePixelRatio || 1, k0 = Math.max(sw / W, sh / H), k = Math.ceil(k0 * d - .0005) / d; if (k / k0 > 1.12) k = k0;
+        var c = $("stageScene"); c.style.width = W * k + "px"; c.style.height = H * k + "px"; c.style.top = sh - H * k + "px"; c.style.left = Math.round((sw - W * k) * .62) + "px"; c.style.transform = "";
+      }
+    };
+  })();
   // Weather icons
   function wxIcon(code, isDay) {
+    if (window.RU_90) return pxIco(pxSky(code, isDay), 1);
     var sun = '<g><circle cx="24" cy="24" r="11" fill="#F7B733"/><g stroke="#F7B733" stroke-width="2.4" stroke-linecap="round"><path d="M24 6v4M24 38v4M6 24h4M38 24h4M11 11l3 3M34 34l3 3M37 11l-3 3M14 34l-3 3"/></g></g>';
     var smallSun = '<circle cx="18" cy="18" r="8" fill="#F7B733"/>';
     var moon = '<path d="M28 9a14 14 0 1 0 10 22A11 11 0 0 1 28 9z" fill="#F2E6B8"/>';
@@ -4521,6 +4914,7 @@ if (window.CW_FRAME) {
     if (code >= 61 && code <= 67) return "Rain";
     if (code >= 71 && code <= 77) return "Snow";
     if (code >= 80 && code <= 82) return "Showers";
+    if (code === 85 || code === 86) return "Snow showers";
     if (code >= 95) return "Thunderstorm";
     return "Mixed";
   }
@@ -4847,7 +5241,7 @@ if (window.CW_FRAME) {
     document.body.dataset.tab = name;
     if (name !== "now") deeper();
     syncDockPlus();
-    window.scrollTo(0, 0);
+    ruTop();
     renderScenes();
     if (name === "weather") { loadWeather(); loadWx2(); if (!DEMO) fetchSky(); }
     if (name === "sos") renderHelp();
@@ -4871,6 +5265,7 @@ if (window.CW_FRAME) {
     if (currentTab !== "now") showTab("now");
   }
   window.addEventListener("popstate", function () {
+    if (document.documentElement.classList.contains("hth-open")) return;   // the game closes itself; nothing under it moves
     // the browser's own edge swipe can arrive right after ours: one step back, not two
     if (Date.now() - lastEdgeBack < 900) { if (isDeep()) deeper(); return; }
     goBack();
@@ -4887,7 +5282,7 @@ if (window.CW_FRAME) {
     var sx = 0, sy = 0, mode = null;
     document.addEventListener("touchstart", function (e) {
       mode = null;
-      if (e.touches.length !== 1 || document.body.classList.contains("art-view")) return;
+      if (e.touches.length !== 1 || document.documentElement.classList.contains("turned") || document.body.classList.contains("art-view")) return;
       var t = e.touches[0]; sx = t.clientX; sy = t.clientY;
       if (sx < 24 && isDeep()) mode = "back";
     }, { passive: true });
@@ -4899,9 +5294,9 @@ if (window.CW_FRAME) {
   })();
   // 2.0: the slim bar shows once the painting has scrolled away
   function syncDockPlus() {
-    $("ruSlimBar").classList.toggle("on", currentTab === "now" && window.scrollY > $("stage").offsetHeight - 50);
+    $("ruSlimBar").classList.toggle("on", currentTab === "now" && ruScrollY() > $("stage").offsetHeight - 50);
   }
-  window.addEventListener("scroll", syncDockPlus, { passive: true });
+  ruOnScroll(syncDockPlus);
 
   // ---------- NOW: CAB-POOLS ----------
   // no signal: keep what we had, or the last rides saved on this phone (sheet 65 · fix 1)
@@ -6404,8 +6799,8 @@ if (window.CW_FRAME) {
     return md >= NO_FLY_SEASON.from && md <= NO_FLY_SEASON.to;
   }
   // "Back to top" once a page has been scrolled a good way down
-  window.addEventListener("scroll", function () { $("toTop").hidden = window.scrollY < 700; }, { passive: true });
-  $("toTop").onclick = function () { window.scrollTo({ top: 0, behavior: "smooth" }); };
+  ruOnScroll(function () { $("toTop").hidden = ruScrollY() < 700; });
+  $("toTop").onclick = function () { (document.documentElement.classList.contains("turned") ? document.querySelector(".app") : window).scrollTo({ top: 0, behavior: "smooth" }); };
   // The pinned painting dims a little as the cards slide over it
   window.addEventListener("scroll", function () {
     if (currentTab !== "now") return;
@@ -6419,14 +6814,15 @@ if (window.CW_FRAME) {
   function placeStageCard() {
     var st = $("stage"), cv = $("stageScene"); if (!st || !cv) return;
     var W = st.clientWidth || window.innerWidth, H, art = document.body.classList.contains("art-view");
-    if (art) H = window.innerHeight;
+    if (art) H = ruTall();
     else {
-      H = Math.max(180, Math.round(window.innerHeight * 0.26));   // 2.0: rides start higher up the screen
-      if ($("ruBody").classList.contains("is-empty")) H = Math.max(H, Math.round(window.innerHeight * 0.37) + ($("heroBody").offsetHeight || 0));
-      if (window.r2NoRides) H = Math.max(H, Math.round(window.innerHeight * 0.40));   // nobody going: the painting gets more room (Sheet 74)
+      H = Math.max(180, Math.round(ruTall() * 0.26));   // 2.0: rides start higher up the screen
+      if ($("ruBody").classList.contains("is-empty")) H = Math.max(H, Math.round(ruTall() * 0.37) + ($("heroBody").offsetHeight || 0));
+      if (window.r2NoRides) H = Math.max(H, Math.round(ruTall() * (window.RU_90 ? 0.26 : 0.40)));   // nobody going: the painting gets more room (Sheet 74)
       if (window.RU_VARIO) H += 66;   // Vario (Sheet 74): Today, Tomorrow, search and sort sit on the painting
     }
     st.style.height = H + "px";
+    if (window.RU_90) { pxScene.place(st, W, H); return; }
     var ch = Math.max(H, W * PH / PW), cw = ch * PW / PH;   // cover: full height on phones, trimmed sky on wide screens
     var left = Math.min(0, Math.max(W - cw, W / 2 - cw * PAINT_FOCUS_X / PW));
     cv.style.width = cw + "px"; cv.style.height = ch + "px"; cv.style.top = (H - ch) + "px";
@@ -6526,35 +6922,42 @@ if (window.CW_FRAME) {
   function openArtView() {
     if (document.body.classList.contains("art-view")) return;
     document.body.classList.add("art-view"); $("ruArtX").hidden = false;
-    window.scrollTo(0, 0); placeStageCard(); deeper(); logEvent("art_view");
+    ruTop(); placeStageCard(); deeper(); logEvent("art_view");
   }
   function closeArtView() {
-    document.body.classList.remove("art-view"); $("ruArtX").hidden = true; placeStageCard(); artByTurn = false;
+    document.body.classList.remove("art-view"); $("ruArtX").hidden = true; placeStageCard();
   }
   // review hook, off the live site like ?t=: ?cam=1800 (or ?cam=1800,1.6) opens full screen held on that spot of the painting
   var CAM_HOLD = !IS_LIVE && /[?&]cam=(\d{3,4})(?:,([\d.]+))?/.exec(location.search);
   if (CAM_HOLD) setTimeout(function () { openArtView(); cam.hold = +CAM_HOLD[1]; cam.s = +(CAM_HOLD[2] || 1); camApply(); }, 1500);
-  // the game is hidden while it is remade (28.11.2026); review hook off the live site: ?game shows Play again
-  window.RU_GAME = !IS_LIVE && /[?&]game(?:[=&]|$)/.test(location.search);
-  $("ruExpand").hidden = !window.RU_GAME;
+  // the pixel game (game/play.js, made by art-sources/game-pixel/build_page.py): from the banner, an empty day and No signal
+  $("ruExpand").hidden = true;   // Sheet 74: no Play button on the picture; the game opens from its card (an empty day, No signal)
   $("ruExpand").onclick = function (e) { e.stopPropagation(); openGame(); };   // 2.0: the game replaced the full-screen painting
-  // Sideways only the full-screen painting (and Help & Guide) work: turning the phone on the home page opens the
-  // painting, turning it upright again closes it (only when turning opened it). While a phone turns it reports its new
-  // size in steps, so the painting is placed again once the turn has settled.
-  var SIDEWAYS = window.matchMedia ? matchMedia("(orientation: landscape) and (max-height: 520px)") : null, artByTurn = false;
-  function onTurn() {
-    var art = document.body.classList.contains("art-view");
-    if (SIDEWAYS.matches) {
-      if (window.RU_GAME && !art && currentTab === "now" && !openOverlayIds().length && $("gameOv").hidden) { openGame(); artByTurn = true; }
-    } else if (artByTurn) {
-      artByTurn = false;
-      if (!$("gameOv").hidden) { closeGame(); return; }
-      if (art) { if (history.state && history.state.ru) history.back(); else closeArtView(); }   // Back closes it, history stays tidy
+  // Turning the phone changes nothing (user, 21.12.2026). Installed on Android the manifest already holds it upright; where a
+  // phone turns the page anyway (iPhone, a browser tab), the app is turned back by the same quarter turn. A keyboard that
+  // makes the screen low is not a turn: only the phone's own angle counts.
+  function ruUpright() {
+    var w = window.innerWidth, h = window.innerHeight, o = screen.orientation, a = o && typeof o.angle === "number" ? o.angle : +window.orientation || 0;
+    var side = w > h && h < 520 && navigator.maxTouchPoints > 0 && a % 180 !== 0, root = document.documentElement, b = document.body.style, app = document.querySelector(".app"), was = root.classList.contains("turned"), y;
+    if (was && a % 180 !== 0 && /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName)) return;   // only the keyboard opened: keep the size
+    if (side) {
+      if (!was) { y = window.scrollY; root.classList.add("turned"); }
+      var left = !(a === 270 || a === -90);                      // the phone's top edge is on the left: turn the app back by -90, else +90
+      b.width = h + "px"; b.height = w + "px"; b.left = (w - h) / 2 + "px"; b.top = (h - w) / 2 + "px"; b.transform = "rotate(" + (left ? -90 : 90) + "deg)";
+      b.setProperty("--notch", "env(safe-area-inset-" + (left ? "left" : "right") + ", 0px)");
+      if (!was) app.scrollTop = y;
+    } else if (was) {
+      y = app.scrollTop; root.classList.remove("turned"); ["width", "height", "left", "top", "transform", "--notch"].forEach(function (k) { b.removeProperty(k); }); window.scrollTo(0, y);
     }
-    [120, 400, 900].forEach(function (ms) { setTimeout(placeStageCard, ms); });
+    if (side !== was) placeStageCard();
   }
-  if (SIDEWAYS) { if (SIDEWAYS.addEventListener) SIDEWAYS.addEventListener("change", onTurn); else SIDEWAYS.addListener(onTurn); }
-  if (SIDEWAYS && SIDEWAYS.matches) setTimeout(onTurn, 600);
+  function ruTall() { return document.documentElement.classList.contains("turned") ? window.innerWidth : window.innerHeight; }   // the app's own height, turned or not
+  function ruScrollY() { return document.documentElement.classList.contains("turned") ? document.querySelector(".app").scrollTop : window.scrollY; }
+  function ruOnScroll(fn) { window.addEventListener("scroll", fn, { passive: true }); document.querySelector(".app").addEventListener("scroll", fn, { passive: true }); }
+  function ruTop() { window.scrollTo(0, 0); document.querySelector(".app").scrollTop = 0; }
+  window.addEventListener("resize", ruUpright); window.addEventListener("orientationchange", function () { ruUpright(); setTimeout(ruUpright, 300); });
+  if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener("change", ruUpright);
+  ruUpright();
   $("ruArtX").onclick = function (e) { e.stopPropagation(); goBack(); };
   // Pull to refresh (a home-screen app has no reload button): at the top of a page, pull down from BELOW the painting
   // (pulling the painting itself opens the art view), or pull down anywhere in the art view; a long, deliberate pull
@@ -6586,7 +6989,7 @@ if (window.CW_FRAME) {
     var y0 = null, x0 = 0, on = false;
     document.addEventListener("touchstart", function (e) {
       on = false; y0 = null;
-      if (e.touches.length !== 1 || window.scrollY > 0 || openOverlayIds().length || document.body.classList.contains("art-view")) return;
+      if (e.touches.length !== 1 || document.documentElement.classList.contains("turned") || window.scrollY > 0 || openOverlayIds().length || document.body.classList.contains("art-view")) return;
       if (e.target.closest("#stage, input, textarea, select, .hours, .day-strip, .hour-chips, .cal, .leaflet-container")) return;
       y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; on = true;
     }, { passive: true });
@@ -6616,13 +7019,13 @@ if (window.CW_FRAME) {
       st.style.removeProperty("--pull");
       if (document.body.classList.contains("art-view")) {
         if (dy > 12 && Math.abs(dx) < dy) ptrEnd(dy);
-        else { ptrShow(0); if (e.touches.length === 0 && !(SIDEWAYS && SIDEWAYS.matches) && (dy < -50 && Math.abs(dx) < -dy || (Math.abs(dy) < 8 && Math.abs(dx) < 8))) goBack(); }   // sideways only ✕ closes it
+        else { ptrShow(0); if (e.touches.length === 0 && (dy < -50 && Math.abs(dx) < -dy || (Math.abs(dy) < 8 && Math.abs(dx) < 8))) goBack(); }   // sideways only ✕ closes it
       }
       else if (false && dy > 90 && Math.abs(dx) < dy) openArtView();   // 2.0: pulling the painting no longer opens a full-screen view
       y0 = null;
     });
     st.addEventListener("click", function (e) {   // mouse / desktop: a click in the art view returns
-      if (document.body.classList.contains("art-view") && !e.target.closest("#ruArtX") && !(SIDEWAYS && SIDEWAYS.matches)) goBack();
+      if (document.body.classList.contains("art-view") && !e.target.closest("#ruArtX")) goBack();
     });
   })();
   function renderMood() {
@@ -6843,7 +7246,7 @@ if (window.CW_FRAME) {
   function lvSceneSvg(x, day, now) {
     var Y = { high: 120, launch: 238, between: 372, low: 512 }[x.layer], blue = "#1E5AA8", op = (.35 + .55 * Math.min(1, x.amt)).toFixed(2);
     var mk = 'font-family="RU Marker, Marker Felt, Chalkboard SE, cursive" font-weight="700"';
-    var o = '<img src="art/wx-sightline.webp" alt=""><svg viewBox="0 0 1100 614" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">';
+    var o = '<img src="art/wx-sightline' + (window.RU_90 ? "-px" : "") + '.webp" alt=""><svg viewBox="0 0 1100 614" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">';
     // the cloud: a hand-drawn scalloped band where the forecast puts it (more see-through when there's little)
     if (x.layer !== "high" || x.amt > .15) {
       var x0 = x.layer === "launch" ? 40 : x.layer === "low" ? 560 : 160, x1 = x.layer === "launch" ? 560 : x.layer === "low" ? 1090 : 1010, d = "M" + x0 + " " + (Y + 18);
@@ -6967,7 +7370,7 @@ if (window.CW_FRAME) {
   };
   // [group, name, detail, lat, lon, own icon (key places)]
   var MAP_PLACES = [
-    ["key", "Bir landing ground", "Chaugan, where rides start. The home-screen painting is seen from this spot.", 32.0421885, 76.7078412, "🪂"],
+    ["key", "Bir landing ground", "Chaugan, where rides start. The picture on the Ride tab is seen from this spot.", 32.0421885, 76.7078412, "🪂"],
     ["key", "Billing take-off (upper)", "About 14 km by road from the landing", 32.05958, 76.74434, "🪂"],
     ["key", "Billing take-off (lower)", "", 32.05783, 76.74377, "🪂"],
     ["key", "Billing Paragliding Association", "Search & rescue office · Chaugan", 32.03524, 76.71620, "🪂"],
@@ -7312,8 +7715,9 @@ if (window.CW_FRAME) {
   var FB_FACES = { 1: 0, 2: 25, 3: 50, 4: 75, 5: 100 };
   function fbState() { return loadStored("rideup_fb", { asks: 0, last: "", done: false, armed: false, times: 0 }); }
   function fbStage() { return DEMO ? "demo" : IS_LIVE ? STAGE : "dev"; }
-  function openFeedback(auto) {
+  function openFeedback(auto, about) {
     var st = fbState();
+    if (!auto && window.RU_90) { var fm = $("feedbackMsg"); if (!fm.value || fm.value === fm.dataset.pre) { fm.value = about || ""; fm.dataset.pre = about || ""; } $("feedbackErr").classList.remove("show"); openSheet("feedbackOverlay"); return; }   // you came to write: the form itself (Sheets 81 + 82); the faces are only for when the app asks
     if (auto) { st.asks++; st.last = todayStr(); saveStored("rideup_fb", st); }
     $("fbStep1").hidden = false; $("fbStep2").hidden = true;
     $("fbWhere").hidden = !(auto && st.asks >= FB_MAX_ASKS);
@@ -7643,12 +8047,13 @@ if (window.CW_FRAME) {
   };
   function applyColours() {
     var c = getColours(), root = document.documentElement.style;
-    var dark = c.mode === "dark" || (c.mode === "auto" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    // Auto = the sun over Bir in the 90s look (day from sunrise to sunset); in the earlier looks it follows the phone
+    var dark = c.mode === "dark" || (c.mode === "auto" && (window.RU_90 ? !window.ruSun().day : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches));
     var set = WA[dark ? "dark" : "light"];
     Object.keys(set).forEach(function (k) { root.setProperty(k, set[k]); });
     document.documentElement.dataset.mode = dark ? "dark" : "light";
-    var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", dark ? "#1B2430" : "#FFFFFF");   // = the page headers (--card), so the status bar matches them
-    if ($("coloursSub")) $("coloursSub").textContent = c.mode === "auto" ? "Automatic" : c.mode === "dark" ? "Dark" : "Light";
+    var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", window.RU_90 ? (dark ? "#131E37" : "#FFF9EC") : dark ? "#1B2430" : "#FFFFFF");   // = the page headers (--card), so the status bar matches them
+    if ($("coloursSub")) $("coloursSub").textContent = c.mode === "auto" ? "Auto" : c.mode === "dark" ? "Night" : "Day";
   }
   function saveColours(patch) {
     var c = getColours();
@@ -7705,6 +8110,8 @@ if (window.CW_FRAME) {
       if (!sbCanvas) { sbCanvas = document.createElement("canvas"); sbCanvas.width = sbCanvas.height = 1; }
       var ctx = sbCanvas.getContext("2d", { willReadFrequently: true }), drawn = false;
       ctx.clearRect(0, 0, 1, 1);
+      var pc = stage.querySelector(".px-cv");   // the pixel picture: its own dot at the top edge
+      if (pc) { var pr = pc.getBoundingClientRect(); if (!pr.height) return ""; ctx.drawImage(pc, pc.width / 2, Math.max(0, Math.min(pc.height - 1, (h - pr.top) * pc.height / pr.height)), 1, 1, 0, 0, 1, 1); drawn = true; }
       stage.querySelectorAll(".paint img").forEach(function (img) {
         var cs = getComputedStyle(img), op = parseFloat(cs.opacity), r = img.getBoundingClientRect();
         if (!img.complete || !img.naturalWidth || !(op > 0.02) || !r.width || r.top > h) return;
@@ -7798,8 +8205,13 @@ if (window.CW_FRAME) {
       e.preventDefault(); e.stopPropagation();
       var menu = $("moreMenu"), r = m.getBoundingClientRect();
       if (!menu.hidden) { closeMoreMenu(); return; }
-      menu.style.top = Math.round(r.bottom + 6) + "px";
-      menu.style.right = Math.max(8, Math.round(document.documentElement.clientWidth - r.right)) + "px";
+      var top = r.bottom + 6, right = document.documentElement.clientWidth - r.right;
+      if (document.documentElement.classList.contains("turned")) {   // the app is turned back by hand: read the button's place on the app's own axes
+        var notch = document.body.clientTop || 0, lf = document.body.style.transform.indexOf("-90") >= 0;
+        top = (lf ? r.right : window.innerWidth - r.left) + 6 - notch; right = lf ? r.top : window.innerHeight - r.bottom;
+      }
+      menu.style.top = Math.round(top) + "px";
+      menu.style.right = Math.max(8, Math.round(right)) + "px";
       menu.hidden = false; return;
     }
     if (!e.target.closest("#moreMenu")) closeMoreMenu();
@@ -7921,7 +8333,7 @@ if (window.CW_FRAME) {
     var extra = cur ? " You're still in " + cur.c.team + " — leave it first if you're not going." : "";
     if (!(await ask("Start fresh on this device?", "This forgets everything Ride Up saved here: your name, number, car, friends' names, notes and settings, and the rides, trips and plans you're part of." + extra, "Start fresh", true))) return;
     // everything Ride Up keeps on this device starts with "rideup_"
-    try { Object.keys(localStorage).filter(function (k) { return k.indexOf("rideup_") === 0; }).forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
+    try { Object.keys(localStorage).filter(function (k) { return k.indexOf("rideup_") === 0 || k.indexOf("hth_") === 0; }).forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
     contactCache = {}; contactsLoaded = {}; myCabSnapshot = null;
     closeSheet("detailsOverlay");
     updateDetailsSub();
@@ -7931,12 +8343,12 @@ if (window.CW_FRAME) {
   var feedbackTopic = "Idea";
   function setFeedbackTopic(t) {
     feedbackTopic = t;
-    document.querySelectorAll("#feedbackTopic .pick").forEach(function (b) { b.classList.toggle("on", b.textContent === t); });
+    document.querySelectorAll("#feedbackTopic .pick").forEach(function (b) { b.classList.toggle("on", (b.dataset.v || b.textContent) === t); });
     var helping = t === "I can help build it";
     $("feedbackMsg").placeholder = helping ? "e.g. I'm a web developer / designer and could help with…" : t === "Something's broken" ? "e.g. What happened, and on which phone?" : t === "Suggest a quick note" ? "A note you'd like to tap instead of typing, e.g. \"Waiting at the café\" — and where (starting, joining, planning)" : "e.g. It would be great if…";
     $("feedbackContactLabel").textContent = helping ? "How can we reach you?" : "How can we reach you? (optional)";
   }
-  $("feedbackTopic").onclick = function (e) { var b = e.target.closest(".pick"); if (b) setFeedbackTopic(b.textContent); };
+  $("feedbackTopic").onclick = function (e) { var b = e.target.closest(".pick"); if (b) setFeedbackTopic(b.dataset.v || b.textContent); };
   $("feedbackSend").onclick = async function () {
     var msg = $("feedbackMsg").value.trim();
     if (feedbackTopic === "I can help build it" && !$("feedbackContact").value.trim()) { toast("Add a way to reach you so we can get in touch."); $("feedbackContact").focus(); return; }
@@ -7947,7 +8359,7 @@ if (window.CW_FRAME) {
     var r = await supabase.rpc("send_feedback", { p_message: "[" + feedbackTopic + "] " + msg, p_contact: $("feedbackContact").value.trim() || null });
     setBusy(btn, false);
     if (r.error) { toast(friendlyError(r.error, "Couldn't send — try again."), "bad"); return; }
-    closeSheet("feedbackOverlay");
+    closeSheet("feedbackOverlay"); $("feedbackMsg").value = "";
     logEvent("feedback_sent", feedbackTopic);
     saveStored("rideup_feedback_done", true);
     toast(feedbackTopic === "I can help build it" ? "Brilliant — we'll be in touch!" : "Thanks! Your note reached the Ride Up team.", "good");
@@ -8102,11 +8514,11 @@ if (window.CW_FRAME) {
       '<button class="r2-go2" data-r2="join" data-id="' + c.s.id + '">Join ' + escapeHtml(r2Starter(c).name) + '\'s ride' + (window.RU_VARIO && n ? ' with ' + n + ' ' + plural(n, "friend", "friends") : '') + '</button></div>';
   }
   // ---------- Sheet 76 (approved 01.12.2026): THE FULL-TAXI PICTURE ----------
-  // When your taxi is full, your ride card offers a painted picture of your own car on the Billing road (art/game/card-*.webp,
+  // When your taxi is full, your ride card offers a painted picture of your own car on the Billing road (art/card-*-px.webp,
   // made from the game's paintings) with "Full taxi", the time and the seats, drawn on the phone (no server). Only your own
   // first name is on it. You choose to share it: the phone's share sheet, or the picture to press and hold to save.
   var CARD_ART = { ALTO: "alto", BOLERO: "bolero", EECO: "eeco" }, NUM_W = ["", "one", "two", "three", "four", "five", "six", "seven", "eight"];
-  function cardArt(c) { return "art/game/card-" + (CARD_ART[String(c.s.car_type || "").toUpperCase()] || "tank") + ".webp"; }
+  function cardArt(c) { return "art/card-" + (CARD_ART[String(c.s.car_type || "").toUpperCase()] || "tank") + "-px.webp"; }
   function fullPicHtml(c) {
     var n = c.passengers.reduce(function (a, p) { return a + 1 + (p.extra || 0); }, 0);
     return '<div class="r2-fullpic"><img src="' + cardArt(c) + '" alt=""><div><b>FULL TAXI</b><span>You ' + (NUM_W[n] || n) + ' are going up. A picture of your taxi on the Billing road, to share with friends.</span><small>No names but yours on it.</small></div></div>' +
@@ -8117,26 +8529,23 @@ if (window.CW_FRAME) {
   // invisible to the button handler further up)
   function fullPicBlob(c) { return (async function () {
     var W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H; var g = cv.getContext("2d");
-    try { await document.fonts.load('700 40px "RU Data"'); await document.fonts.load('600 30px "RU Data"'); } catch (e) {}
-    var scene = await loadImg(cardArt(c)), icon = await loadImg("icon-192.png").catch(function () { return null; });
-    g.drawImage(scene, 0, 0, W, H);
-    var F = '"RU Data", -apple-system, sans-serif', car = String(c.s.car_type || "").toUpperCase(), carN = car === "ALTO" ? "ALTO" : car === "BOLERO" ? "BOLERO" : car === "EECO" ? "EECO" : "TAXI";
+    try { await document.fonts.load('700 40px "RU Data"'); await document.fonts.load('40px "RU Pixel"'); } catch (e) {}
+    var scene = await loadImg(cardArt(c)), F = '"RU Data", -apple-system, sans-serif', P = '"RU Pixel", "RU Data", sans-serif', car = String(c.s.car_type || "").toUpperCase(), carN = CARD_ART[car] ? car : "TAXI";
+    g.imageSmoothingEnabled = false; g.drawImage(scene, 0, 0, W, H); g.textBaseline = "alphabetic";
+    function px(t, x, y, size, col) { g.font = "400 " + size + "px " + P; g.fillStyle = "#050912"; g.fillText(t, x + size / 10, y + size / 10); g.fillStyle = col; g.fillText(t, x, y); }
+    function frame(x, y, w, h, line) { g.fillStyle = "#131E37"; g.fillRect(x, y, w, h); g.fillStyle = line; g.fillRect(x + 6, y - 6, w - 12, 6); g.fillRect(x + 6, y + h, w - 12, 6); g.fillRect(x - 6, y + 6, 6, h - 12); g.fillRect(x + w, y + 6, 6, h - 12); [[x, y], [x + w - 6, y], [x, y + h - 6], [x + w - 6, y + h - 6]].forEach(function (q) { g.fillRect(q[0], q[1], 6, 6); }); }
     var seats = []; c.passengers.forEach(function (p) { for (var k = 0; k <= (p.extra || 0); k++) seats.push(r2Colour(p.name)); });
-    var cap = c.s.capacity || seats.length, line = (clock(r2When(c)) + " · BIR LANDING → BILLING").toUpperCase();
-    g.font = "700 104px " + F; var w1 = g.measureText("FULL TAXI").width; g.font = "600 40px " + F; var w2 = g.measureText(line).width;
-    var bw = Math.max(w1, w2, cap * 60 + 230) + 64, bh = 262;
-    g.fillStyle = "#FFFFFF"; g.strokeStyle = "#0C0D0E"; g.lineWidth = 4; g.beginPath(); g.roundRect(48, 48, bw, bh, 12); g.fill(); g.stroke();
-    g.fillStyle = "#0C0D0E"; g.textBaseline = "alphabetic"; g.font = "700 104px " + F; g.fillText("FULL TAXI", 80, 160);
-    g.font = "600 40px " + F; g.fillText(line, 80, 216);
-    for (var i = 0; i < cap; i++) { g.fillStyle = seats[i] || "#C9CCCF"; g.beginPath(); g.roundRect(80 + i * 60, 236, 46, 46, 6); g.fill(); }
-    g.fillStyle = "#0C0D0E"; g.font = "700 40px " + F; g.fillText(seats.length + " OF " + cap + " · " + carN, 80 + cap * 60 + 14, 274);
-    g.fillStyle = "#0C0D0E"; g.fillRect(0, H - 124, W, 124);
-    if (icon) { g.save(); g.beginPath(); g.roundRect(48, H - 98, 72, 72, 16); g.clip(); g.drawImage(icon, 48, H - 98, 72, 72); g.restore(); }
-    var me = ((getProfile().name || "").trim().split(/\s+/)[0] || "WE").toUpperCase(), others = seats.length - 1;
-    g.fillStyle = "#FFFFFF"; g.font = "700 44px " + F; g.fillText(me + (others > 0 ? " + " + others + " " + (others === 1 ? "PILOT" : "PILOTS") : ""), 142, H - 62);
-    g.fillStyle = "#C9CED3"; g.font = "600 30px " + F; g.fillText("Going up to fly · Ride Up", 142, H - 24);
-    g.font = "700 34px " + F; var url = "RIDEUP.PAGES.DEV", uw = g.measureText(url).width + 44;
-    g.fillStyle = "#F26B1D"; g.beginPath(); g.roundRect(W - 48 - uw, H - 92, uw, 60, 10); g.fill(); g.fillStyle = "#111111"; g.fillText(url, W - 48 - uw + 22, H - 50);
+    var cap = c.s.capacity || seats.length, line = (clock(r2When(c)) + " · Bir landing → Billing"), tail = seats.length + " of " + cap + " · " + carN;
+    g.font = "400 120px " + P; var w1 = g.measureText("FULL TAXI").width; g.font = "600 40px " + F; var w2 = g.measureText(line).width; g.font = "700 40px " + F; var w3 = cap * 60 + 14 + g.measureText(tail).width;
+    frame(54, 54, Math.max(w1 + 12, w2, w3) + 64, 276, "#E9DDBF"); px("FULL TAXI", 86, 178, 120, "#F5B13D");
+    g.fillStyle = "#F3E6C8"; g.font = "600 40px " + F; g.fillText(line, 86, 236);
+    for (var i = 0; i < cap; i++) { g.fillStyle = seats[i] || "#2C3B60"; g.fillRect(86 + i * 60, 260, 46, 46); }
+    g.fillStyle = "#F3E6C8"; g.font = "700 40px " + F; g.fillText(tail, 86 + cap * 60 + 14, 297);
+    g.fillStyle = "#131E37"; g.fillRect(0, H - 130, W, 130); g.fillStyle = "#E9DDBF"; g.fillRect(0, H - 136, W, 6);
+    var me = ((getProfile().name || "").trim().split(/\s+/)[0] || "We"), others = seats.length - 1;
+    g.fillStyle = "#F3E6C8"; g.font = "700 46px " + F; g.fillText(me + (others > 0 ? " + " + others + " " + (others === 1 ? "pilot" : "pilots") : ""), 48, H - 68);
+    g.fillStyle = "#A9B3C7"; g.font = "600 32px " + F; g.fillText("Going up to fly · rideup.pages.dev", 48, H - 26);
+    g.font = "400 60px " + P; px("RIDE UP", W - 48 - g.measureText("RIDE UP").width, H - 44, 60, "#F5B13D");
     return await new Promise(function (ok) { cv.toBlob(ok, "image/png"); });
   })(); }
   function shareFullPicture(session) { return (async function () {
@@ -8151,14 +8560,14 @@ if (window.CW_FRAME) {
   // cars we know (an assumption, said so: Alto ₹800, Eeco and Bolero ₹1,000; user 30.11.2026). Other can be any vehicle,
   // so there is no way to know the split: the card says just that.
   var CAR_FARE = { ALTO: 800, EECO: 1000, BOLERO: 1000 }, CAR_A = { ALTO: "An Alto", EECO: "An Eeco", BOLERO: "A Bolero" };
+  function r2OffsetTop(el) { var y = 0; while (el && !el.classList.contains("app")) { y += el.offsetTop; el = el.offsetParent; } return y; }
   function r2ResultHtml(c, n) {
     var cap = c.s.capacity || 0, after = Math.min(cap, cap - c.needed + 1 + n), remain = cap - after, car = String(c.s.car_type || "").toUpperCase(), fare = CAR_FARE[car];
     if (!cap) return "";
     var who = n ? "You and " + n + " " + plural(n, "friend", "friends") + " make it " : "You make it ";
-    return '<div class="r2-res"><b>' + after + '/' + cap + '</b><span>' + who + after + ' of ' + cap + '. ' +
-      (remain > 0 ? (remain === 1 ? "One spot will remain." : remain + " spots will remain.") : "That fills the taxi.") + '</span>' +
-      (fare ? '<small>About ₹' + Math.round(fare / after).toLocaleString("en-IN") + ' each' + (remain > 0 ? ', ₹' + Math.round(fare / cap).toLocaleString("en-IN") + ' if it fills' : '') + '. ' +
-        CAR_A[car] + ' costs ₹' + fare.toLocaleString("en-IN") + ' to take-off (the usual fare, assumed).</small>'
+    return '<div class="r2-res"><b>' + after + '/' + cap + '</b><span><strong>' + who + after + ' of ' + cap + '.</strong> ' + (remain > 0 ? "" : "That fills the taxi. ") +
+      (fare ? 'About ₹' + Math.round(fare / after).toLocaleString("en-IN") + ' each' + (remain > 0 ? ', ₹' + Math.round(fare / cap).toLocaleString("en-IN") + ' if it fills' : '') + ' (' + CAR_A[car].replace(/^A/, "a") + ' is usually ₹' + fare.toLocaleString("en-IN") + ').' : '') + '</span>' +
+      (fare ? ''
         : '<small>Other vehicle: the fare depends on the vehicle, so there\'s no way to know each share.</small>') + '</div>';
   }
   function r2NotesHtml(c, mine) {
@@ -8230,8 +8639,8 @@ if (window.CW_FRAME) {
     // chips
     var fc = r2FilterCount();
     $("r2Chips").innerHTML = ["today", "tomorrow"].map(function (d) { return '<button type="button" data-r2="day" data-d="' + d + '" class="' + (r2.day === d ? "on" : "") + '">' + (d === "today" ? "Today" : "Tomorrow") + '</button>'; }).join("") +
-      '<span class="r2-sp"></span><button type="button" class="ic' + (r2.q || r2.at !== null ? " on" : "") + '" data-r2="find" aria-label="Find a time or a pilot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>' +
-      '<button type="button" class="ic' + (fc ? " on" : "") + '" data-r2="filter" aria-label="Sort and filter' + (fc ? ", " + fc + " on" : "") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg></button>';
+      '<span class="r2-sp"></span><button type="button" class="ic' + (r2.q || r2.at !== null ? " on" : "") + '" data-r2="find" aria-label="Find a time or a pilot">' + (window.RU_90 ? pxIco("search", 2) : '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>') + '</button>' +
+      '<button type="button" class="ic' + (fc ? " on" : "") + '" data-r2="filter" aria-label="Sort and filter' + (fc ? ", " + fc + " on" : "") + '">' + (window.RU_90 ? pxIco("filter", 2) : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>') + '</button>';
     $("r2Search").hidden = !(r2.findOn || r2.q || r2.at !== null);
     var act = [];
     if (r2.f.from !== null || r2.f.to !== null) act.push((r2.f.from !== null ? minsLabel(r2.f.from) : "…") + " – " + (r2.f.to !== null ? minsLabel(r2.f.to) : "…"));
@@ -8294,14 +8703,14 @@ if (window.CW_FRAME) {
       (tm ? '<button type="button" class="r2-sug2" data-r2="at" data-m="' + r2.at + '" data-d="tomorrow">Tomorrow ' + minsLabel(r2.at) + ' · <b>' + tm + ' ' + plural(tm, "ride", "rides") + '</b> ›</button>' : '');
   }
   function r2GameHtml() {   // Sheet 74: where Highway to Heaven opens (the painting has no Play button)
-    return '<button type="button" class="r2-game" data-r2="play"><div><b>Waiting? Highway to Heaven</b><span>Drive the real road up to Billing</span></div><i>Play ›</i></button>';
+    return '<button type="button" class="r2-game" data-r2="play"><div><b>' + (window.RU_90 ? "Waiting?" : "Waiting? Highway to Heaven") + '</b><span>' + (window.RU_90 ? "Highway to Heaven: drive the real road up to Billing" : "Drive the real road up to Billing") + '</span></div><i>Play ' + (window.RU_90 ? pxIco("play", 2) : "›") + '</i></button>';
   }
   function r2EmptyHtml() {
     var m = nowMins(), wk = typeof weatherMood === "function" ? weatherMood() : "clear";
-    if (r2.day === "tomorrow") return '<div class="r2-emp" data-r2="go-open" role="button" tabindex="0"><b>No rides for tomorrow yet</b><span>Tap Going up? and post your time tonight.</span></div>';
-    if (m >= 17 * 60) return weekCardHtml() + '<div class="r2-emp" data-r2="go-open" role="button" tabindex="0"><b>No more rides today</b><span>Flying tomorrow? Tap Going up? and post your time tonight.</span></div>';
+    if (r2.day === "tomorrow") return '<div class="r2-emp" data-r2="go-open" role="button" tabindex="0"><b>No rides for tomorrow yet</b><span>Tap <strong>Going up?</strong> and post your time tonight.</span></div>';
+    if (m >= 17 * 60) return weekCardHtml() + '<div class="r2-emp" data-r2="go-open" role="button" tabindex="0"><b>No more rides today</b><span>Flying tomorrow? Tap <strong>Going up?</strong> and post your time tonight.</span></div>';
     if (wk === "rain" || wk === "storm") return '<div class="r2-emp"><b>Not a flying day</b><span>Nobody is going up. <button class="r2-link" data-open="map">Ideas around Bir</button></span></div>';
-    return '<div class="r2-emp" data-r2="go-open" role="button" tabindex="0"><b>No rides yet today</b><span>Be the first: tap Going up? and others join you.</span></div>';
+    return '<div class="r2-emp" data-r2="go-open" role="button" tabindex="0"><b>No rides yet today</b><span>Be the first: tap <strong>Going up?</strong> and others join.</span></div>';
   }
   // the search tray: Today / Tomorrow, quick times with how many rides, pilots; typing digits = a time, letters = a pilot
   function r2Parse(t) {
@@ -8363,7 +8772,8 @@ if (window.CW_FRAME) {
       if (e.target.closest("button, input, a, label, .ride-menu")) return;
       r2.open = r2.open === b.dataset.id ? null : b.dataset.id; r2.join.n = 0; rideMenuFor = null; renderSessions();
       // time to "You're in": an opened ride shows its Join button whole, never hidden under the bottom bar (scrolls only if needed)
-      if (r2.open) { var oid = r2.open; setTimeout(function () { var el = $("r2c-" + oid); if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 60); }
+      if (r2.open) { var oid = r2.open; setTimeout(function () { var el = $("r2c-" + oid); if (!el) return; if (!window.RU_90) { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
+        var box = document.documentElement.classList.contains("turned") ? document.querySelector(".app") : window, y = r2OffsetTop(el) - 86; box.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }, 60); }   // Sheets 81 + 82: the picture slides away, the day row and the ride stay
       return;
     }
     if (k === "day" || k === "tday") { r2.day = b.dataset.d; if (r2.at !== null && k === "day") r2.at = null; if (k === "tday") r2Tray(); renderSessions(); return; }
@@ -8415,7 +8825,7 @@ if (window.CW_FRAME) {
     var near = allSessions.map(describeCab).filter(function (c) { return c.visible && !c.hasLeft && c.s.vehicle !== "own" && r2Day(r2When(c)) === go2.day && Math.abs(birMins(r2When(c)) - mins) <= R2_NEAR; })
       .sort(function (a, b) { return Math.abs(birMins(r2When(a)) - mins) - Math.abs(birMins(r2When(b)) - mins); });
     $("goList").innerHTML = (near.length ? '<div class="r2-h">' + near.length + ' ' + plural(near.length, "ride", "rides") + ' around ' + minsLabel(mins) + '</div>' : '<div class="r2-h">Nobody is going around ' + minsLabel(mins) + ' yet</div>') +
-      near.slice(0, 3).map(function (c) {
+      near.slice(0, 3).sort(function (a, b) { return r2When(a) - r2When(b); }).map(function (c) {
         var mine = myPlaceIn(c.s);
         return '<div class="go-r"><b>' + clock(r2When(c)) + '</b><span>' + escapeHtml(r2Starter(c).name) + ' · ' + (c.isFull ? "full" : c.needed + " " + plural(c.needed, "spot", "spots")) + '</span>' +
           (mine ? '<em>yours</em>' : c.isFull ? '' : '<button type="button" data-go="join" data-id="' + c.s.id + '">Join</button>') + '</div>';
@@ -8563,7 +8973,7 @@ if (window.CW_FRAME) {
     return dayKeys.map(function (d, i) {
       var n = dayKeys.length, hsh = hashStr(d), x = 4 + (i + 0.5) / n * 84 + ((hsh % 13) - 6) * Math.min(1, 6 / n), y = 6 + ((hsh >> 7) % (small ? 50 : 58)), age = n - 1 - i;
       var w = small ? 16 : Math.max(12, 26 - age * 1.5);
-      return '<button type="button" class="ss-w" data-d="' + d + '" style="left:' + x + '%;top:' + y + '%" aria-label="' + escapeHtml(dayLabel(d)) + '"><img src="art/glider-' + WING_COLS[hsh % 3] + '.webp" alt="" style="width:' + w.toFixed(0) + 'px"></button>';
+      return '<button type="button" class="ss-w" data-d="' + d + '" style="left:' + x + '%;top:' + y + '%" aria-label="' + escapeHtml(dayLabel(d)) + '"><img src="art/glider-' + WING_COLS[hsh % 3] + (window.RU_90 ? '-px' : '') + '.webp" alt="" style="width:' + w.toFixed(0) + 'px"></button>';
     }).join("");
   }
   function dayLabel(d) { var t = new Date(d + "T12:00:00"); return t.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }); }
@@ -8634,32 +9044,20 @@ if (window.CW_FRAME) {
   }
 
   // ---------- 2.0 GAME: HIGHWAY TO HEAVEN (sheets 70-71) ----------
-  // A lane runner up the real 15.6 km Bir -> Billing road, in your own car (the car of your ride, else the last one you
-  // picked). game.js and its art (art/game/) load only when the game opens; sw.js keeps them for no signal. Best run kept
-  // on this phone only (rideup_game_best). Hidden while it is reviewed: ?game off the live site shows Play.
-  var gameJs = null, GAME_V = "2";   // raise GAME_V when game.js changes, so phones fetch the new one
-  function gameCar() {
-    var c = (myCabSnapshot && myCabSnapshot.car) || loadStored("rideup_car", "") || "";
-    c = String(c).toUpperCase(); return ["ALTO", "BOLERO", "EECO"].indexOf(c) !== -1 ? c : c ? "OTHER" : "ALTO";
-  }
+  // A pixel drive up the real 15.6 km Bir -> Billing road, in Chintu Bhai's Alto. game/play.js and game/art/ load only when the
+  // game opens; sw.js keeps them for no signal. The best run stays on this phone only (hth_ keys).
+  var GAME_V = "5";   // raise GAME_V when game/play.js changes, so phones fetch the new one
   function openGame() {
-    $("gameOv").hidden = false; document.body.classList.add("game-on");
-    if (!(history.state && history.state.game)) history.pushState({ game: 1 }, "");
-    logEvent("game", "open");
-    gameJs = gameJs || new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "game.js?v=" + GAME_V; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
-    gameJs.then(function () {
-      if ($("gameOv").hidden || !window.HTH) return;
-      window.HTH.open($("gameOv"), { car: gameCar(), onClose: function () { closeGame(); }, onEvent: function (e) { logEvent("game", e); },
-        best: function () { return loadStored("rideup_game_best", null); }, saveBest: function (v) { saveStored("rideup_game_best", v); } });
-    }, function () { gameJs = null; closeGame(); toast("The game needs a signal the first time you open it."); });
+    var H = window.HTH = window.HTH || {};
+    try { H.ac = H.ac || new (window.AudioContext || window.webkitAudioContext)(); H.ac.resume(); } catch (e) {}   // sound may only start from a tap
+    if (H.open) { H.open(); logEvent("game", "open"); return; }
+    if (H.busy) return; H.busy = true; toast("Opening the game…");
+    function quiet() { try { H.ac.suspend(); } catch (e) {} }
+    var sc = document.createElement("script"); sc.src = "game/play.js?v=" + GAME_V;
+    sc.onload = function () { H.busy = false; if (currentTab !== "now" || openOverlayIds().length) { quiet(); return; } H.open(); logEvent("game", "open"); };   // still waiting for it? never over something else
+    sc.onerror = function () { H.busy = false; quiet(); sc.remove(); toast("The game needs a signal the first time you open it."); };
+    document.head.appendChild(sc);
   }
-  function closeGame(fromPop) {
-    if ($("gameOv").hidden) return;
-    if (window.HTH) window.HTH.close();
-    $("gameOv").hidden = true; document.body.classList.remove("game-on");
-    if (!fromPop && history.state && history.state.game) history.back();
-  }
-  window.addEventListener("popstate", function () { if (!$("gameOv").hidden) closeGame(true); });
 
   // ---------- 2.0 SOS ----------
   // Call first: Call 112 · Call Rescue. Then my location (GPS, read it out or send it), the radio, my emergency info (kept
@@ -8729,8 +9127,9 @@ if (window.CW_FRAME) {
   // My emergency info: only on this phone
   function renderEm() {
     var e = emInfo(), bits = [e.blood, e.allergy ? "allergies: " + e.allergy : "", e.wing ? e.wing + " wing" : ""].filter(Boolean);
-    $("sosEmTx").innerHTML = '<b>' + escapeHtml(bits.length ? (getProfile().name ? getProfile().name + " · " : "") + bits.join(" · ") : "Not added yet") + '</b><span>Kept only on this phone · rescuers can read it here</span>' +
+    $("sosEmTx").innerHTML = '<b>' + escapeHtml(bits.length ? (getProfile().name ? getProfile().name + " · " : "") + bits.join(" · ") : "My emergency info") + '</b><span>' + (bits.length ? "Only on this phone · rescuers can read it here" : "Only on this phone") + '</span>' +
       (e.contact ? '<span>Contact: ' + escapeHtml(e.contact) + '</span>' : '');
+    $("sosEmBtn").textContent = bits.length || e.contact ? "Edit" : "Add";
   }
   $("sosEmBtn").onclick = function () {
     var e = emInfo();
@@ -8878,7 +9277,7 @@ if (window.CW_FRAME) {
     { k: "food", t: "Groceries", s: "General stores, a supermarket", c: "#C9A227", tags: "grocery groceries food shop store supermarket water snacks fruit" },
     { k: "stay", t: "Stay", s: "Hostels", c: "#8C6BD8", tags: "hostel stay room bed sleep dorm accommodation hotel" },
     { k: "day", t: "Everyday", s: "Laundry, post office", c: "#2FA39A", tags: "" },
-    { k: "vac", t: "Vacation", s: "Monasteries, tea gardens, waterfalls, day trips", c: "#E8833A", tags: "sightseeing visit rest day off day tourist things to do" }
+    { k: "vac", t: "Vacation", s: "Monasteries, tea gardens, waterfalls", c: "#E8833A", tags: "sightseeing visit rest day off day tourist things to do" }
   ];
   // [group, name, what it is, lat, lon, extra search words, ring (vacation: walk / short / day)]
   var AROUND = [
@@ -8939,7 +9338,7 @@ if (window.CW_FRAME) {
   }
   function abRow(p, i) {
     var d = abDist(p), id = p[1], open = ab.open === id, g = abGroup(p[0]);
-    return '<div class="ab-r' + (open ? " open" : "") + '" data-ab="row" data-id="' + escapeHtml(id) + '"><i class="ab-n" style="--c:' + g.c + '">' + (i + 1) + '</i><div class="ab-t"><b>' + escapeHtml(p[1]) + '</b><span>' + escapeHtml(p[2]) + '</span></div>' +
+    return '<div class="ab-r' + (open ? " open" : "") + '" data-ab="row" data-id="' + escapeHtml(id) + '"><i class="ab-n" style="--c:' + g.c + '">' + (i + 1) + '</i><div class="ab-t"><b>' + escapeHtml(p[1]) + '</b><span>' + escapeHtml(ab.group === "stay" && !ab.q ? p[2].replace(/^Hostel( · )?/, "") : p[2]) + '</span></div>' +
       '<div class="ab-d"><b>' + d.txt + '</b>' + (d.km < 4 ? '<span>' + d.walk + ' min walk</span>' : '<span>by taxi</span>') + '</div>' +
       (open ? '<div class="ab-x"><a class="ab-go" href="' + abDirections(p) + '" target="_blank" rel="noopener" data-ab="dir">Directions ↗</a><button type="button" data-ab="onmap" data-id="' + escapeHtml(id) + '">On the map</button><button type="button" data-ab="report" data-id="' + escapeHtml(id) + '">Report a change</button></div>' : '') + '</div>';
   }
@@ -8948,7 +9347,7 @@ if (window.CW_FRAME) {
     $("abHead").hidden = !!(ab.group && !ab.q);
     $("abGHead").hidden = !(ab.group && !ab.q);
     if (g) { $("abGTitle").textContent = g.t; $("abGSub").textContent = list.length + " " + plural(list.length, "place", "places") + " · nearest first, from the landing"; }
-    if (ab.q) html = '<div class="r2-h">' + list.length + ' ' + plural(list.length, "PLACE", "PLACES") + ' FOR “' + escapeHtml(ab.q.toUpperCase()) + '”</div>' + list.map(abRow).join("") +
+    if (ab.q) html = '<div class="r2-h">' + list.length + ' ' + plural(list.length, "PLACE", "PLACES") + ' FOR “' + escapeHtml(ab.q.toUpperCase()) + '”</div>' + (list.length ? '<div class="ab-rows">' + list.map(abRow).join("") + '</div>' : "") +
       (list.length ? '' : '<div class="r2-none">Nothing found.</div>') + '<div class="ab-miss">Not here? <button type="button" class="r2-link" data-open="feedback">Tell us a place we are missing</button></div>';
     else if (ab.group) {
       if (ab.group === "med") html += '<div class="ab-sos">In an emergency, use <b>SOS</b> (rescue, hospital, ambulance) <button type="button" class="r2-link" data-ab="sos">Open ›</button></div>';
@@ -8958,12 +9357,12 @@ if (window.CW_FRAME) {
           if (part.length) html += '<div class="r2-h">' + r[1] + '</div>' + part.map(function (p) { return abRow(p, list.indexOf(p)); }).join("");
         });
         html += '<p class="ab-fine">Further away: Barot valley (≈ 50 km) and Chamunda Devi temple (≈ 47 km) make a full day out.</p>';
-      } else html += list.map(abRow).join("");
+      } else html += '<div class="ab-rows">' + list.map(abRow).join("") + '</div>';
       html += '<button type="button" class="ab-mapbtn" data-ab="map">' + (ab.map ? "Hide the map" : "Show these on a map") + '</button>';
     } else {
       html = '<div class="ab-grid">' + AB_GROUPS.map(function (gr) {
         var n = AROUND.filter(function (p) { return p[0] === gr.k; }).length;
-        return '<button type="button" class="ab-g" data-ab="group" data-k="' + gr.k + '"><i style="--c:' + gr.c + '"></i><b>' + gr.t + '</b><span>' + gr.s + '</span><u>' + n + '</u></button>';
+        return '<button type="button" class="ab-g" data-ab="group" data-k="' + gr.k + '">' + (window.RU_90 ? '<span class="ab-ic">' + pxIco({ Flying: "glider", "Getting around": "bus", Money: "coin", Medical: "medic", Groceries: "basket", Stay: "bed", Everyday: "mail", Vacation: "stupa" }[gr.t] || "pin", 2) + '</span>' : '<i style="--c:' + gr.c + '"></i>') + '<b>' + gr.t + '</b><span>' + gr.s + '</span><u>' + n + '</u></button>';
       }).join("") + '</div><button type="button" class="ab-g miss wide" data-open="feedback"><b>Missing a place?</b><span>Tell us in Feedback</span></button>' +
         '<div class="ab-gh"><b>Getting here and away</b><span>Buses to Delhi and beyond leave from Chaugan, by the landing. A taxi up to take-off is on the Ride tab.</span></div>' +
         '<p class="ab-fine">Places from OpenStreetMap, checked by local pilots. </p>';
@@ -8991,17 +9390,17 @@ if (window.CW_FRAME) {
     setTimeout(function () { abLeaflet.invalidateSize(); abLeaflet.fitBounds(L.latLngBounds(pts), { padding: [24, 24], maxZoom: 16 }); }, 60);
   }
   function openAround() { ab = { group: null, q: "", open: null, map: false }; $("abQ").value = ""; showTab("map"); renderAround(); logEvent("around", "open"); }
-  $("abBack").onclick = function () { if (ab.group || ab.q) { ab.group = null; ab.q = ""; ab.open = null; ab.map = false; $("abQ").value = ""; renderAround(); window.scrollTo(0, 0); } else showTab("now"); };
+  $("abBack").onclick = function () { if (ab.group || ab.q) { ab.group = null; ab.q = ""; ab.open = null; ab.map = false; $("abQ").value = ""; renderAround(); ruTop(); } else showTab("now"); };
   $("abGBack").onclick = $("abBack").onclick;
   $("abQ").addEventListener("input", function () { ab.q = this.value; ab.open = null; renderAround(); });
   $("tab-map").addEventListener("click", function (e) {
     var b = e.target.closest("[data-ab]"); if (!b) return;
     var k = b.dataset.ab, p = AROUND.filter(function (x) { return x[1] === b.dataset.id; })[0];
-    if (k === "group") { ab.group = b.dataset.k; ab.open = null; ab.map = false; renderAround(); window.scrollTo(0, 0); logEvent("around", ab.group); return; }
+    if (k === "group") { ab.group = b.dataset.k; ab.open = null; ab.map = false; renderAround(); ruTop(); logEvent("around", ab.group); return; }
     if (k === "row") { if (e.target.closest("a, button")) return; ab.open = ab.open === b.dataset.id ? null : b.dataset.id; renderAround(); return; }
     if (k === "map") { ab.map = !ab.map; renderAround(); if (ab.map) setTimeout(function () { $("abMapWrap").scrollIntoView({ behavior: "smooth", block: "start" }); }, 80); return; }
     if (k === "onmap" && p) { if (!ab.group) ab.group = p[0]; ab.q = ""; $("abQ").value = ""; ab.map = true; ab.open = p[1]; renderAround(); setTimeout(function () { $("abMapWrap").scrollIntoView({ behavior: "smooth", block: "start" }); }, 80); return; }
-    if (k === "report" && p) { openFeedback(false); toast("Tell us what changed at " + p[1]); return; }
+    if (k === "report" && p) { openFeedback(false, p[1] + ": "); toast("Tell us what changed at " + p[1]); return; }
     if (k === "sos") { showTab("sos"); return; }
     if (k === "dir") logEvent("around", "directions");
   });
@@ -9027,7 +9426,8 @@ if (window.CW_FRAME) {
       ]);
       if (!r[0].ok) throw new Error("weather " + r[0].status);
       wx2 = await r[0].json(); wx2m = r[1].ok ? await r[1].json() : null; wx2At = Date.now();
-    } catch (e) { reportFail("load weather 2.0", e); $("wx2Body").innerHTML = '<p class="wx2-err">Couldn\'t load the forecast — check your connection.</p>'; return; }
+    } catch (e) { if (wx2) { renderWx2(); return; }   // no signal: the forecast we have stays, with its time
+      reportFail("load weather 2.0", e); $("wx2Body").innerHTML = '<p class="wx2-err">Couldn\'t load the forecast — check your connection.</p>'; return; }
     renderWx2();
   }
   function wxNowIdx(loc) {
@@ -9080,7 +9480,7 @@ if (window.CW_FRAME) {
     return v.v === "careful" ? "Flyable, but with " + w + ". Watch the windsock and the sky." : "Not today: " + w + ".";
   }
   function skyWord(code, day) {
-    if (code >= 95) return ["⛈", "storm"]; if (code >= 80) return ["🌦", "showers"]; if (code >= 61) return ["🌧", "rain"]; if (code >= 51) return ["🌦", "drizzle"];
+    if (code >= 95) return ["⛈", "storm"]; if (code === 85 || code === 86) return ["🌨", "snow showers"]; if (code >= 71 && code <= 77) return ["🌨", "snow"]; if (code >= 80) return ["🌦", "showers"]; if (code >= 61) return ["🌧", "rain"]; if (code >= 51) return ["🌦", "drizzle"];
     if (code >= 45) return ["🌫", "fog"]; if (code >= 3) return ["☁", "cloudy"]; if (code >= 2) return ["⛅", "some cloud"]; return [day === 0 ? "☾" : "☀", "clear"];
   }
   function sunTimes(dIdx) { var d = wx2[2].daily; return { rise: new Date(d.sunrise[dIdx] + ":00+05:30"), set: new Date(d.sunset[dIdx] + ":00+05:30") }; }
@@ -9117,7 +9517,7 @@ if (window.CW_FRAME) {
     var mood = code >= 61 ? "rain" : code >= 45 && code < 50 ? "fog" : code >= 3 ? "overcast" : code >= 2 ? "cloudy" : "clear";
     var dirTo = (hv(S, "wind_direction_10m", i) + 180) % 360, dirToL = (hv(L, "wind_direction_10m", i) + 180) % 360;
     var num = opts.num || (windNum(hv(S, "wind_speed_10m", i)) + '<small>g' + windNum(topGust(i)) + '</small>');
-    return '<div class="w2-art m-' + mood + (night ? " night" : "") + (opts.slice ? " slice" : "") + '"><img class="w2-base" src="art/wx-takeoff.webp" alt="The view from Billing take-off over the Bir valley">' +
+    return '<div class="w2-art m-' + mood + (night ? " night" : "") + (opts.slice ? " slice" : "") + '"><img class="w2-base" src="art/wx-takeoff' + (window.RU_90 ? "-px" : "") + '.webp" alt="The view from Billing take-off over the Bir valley">' +
       (mood === "rain" ? '<i class="w2-rain"></i>' : "") + (mood === "fog" || mood === "overcast" ? '<i class="w2-mist"></i>' : "") +
       wxSock(dirTo, hv(S, "wind_speed_10m", i)) + wxCompass(47, 83, 118, dirTo, num, false, "SW TAKE-OFF") + (opts.noLanding ? "" : wxCompass(68, 61, 58, dirToL, windNum(hv(L, "wind_speed_10m", i)), true, "LANDING")) +
       (opts.chips || "") + '</div>';
@@ -9176,15 +9576,17 @@ if (window.CW_FRAME) {
     var vs = hrs.map(function (h) { return { h: h, v: verdictAt(h) }; }), goH = vs.filter(function (x) { return x.v.v === "go" && x.h >= i; });
     var best = "", nowV = verdictAt(i), careH = vs.filter(function (x) { return x.v.v === "careful" && x.h >= i; });
     if (goH.length) { var a = goH[0].h, b = a; while (goH.some(function (x) { return x.h === b + 1; })) b++; best = clock(new Date(S.hourly.time[a] + ":00+05:30")) + " – " + clock(new Date(new Date(S.hourly.time[b] + ":00+05:30").getTime() + 3600000)); }
-    var bar = '<div class="w2-bar">' + vs.map(function (x) { return '<i class="v-' + x.v.v + (x.h === i ? " now" : "") + '" title="' + S.hourly.time[x.h].slice(11, 16) + '"></i>'; }).join("") + '</div><div class="w2-barl">' + vs.filter(function (x, k) { return k % 2 === 0; }).map(function (x) { return '<span>' + (+S.hourly.time[x.h].slice(11, 13) % 12 || 12) + '</span>'; }).join("") + '</div>';
+    // how long the word on the map holds: till the first hour that gets another one
+    var wx2Till = ""; if (nowV.v !== "night") { var ch = vs.filter(function (x) { return x.h > i && x.v.v !== nowV.v; })[0]; if (ch) wx2Till = clock(new Date(S.hourly.time[ch.h] + ":00+05:30")); }
+    var bar = '<div class="w2-bar">' + vs.map(function (x) { return '<i class="v-' + x.v.v + (x.h === i ? " now" : x.h < i ? " past" : "") + '" title="' + S.hourly.time[x.h].slice(11, 16) + '"></i>'; }).join("") + '</div><div class="w2-barl">' + vs.filter(function (x, k) { return k % 2 === 0; }).map(function (x) { var hh = +S.hourly.time[x.h].slice(11, 13); return '<span>' + (hh % 12 || 12) + (hh === 7 ? " am" : hh === 13 || hh === 17 ? " pm" : "") + '</span>'; }).join("") + '</div>';
     var peak = function (k) { var m = -1, at = null; hrs.forEach(function (h) { var x = hv(S, k, h) || 0; if (x > m) { m = x; at = h; } }); return { v: m, at: at }; };
     var rain = peak("precipitation_probability"), gust = { v: Math.max.apply(null, hrs.map(topGust)) }, capeP = peak("cape");
     var stormFrom = null; hrs.forEach(function (h) { if (!stormFrom && stormLevel(hv(S, "cape", h) || 0, hv(S, "lifted_index", h) == null ? 5 : hv(S, "lifted_index", h), hv(S, "weather_code", h)) !== "Low") stormFrom = h; });
     var out = '<div class="w2-today"><div class="w2-tmap" id="wxRadar"><div class="map-loading">Loading the rain radar…</div></div>' +
-      '<div class="w2-vd v-' + nowV.v + ' sm">' + VWORD[nowV.v] + (goH.length && nowV.v === "go" ? " · till " + best.split(" – ")[1] : "") + '</div>' + bar + '<div class="cb-key"><span><i class="v-go"></i>Go Fly</span><span><i class="v-careful"></i>Careful</span><span><i class="v-avoid"></i>Avoid</span><span><i class="v-night"></i>Night</span></div></div>';
+      '<div class="w2-vd v-' + nowV.v + ' sm">' + VWORD[nowV.v] + (wx2Till ? " till " + wx2Till : "") + '</div>' + bar + '<div class="cb-key"><span><i class="v-go"></i>Go Fly</span><span><i class="v-careful"></i>Careful</span><span><i class="v-avoid"></i>Avoid</span><span><i class="v-night"></i>Night</span></div></div>';
     out += '<div class="w2-best"><small>Best time to fly today</small><b class="' + (best ? "" : "none") + '">' + (best || (careH.length ? "Careful hours only, till " + clock(new Date(new Date(S.hourly.time[careH[careH.length - 1].h] + ":00+05:30").getTime() + 3600000)) : "No flying hours left today")) + '</b>' + (best || careH.length ? '' : '<span>Tomorrow is under Later.</span>') + (best ? '<span>' + escapeHtml(verdictLine(verdictAt(goH[goH.length - 1].h + 1 < S.hourly.time.length ? goH[goH.length - 1].h + 1 : goH[0].h)).replace(/^Flyable, but with /, "after that: ")) + '</span>' : '') + '</div>';
-    out += '<div class="w2-small three"><div class="w2-s"><small>Rain</small><b>' + rain.v + '%</b><span>' + (rain.v > 0 ? "at " + clock(new Date(S.hourly.time[rain.at] + ":00+05:30")) : "") + '</span></div>' +
-      '<div class="w2-s"><small>Storm risk</small><b>' + (stormFrom ? "from " + clock(new Date(S.hourly.time[stormFrom] + ":00+05:30")) : "Low") + '</b></div>' +
+    out += '<div class="w2-small three"><div class="w2-s"><small>Rain</small><b>' + rain.v + '%</b><span>' + (rain.v > 0 ? "at " + clock(new Date(S.hourly.time[rain.at] + ":00+05:30")) : "all day") + '</span></div>' +
+      '<div class="w2-s"><small>Storm risk</small><b>' + (stormFrom ? "from " + clock(new Date(S.hourly.time[stormFrom] + ":00+05:30")) : "Low") + '</b><span>' + (stormFrom ? "watch the sky" : "all day") + '</span></div>' +
       '<div class="w2-s"><small>Top gust</small><b>' + windNum(gust.v) + ' ' + windUnit() + '</b><span>at take-off</span></div></div>';
     // cloud base through the day against the take-off and landing heights, with pilots' reports
     var W = 320, H = 150, minA = WX2.land.elev - 200, maxA = Math.max(WX2.sw.elev + 1500, Math.max.apply(null, hrs.map(cloudBase)) + 200);
@@ -9209,7 +9611,7 @@ if (window.CW_FRAME) {
     if (wxMap) { wxMap.remove(); wxMap = null; }
     $("wxRadar").innerHTML = "";
     wxMap = L.map("wxRadar", { zoomControl: false, attributionControl: true, dragging: true, minZoom: 8, maxZoom: 12 }).setView([32.05, 76.72], 10);
-    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}", { maxZoom: 13, opacity: .8, attribution: "Relief © Esri" }).addTo(wxMap);
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}", window.RU_90 ? { maxZoom: 13, tileSize: 512, zoomOffset: -1, className: "px-rel", attribution: "Relief © Esri" } : { maxZoom: 13, opacity: .8, attribution: "Relief © Esri" }).addTo(wxMap);
     [[WX2.sw, "SW take-off"], [WX2.land, "Landing"]].forEach(function (p) { L.marker([p[0].lat, p[0].lon], { icon: L.divIcon({ className: "", html: '<div class="w2-pin' + (p[1] === "Landing" ? " l" : "") + '">' + p[1] + '</div>', iconSize: [90, 20], iconAnchor: [6, 10] }) }).addTo(wxMap); });
     try {
       var r = await (await fetch("https://api.rainviewer.com/public/weather-maps.json")).json(), f = r.radar && r.radar.past && r.radar.past[r.radar.past.length - 1];
@@ -9224,8 +9626,9 @@ if (window.CW_FRAME) {
       var lo = 1e9, hi = 0, dirs = [], rainAt = null;
       for (var x = h - 3; x <= h + 4; x++) { var wv = hv(S, "wind_speed_10m", x); lo = Math.min(lo, wv); hi = Math.max(hi, wv); dirs.push(hv(S, "wind_direction_10m", x)); if (rainAt == null && (hv(S, "precipitation_probability", x) || 0) >= 50) rainAt = x; }
       var sk = skyWord(d.weather_code[k], 1), agree = wxAgree(d.time[k]);
-      var summary = sk[1].charAt(0).toUpperCase() + sk[1].slice(1) + " · wind " + windNum(lo) + "–" + windNum(hi) + " " + windUnit() + " " + dirName(hv(S, "wind_direction_10m", h));
+      var skw = window.RU_90 ? sk[1].replace(/^snow showers$/i, "snow") : sk[1], summary = skw.charAt(0).toUpperCase() + skw.slice(1) + " · wind " + windNum(lo) + "–" + windNum(hi) + " " + windUnit() + " " + dirName(hv(S, "wind_direction_10m", h));
       var head = '<div class="w2-cal"><b>' + ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"][date.getUTCDay()] + '</b><i>' + d.time[k].slice(8, 10) + '</i></div><div class="w2-dt"><b>' + (k === 1 ? "Tomorrow" : ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][date.getUTCDay()]) + '</b><span>' + escapeHtml(summary) + '</span></div>';
+      if (!open && window.RU_90) { out += '<button type="button" class="w2-day px" data-wxi="day" data-k="' + k + '">' + (d.weather_code[k] >= 95 ? head.replace("<span>", '<span class="stormy">') : head).replace('</div><div class="w2-dt">', '</div><span class="w2-sky">' + pxIco(pxSky(d.weather_code[k], 1), 3) + '</span><div class="w2-dt">') + '</button>'; continue; }
       if (!open) { out += '<button type="button" class="w2-day" data-wxi="day" data-k="' + k + '">' + w2Art(h, true, { slice: true, noLanding: true, code: d.weather_code[k] }) + '<div class="w2-dov">' + head + '</div></button>'; continue; }
       var cb = cloudBase(h), chips = '<div class="w2-agr">' + agree + '</div><div class="w2-cb' + (cb < WX2.sw.elev ? " low" : "") + '">Cloud base ~' + altStr(cb) + (cb < WX2.sw.elev ? " · below take-off" : "") + '</div>' +
         (rainAt != null ? '<div class="w2-rn">Rain likely from ' + clock(new Date(S.hourly.time[rainAt] + ":00+05:30")) + ' · ' + hv(S, "precipitation_probability", rainAt) + '%</div>' : '') +
@@ -9356,8 +9759,8 @@ if (window.CW_FRAME) {
   // that open and close, App features open) are a drawer on an upright phone, a column you open and close sideways,
   // and always there on wide screens. openGuide("notes") jumps there; a link "#help-notes" does the same.
   var guidePages = Array.prototype.slice.call(document.querySelectorAll("#guidePages .g-page"));
-  var GUIDE_SIDE = "(orientation: landscape) and (max-height: 520px)", GUIDE_WIDE = "(min-width: 760px) and (min-height: 521px)";
-  function guideMode() { return matchMedia(GUIDE_WIDE).matches ? "wide" : matchMedia(GUIDE_SIDE).matches ? "side" : "drawer"; }
+  var GUIDE_WIDE = "(min-width: 760px) and (min-height: 521px)";
+  function guideMode() { return matchMedia(GUIDE_WIDE).matches ? "wide" : "drawer"; }
   (function () {
     var html = "", last = "", k = 0;   // k: the point's number within its section (1, 2, 3… again in each)
     guidePages.forEach(function (pg, n) {
@@ -9374,11 +9777,10 @@ if (window.CW_FRAME) {
     $("guideList").innerHTML = html + "</div></div>";
   })();
   function guideScroller() { return $("guideOverlay").querySelector(".sheet"); }
-  function guideTocOpen() { var m = guideMode(); return m === "wide" || (m === "side" ? document.body.classList.contains("toc-on") : $("guideToc").classList.contains("open")); }
+  function guideTocOpen() { var m = guideMode(); return m === "wide" || $("guideToc").classList.contains("open"); }
   function guideToc(open) {
     var m = guideMode();
-    if (m === "side") document.body.classList.toggle("toc-on", open);   // sideways: stays open as a column until closed
-    else { $("guideToc").classList.toggle("open", open && m === "drawer"); $("guideScrim").hidden = !(open && m === "drawer"); }
+    $("guideToc").classList.toggle("open", open && m === "drawer"); $("guideScrim").hidden = !(open && m === "drawer");
     $("guideIdxBtn").setAttribute("aria-expanded", String(open));
     if (open) { var here = document.querySelector("#guideList .g-li.here"); if (here) here.closest(".g-sec").classList.add("open"); guideSpy(); }
   }
@@ -9488,7 +9890,8 @@ if (window.CW_FRAME) {
   loadWeather();
   loadWx2();
   setInterval(function () { fetchSessions(); }, 30000);
-  setInterval(function () { renderScenes(); loadWeather(); renderMood(); }, 60000);
+  setInterval(function () { renderScenes(); loadWeather(); renderMood(); if (!document.hidden && wx2 && Date.now() - wx2At > 10 * 60000) loadWx2(); if (window.RU_90) applyColours(); }, 60000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && window.RU_90) { applyColours(); renderScenes(); if (wx2 && Date.now() - wx2At > 10 * 60000) loadWx2(); } });
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "visible") {
       Array.prototype.forEach.call(document.querySelectorAll(".pose-fade"), function (o) { o.remove(); });
