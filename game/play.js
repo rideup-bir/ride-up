@@ -30,7 +30,7 @@
     [["#070B15", 1], [c, 0]].forEach(function (d) { g.fillStyle = d[0]; for (var i = 0; i < s.length; i++) { var b = F[s[i]] || F[" "]; for (var p = 0; p < 35; p++) if (b[p] === "1") g.fillRect(i * 6 + p % 5 + d[1], (p / 5 | 0) + d[1], 1, 1); } });
     el.textContent = ""; el.appendChild(r);
   }
-  var css = document.createElement("style"); css.textContent = "html.hth-open, html.hth-open body { overflow: hidden; overscroll-behavior: none; }\n#hth { position: fixed; inset: 0; z-index: 50; background: #000; color: #F3E6C8; --top: env(safe-area-inset-top, 0px); padding: var(--top) 0 0; font: 700 12px/1.2 \"Courier New\", monospace; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: none; overscroll-behavior: none; }\n#hth [hidden], #hth[hidden] { display: none !important; }\n#hth canvas { image-rendering: pixelated; display: block; }\n#hth button { font: inherit; border-radius: 0; -webkit-tap-highlight-color: transparent; }\n#hth .stage { position: relative; height: 100%; max-width: 430px; max-height: 932px; margin: 0 auto; overflow: hidden; }\n#hth #i-stage { display: grid; place-items: center; line-height: 0; }\n#hth #i-frame { position: relative; }\n#hth .ib { position: absolute; top: 0; right: 0; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: none; border: 0; opacity: .8; cursor: pointer; }\n#hth .ib:hover, #hth .ib:focus-visible { opacity: 1; }\n#hth .ib svg { width: 18px; height: 18px; shape-rendering: crispEdges; }\n#hth #g-stage #g-mute { right: 42px; }\n#hth #hth-x { right: max(0px, calc(50% - 215px)); top: var(--top); z-index: 3; }\n#hth #i-skip { position: absolute; top: 6px; right: 44px; min-height: 30px; letter-spacing: .06em; color: #F3E6C8; background: rgba(0,0,0,.55); border: 2px solid #F3E6C8; padding: 5px 9px; cursor: pointer; line-height: 1.2; }\n#hth #i-skip::after { content: \"\"; position: absolute; inset: -9px -4px; }\n#hth #hth-load { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }\n#hth #hth-bar { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; width: min(260px, 70vw); height: 14px; }\n#hth #hth-bar i { background: #26314F; } #hth #hth-bar i.on { background: #F5B13D; box-shadow: inset 0 -3px 0 #C9801F; }\n#hth #hth-bar i.next { animation: hthb .6s steps(1) infinite; } @keyframes hthb { 50% { background: #F5B13D; } }\n#hth #hth-again { background: #F5B13D; border: 0; padding: 14px 20px; min-height: 46px; cursor: pointer; }\n#hth .card { position: absolute; left: 10px; right: 10px; top: 50%; transform: translateY(-50%); background: rgba(6,9,18,.92); border: 2px solid #F5B13D; padding: 18px 8px; display: flex; flex-direction: column; align-items: center; gap: 11px; max-height: 100%; box-sizing: border-box; overflow-y: auto; }\n#hth .card.end { inset: 34px 0 0; transform: none; background: none; border: 0; padding: 0 10px 10px; justify-content: flex-end; gap: 10px; overflow: hidden; pointer-events: none; }\n#hth .hth-sc { display: flex; flex-direction: column; align-items: center; gap: 9px; width: 100%; max-width: 340px; box-sizing: border-box; padding: 12px 8px; background: rgba(6,9,18,.8); pointer-events: auto; animation: hthc .5s steps(6); } #hth .hth-sc.hth-go { background: none; padding: 0; gap: 8px; } @keyframes hthc { from { opacity: 0; } }\n#hth #g-skip { position: absolute; top: 6px; right: 88px; min-height: 32px; padding: 4px 9px; background: rgba(0,0,0,.6); border: 2px solid #F3E6C8; cursor: pointer; z-index: 2; } #hth #g-skip::after { content: \"\"; position: absolute; inset: -7px -4px; }\n#hth-melt { position: fixed; inset: 0; z-index: 8001; overflow: hidden; pointer-events: none; background: #06060A; transition: background 1s .1s, opacity .4s; } #hth-melt img { position: absolute; max-width: none; transform-origin: 0 0; image-rendering: pixelated; }\n#hth-melt.go { background: rgba(6,6,10,0); } #hth-melt.go img { transition: transform 1.05s cubic-bezier(.6,0,.2,1), clip-path 1.05s cubic-bezier(.6,0,.2,1); } #hth-melt.off { opacity: 0; }\n#hth .ln { line-height: 0; } #hth .card canvas { max-width: 100%; } #hth .rw { display: flex; justify-content: space-between; width: 100%; max-width: 300px; }\n#hth .two { display: flex; gap: 8px; width: 100%; max-width: 320px; } #hth .two .pb { flex: 1; }\n#hth .pb { min-height: 46px; width: 100%; max-width: 320px; background: #10182B; border: 2px solid #3A4566; display: grid; place-items: center; cursor: pointer; padding: 6px; }\n#hth .pb.main { background: #F5B13D; border-color: #F5B13D; min-height: 54px; } #hth .pb.on { background: #F3E6C8; border-color: #F3E6C8; }\n#hth button:focus-visible { outline: 3px solid #8FE3B0; outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) { #hth #hth-bar i.next { animation: none; } }\n"; document.head.appendChild(css);
+  var css = document.createElement("style"); css.textContent = "html.hth-open, html.hth-open body { overflow: hidden; overscroll-behavior: none; }\n#hth { position: fixed; inset: 0; z-index: 50; background: #000; color: #F3E6C8; --top: env(safe-area-inset-top, 0px); padding: var(--top) 0 0; font: 700 12px/1.2 \"Courier New\", monospace; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: none; overscroll-behavior: none; }\n#hth [hidden], #hth[hidden] { display: none !important; }\n#hth canvas { image-rendering: pixelated; display: block; }\n#hth button { font: inherit; border-radius: 0; -webkit-tap-highlight-color: transparent; }\n#hth .stage { position: relative; height: 100%; max-width: 430px; max-height: 932px; margin: 0 auto; overflow: hidden; }\n#hth #i-stage { display: grid; place-items: center; line-height: 0; }\n#hth #i-frame { position: relative; }\n#hth .ib { position: absolute; top: 0; right: 0; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: none; border: 0; opacity: .8; cursor: pointer; }\n#hth .ib:hover, #hth .ib:focus-visible { opacity: 1; }\n#hth .ib svg { width: 18px; height: 18px; shape-rendering: crispEdges; }\n#hth #g-stage #g-mute { right: 42px; }\n#hth #hth-x { right: max(0px, calc(50% - 215px)); top: var(--top); z-index: 3; }\n#hth #i-skip { position: absolute; top: 6px; right: 44px; min-height: 30px; letter-spacing: .06em; color: #F3E6C8; background: rgba(0,0,0,.55); border: 2px solid #F3E6C8; padding: 5px 9px; cursor: pointer; line-height: 1.2; }\n#hth #i-skip::after { content: \"\"; position: absolute; inset: -9px -4px; }\n#hth #hth-load { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }\n#hth #hth-bar { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; width: min(260px, 70vw); height: 14px; }\n#hth #hth-bar i { background: #26314F; } #hth #hth-bar i.on { background: #F5B13D; box-shadow: inset 0 -3px 0 #C9801F; }\n#hth #hth-bar i.next { animation: hthb .6s steps(1) infinite; } @keyframes hthb { 50% { background: #F5B13D; } }\n#hth #hth-again { background: #F5B13D; border: 0; padding: 14px 20px; min-height: 46px; cursor: pointer; }\n#hth .card { position: absolute; left: 10px; right: 10px; top: 50%; transform: translateY(-50%); background: rgba(6,9,18,.92); border: 2px solid #F5B13D; padding: 18px 8px; display: flex; flex-direction: column; align-items: center; gap: 11px; max-height: 100%; box-sizing: border-box; overflow-y: auto; }\n#hth .card.end { inset: 34px 0 0; transform: none; background: none; border: 0; padding: 0 10px 10px; justify-content: flex-end; gap: 10px; overflow: hidden; pointer-events: none; }\n#hth .card.low { top: auto; bottom: 10px; transform: none; border-color: #8FE3B0; gap: 9px; padding: 14px 10px; } #hth .card.low .pb.main { min-height: 50px; } #hth .card.low .pb { min-height: 50px; }\n#hth .card.rules { gap: 9px; padding: 12px 6px; } #hth .hth-rule { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 330px; } #hth .hth-rule > canvas { flex: none; } #hth .hth-rule > div { min-width: 0; display: grid; gap: 1px; }\n#hth .hth-sc { display: flex; flex-direction: column; align-items: center; gap: 9px; width: 100%; max-width: 340px; box-sizing: border-box; padding: 12px 8px; background: rgba(6,9,18,.8); pointer-events: auto; animation: hthc .5s steps(6); } #hth .hth-sc.hth-go { background: none; padding: 0; gap: 8px; } @keyframes hthc { from { opacity: 0; } }\n#hth #g-skip { position: absolute; top: 6px; right: 88px; min-height: 32px; padding: 4px 9px; background: rgba(0,0,0,.6); border: 2px solid #F3E6C8; cursor: pointer; z-index: 2; } #hth #g-skip::after { content: \"\"; position: absolute; inset: -7px -4px; }\n#hth-melt { position: fixed; inset: 0; z-index: 8001; overflow: hidden; pointer-events: none; background: #06060A; transition: background 1s .1s, opacity .4s; } #hth-melt img { position: absolute; max-width: none; transform-origin: 0 0; image-rendering: pixelated; }\n#hth-melt.go { background: rgba(6,6,10,0); } #hth-melt.go img { transition: transform 1.05s cubic-bezier(.6,0,.2,1), clip-path 1.05s cubic-bezier(.6,0,.2,1); } #hth-melt.off { opacity: 0; }\n#hth .ln { line-height: 0; } #hth .card canvas { max-width: 100%; } #hth .rw { display: flex; justify-content: space-between; width: 100%; max-width: 300px; }\n#hth .two { display: flex; gap: 8px; width: 100%; max-width: 320px; } #hth .two .pb { flex: 1; }\n#hth .pb { min-height: 46px; width: 100%; max-width: 320px; background: #10182B; border: 2px solid #3A4566; display: grid; place-items: center; cursor: pointer; padding: 6px; }\n#hth .pb.main { background: #F5B13D; border-color: #F5B13D; min-height: 54px; } #hth .pb.on { background: #F3E6C8; border-color: #F3E6C8; }\n#hth button:focus-visible { outline: 3px solid #8FE3B0; outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) { #hth #hth-bar i.next { animation: none; } }\n"; document.head.appendChild(css);
   var box = document.createElement("div"); box.id = "hth"; box.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Highway to Heaven, a small driving game");
   box.innerHTML = "<div id=\"hth-load\"><div id=\"hth-word\"></div><div id=\"hth-bar\" role=\"progressbar\" aria-label=\"Loading the game\" aria-valuemin=\"0\" aria-valuemax=\"100\"></div><button id=\"hth-again\" type=\"button\" aria-label=\"Try again\" hidden></button></div>\n<div class=\"stage\" id=\"i-stage\" hidden><div id=\"i-frame\"><canvas id=\"i-cv\" width=\"180\" height=\"320\" role=\"img\" aria-label=\"The intro: a taxi ride from the Bir landing up to Billing\"></canvas></div><button id=\"i-skip\" type=\"button\">SKIP ▸</button><button class=\"ib\" id=\"i-mute\" type=\"button\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path fill=\"#F3E6C8\" d=\"M1 6h3l4-4v12l-4-4H1z\"/><g id=\"i-waves\" fill=\"#F3E6C8\"><rect x=\"10\" y=\"6\" width=\"1\" height=\"4\"/><rect x=\"12\" y=\"4\" width=\"1\" height=\"8\"/><rect x=\"14\" y=\"2\" width=\"1\" height=\"12\"/></g><g id=\"i-cross\" fill=\"#F5B13D\"><rect x=\"10\" y=\"5\" width=\"2\" height=\"2\"/><rect x=\"12\" y=\"7\" width=\"2\" height=\"2\"/><rect x=\"14\" y=\"9\" width=\"2\" height=\"2\"/><rect x=\"14\" y=\"5\" width=\"2\" height=\"2\"/><rect x=\"10\" y=\"9\" width=\"2\" height=\"2\"/></g></svg></button></div>\n<div class=\"stage\" id=\"g-stage\" hidden><canvas id=\"g-cv\" tabindex=\"-1\" aria-label=\"Highway to Heaven. Arrow keys: left and right change lane, up hops.\"></canvas><div class=\"card\" id=\"g-card\" hidden></div><button id=\"g-skip\" type=\"button\" hidden></button><button class=\"ib\" id=\"g-mute\" type=\"button\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path fill=\"#F3E6C8\" d=\"M1 6h3l4-4v12l-4-4H1z\"/><g id=\"g-waves\" fill=\"#F3E6C8\"><rect x=\"10\" y=\"6\" width=\"1\" height=\"4\"/><rect x=\"12\" y=\"4\" width=\"1\" height=\"8\"/><rect x=\"14\" y=\"2\" width=\"1\" height=\"12\"/></g><g id=\"g-cross\" fill=\"#F5B13D\"><rect x=\"10\" y=\"5\" width=\"2\" height=\"2\"/><rect x=\"12\" y=\"7\" width=\"2\" height=\"2\"/><rect x=\"14\" y=\"9\" width=\"2\" height=\"2\"/><rect x=\"14\" y=\"5\" width=\"2\" height=\"2\"/><rect x=\"10\" y=\"9\" width=\"2\" height=\"2\"/></g></svg></button></div>\n<button class=\"ib\" id=\"hth-x\" type=\"button\" aria-label=\"Close the game\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path fill=\"#F3E6C8\" d=\"M2 2h3v2h2v2h2V4h2V2h3v3h-2v2h-2v2h2v2h2v3h-3v-2H9v-2H7v2H5v2H2v-3h2V9h2V7H4V5H2z\"/></svg></button>\n"; document.documentElement.appendChild(box);   // beside <body>: the app turns its body upright by itself
   function $(id) { return document.getElementById(id); }
@@ -486,7 +486,7 @@ window.HTH.startGame = function () {
   function dress() {                                                   // what stands by the road and on it: new every run
     var seed = (Math.random() * 1e6 | 0) + 1; rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; onc = [];
     for (var i = 0; i < N; i++) {
-      var s = segs[i], h = s.side; s.sp = []; s.hit = null; s.chai = null; s.fork = 0; s.line = null;
+      var s = segs[i], h = s.side; s.sp = []; s.hit = null; s.chai = null; s.fork = 0; s.line = null; s.line2 = 0;
       if (s.top) { if (i % 11 === 3) s.sp.push({ k: "flags", x: 1.35 }, { k: "flags", x: -1.35 }); if (i % 17 === 8) s.sp.push({ k: "deodar", x: 3.4 + rnd() * 2 }, { k: "deodar", x: -3.2 - rnd() * 2 }); if (i % 13 === 6) s.sp.push({ k: PILOTS[rnd() * 3 | 0], x: (rnd() < .5 ? -1 : 1) * (1.5 + rnd() * .5), ph: rnd() * 4 | 0 }); continue; }
       if (i % 3 === 0) s.sp.push({ k: "stone", x: -h * 1.10 });
             if (i % 6 === 0) s.sp.push({ k: rnd() < .6 ? "deodar" : "pine", x: h * (2.0 + rnd() * .5), up: 1 });
@@ -502,19 +502,20 @@ window.HTH.startGame = function () {
     forks = []; choices.length = 0; var L0 = 60, long = []; legEnds.forEach(function (l) { if (l.i - L0 > 330) long.push([L0, l.i]); L0 = l.i; });
     while (forks.length < 3 && long.length) { var lg = long.splice(rnd() * long.length | 0, 1)[0], fi = Math.round(lg[0] + 130 + rnd() * (lg[1] - lg[0] - 260)); if (segs[fi].saddle || segs[fi + 7].saddle || segs[fi - 12].saddle) fi += 64; forks.push({ i: fi, dir: 0, valley: -segs[fi].side }); for (var fk = 0; fk < 7; fk++) segs[fi + fk].fork = 1; segs[fi - 2].sp.push({ k: "board", x: segs[fi].side * 1.24 }); }
     legEnds.concat(forks).sort(function (a, b) { return a.i - b.i; }).forEach(function (c) { c.gone = 0; choices.push(c); });
-    var at = 60, lastPilot = 0;
+    var at = 60;
     while (at < N - 80) {
       var le = choice(at); if (le && le.i - at < 58) { at = le.i + (le.dir ? 34 : 20); continue; }
       var p = at / N, r = rnd(), lane = rnd() * 3 | 0, safe = (lane + 1 + (rnd() * 2 | 0)) % 3, hill = segs[at].side;
-      if (r < .19 || at - lastPilot > 330) { lastPilot = at; var sd = rnd() < .5 ? 0 : 2; segs[at].hit = { k: "pilot", lane: sd, p: PILOTS[rnd() * 3 | 0], ph: rnd() * 4 | 0 }; safe = sd; }
+      if (r < .15) segs[at].hit = null;                                 // a clear stretch, with chai on it
       else if (r < .36) segs[at].hit = { k: rnd() < .6 ? "cow" : "cowlie", lane: lane, flip: rnd() < .5, ph: rnd() * 4 };
       else if (r < .48) segs[at].hit = { k: "rocks", lane: lane };
-      else if (r < .66) { var all = p > .06 && rnd() < .42; segs[at].hit = { k: "hole", lane: lane, all: all }; if (all || rnd() < .75) safe = lane; segs[at - 11].line = all ? 3 : lane; }   // all: broken road from side to side, only a hop gets over
+      else if (r < .66) { var all = p > .06 && rnd() < .42; segs[at].hit = { k: "hole", lane: lane, all: all }; if (all || rnd() < .75) safe = lane; }   // all: broken road from side to side, only a hop gets over
       else if (r < .74) { var gl = rnd() < .5 ? 0 : 1; segs[at].hit = { k: "goats", lane: gl, two: 1 }; safe = gl ? 0 : 2; }
-      else if (r < .78) segs[at].hit = { k: "charm", lane: lane };
+      else if (r < .775) segs[at].hit = { k: "charm", lane: lane };
       else onc.push({ z: at * SEG, lane: lane, sp: 2200, f: "f-alto" });
-      if (rnd() < .55) { var hop = segs[at].hit && segs[at].hit.k === "hole" && safe === lane; for (var c = -2; c <= 2; c++) { var q = segs[at + c * 3]; if (q && !(c === 0 && !hop)) q.chai = { lane: safe, high: hop ? [.62, .9, 1, .9, .62][c + 2] : 0 }; } }   // chai shows the good line
-      var gap = Math.round((30 - 15 * p + rnd() * 18) * (mode === "easy" ? 1.3 : 1)); at += segs[at].hit && segs[at].hit.all ? Math.max(gap, 40) : gap;   // time to land after a road broken from side to side
+      var hz = segs[at].hit; if (hz && hz.k !== "charm") { segs[at - 11].line = hz.all ? 3 : hz.lane; segs[at - 11].line2 = hz.two; }      // the yellow line: hop here
+      if (r < .15 || rnd() < .42) { var hop = segs[at].hit && segs[at].hit.k === "hole" && safe === lane; for (var c = -2; c <= 2; c++) { var q = segs[at + c * 3]; if (q && !(c === 0 && !hop)) q.chai = { lane: safe, high: hop ? [.62, .9, 1, .9, .62][c + 2] : 0 }; } }   // chai shows the good line
+      var gap = Math.round((32 - 14 * p + rnd() * (18 - 6 * p)) * (mode === "easy" ? 1.3 : 1)); at += segs[at].hit && segs[at].hit.all ? Math.max(gap, 40) : gap;   // time to land after a road broken from side to side
     }
   }
 
@@ -549,6 +550,7 @@ window.HTH.startGame = function () {
     up: function (t) { [72, 76, 79, 84].forEach(function (m, j) { tone("square", m, t + j * .06, .13, .12); }); },
     close: function (t) { noise(t, .16, .25, 1800); tone("square", 88, t + .04, .08, .08); },
     hop: function (t) { tone("square", 260, t, .34, .11, 780); }, land: function (t) { noise(t, .12, .35, 300); tone("sine", 130, t, .14, .4, 50); },
+    bless: function (t) { [76, 81, 85, 88, 93].forEach(function (m, j) { tone("triangle", m, t + j * .07, .5, .28); tone("square", m - 12, t + j * .07, .16, .05); }); }, cheer: function (t) { [0, .25, .55, .9, 1.3].forEach(function (d, j) { noise(t + d, .7, .13 + j * .02, 900 + j * 250); }); [0, .2, .4, .8, 1, 1.2].forEach(function (d, j) { tone("square", [392, 494][j % 2], t + d, .15, .07); }); },
     tyre: function (t) { noise(t, .5, .16, 2600); tone("sawtooth", 840, t, .45, .018, 640); }, drift: function (t) { noise(t, .75, .34, 2200); noise(t + .1, .5, .2, 3800); tone("sawtooth", 900, t, .6, .03, 620); }, fall: function (t) { tone("square", 1100, t, 1.0, .1, 170); }, scream: function (t) { [0, .5, 1].forEach(function (d) { tone("sawtooth", 700, t + d, .45, .05, 1050); tone("square", 520, t + d + .05, .42, .05, 840); tone("sawtooth", 930, t + d + .1, .4, .035, 1300); }); }, spark: function (t) { [88, 95, 100].forEach(function (m, j) { tone("triangle", m, t + j * .05, .3, .3); }); }, click: function (t) { noise(t, .03, .8, 2500); tone("square", 180, t, .05, .3); tone("sine", 880, t + .08, .3, .3); },
     wings: function (t) { [0, .16, .32].forEach(function (d) { noise(t + d, .07, .5, 900); tone("square", 110 + d * 200, t + d, .08, .16); }); }, jet: function (t) { noise(t, 1.9, .55, 260); noise(t + .1, 1.4, .3, 1400); tone("sawtooth", 70, t, 1.8, .22, 210); }, shock: function (t) { [45, 46, 51].forEach(function (m) { tone("sawtooth", m, t, 1.1, .16); }); noise(t, .5, .6, 200); }, roxx: function (t) { [[57, 0], [57, .14], [60, .28], [62, .42], [57, .62], [64, .76], [69, .9]].forEach(function (n) { tone("sawtooth", n[0], t + n[1], .22, .16); tone("sawtooth", n[0] + 7, t + n[1], .22, .12); tone("square", n[0] - 12, t + n[1], .2, .16); }); [0, .28, .62, .9].forEach(function (d) { noise(t + d, .12, .5, 900); }); }, window: function (t) { tone("square", 84, t, .07, .1); tone("square", 84, t + .11, .07, .1); }, radio: function (t) { noise(t, .3, .16, 3200); noise(t + .4, .12, .16, 3200); },
     bump: function (t) { noise(t, .3, .7, 200); tone("sawtooth", 170, t, .35, .3, 50); },
@@ -563,14 +565,14 @@ window.HTH.startGame = function () {
 
   // ---------- state ----------
   var G = { st: "load" }, mode = store("hth_px_mode") === "easy" ? "easy" : "full", pops = [], parts = [], sky = 0, best = 0;
-  var high = 0; try { best = +(store("hth_px_best") || 0); high = +(store("hth_px_high") || 0); } catch (e) {}
+  var high = 0; try { best = +(store("hth_px_best2") || 0); high = +(store("hth_px_high") || 0); } catch (e) {}
   // people: the four pilots from the intro, then whoever waves by the road. hat / hair / coat colours for their little heads
   var HEAD = { cap: ["#6E7A44", "#3A2A20", "#4F7A3C", "#C98E62"], grey: ["#77736E", "#4A4745", "#3C4A72", "#B97F56"], blue: ["#2F6CB0", "#2A1E18", "#5B6C92", "#8F5B3A"], red: ["#C43A34", "#2A1A16", "#C43A34", "#D9A277"],
     "p-teal": ["#1E1B22", "#1E1B22", "#2C9C9C", "#C98E62"], "p-turban": ["#EDA52C", "#B8741C", "#A32A30", "#B97F56"], "p-orange": ["#3A251B", "#2A1A14", "#E8702A", "#7A4A2C"] };
   var BACK = ["..kkkkk..", ".khhhhhk.", "khhhhhhhk", "khhhhhhhk", "srrrrrrrs", "krrrrrrrk", ".krrrrrk.", "kccssscck", "kccccccck", "kccccccck", "kccccccck"],
     FACE = ["..kkkkk..", ".khhhhhk.", "khhhhhhhk", "krsssssrk", "ksksssksk", "ksssssssk", ".kskkksk.", "kccssscck", "kccccccck"],
     SCARE = ["..kkkkk..", ".khhhhhk.", "khhhhhhhk", "krsssssrk", "kwksssskw", "ksssssssk", ".kskkksk.", "kccskscck", "kccccccck"];
-  var SEATS = 4, SHOUT = { close: ["SO CLOSE!", "AAAH!", "MY CHAI!", "I SAW THAT COW BLINK!", "WAH, BHAIYA!"], bump: ["I'LL WALK!", "LET ME OUT!", "BYE, BHAIYA!", "I'LL TAKE THE BUS!"], on: ["LET'S GO!", "BILLING, PLEASE!", "SHUKRIYA!", "ROOM FOR ME?"], fur: ["BHAIYA, DHEERE!"], turn: ["WHEEE!", "MY STOMACH!", "HOLD ON!"], fall: ["RESERVE! RESERVE!", "THE ROAD, BHAIYA!"] };
+  var SEATS = 4, SHOUT = { close: ["SO CLOSE!", "AAAH!", "MY CHAI!", "I SAW THAT COW BLINK!", "WAH, BHAIYA!"], bump: ["I'LL WALK!", "LET ME OUT!", "BYE, BHAIYA!", "I'LL TAKE THE BUS!"], fur: ["BHAIYA, DHEERE!"], turn: ["WHEEE!", "MY STOMACH!", "HOLD ON!"], fall: ["RESERVE! RESERVE!", "THE ROAD, BHAIYA!"] };
   var WALK = ["kccccccck", "kcccccccs", "scccccck.", ".kccccck.", ".kbbbbbk.", ".kbbkbbk."], LEGS = [[".kbbkbbk.", ".kbk.kbk.", "kbbk.kbbk", "kkk...kkk"], ["..kbbbk..", "..kbbbk..", "..kbbbk..", "..kkkkk.."]];
   function pick(a) { return a[Math.random() * a.length | 0]; }
   function clear(a, n) { for (var i = a; i < a + n; i++) if (segs[i] && segs[i].hit) { segs[i].hit = null; if (segs[i - 11]) segs[i - 11].line = null; } }
@@ -580,18 +582,25 @@ window.HTH.startGame = function () {
       var c0 = choice(from); if (c0 && c0.i - from < 75) from = Math.max(0, c0.i - 75);
       clear(from, 57); onc = onc.filter(function (o) { return o.z / SEG < from || o.z / SEG > from + 90; });
     }
-    G = { st: "intro", t: 0, clock: 0, pos: from * SEG, from: from, lane: 1, x: 0, speed: 0, max: mode === "easy" ? 3600 : 5000, hop: 0, vy: 0, crew: ["cap", "grey", "blue", "red"], fur: 0, furT: 0, whip: 0, dir: 0, shake: 0, safe: 0, charm: mode === "easy" ? 1 : 0,
-      drift: 0, land: 0, buf: 0, turned: {}, top: 0, bends: choices.filter(function (c) { return c.dir && c.i >= from; }).length, drifts: 0, perfect: 0, falls: 0, lost: 0, hops: 0, check: km || 0, score: 0, mult: 1, chai: 0, shaves: 0, picked: 0, row: 0, say: null, lastKm: km || 99, flash: 0 };
+    G = { st: "intro", t: 0, clock: 0, pos: from * SEG, from: from, lane: 1, x: 0, speed: 0, max: mode === "easy" ? 3600 : 5000, hop: 0, vy: 0, crew: ["cap", "grey", "blue", "red"], fur: 0, mad: 0, mads: 0, star: 0, sip: 0, whip: 0, dir: 0, shake: 0, safe: 0, charm: mode === "easy" ? 2 : 1, saves: 0,
+      drift: 0, land: 0, buf: 0, turned: {}, top: 0, bends: choices.filter(function (c) { return c.dir && c.i >= from; }).length, drifts: 0, perfect: 0, falls: 0, lost: 0, hops: 0, check: km || 0, score: 0, chai: 0, spare: 0, say: null, lastKm: km || 99, flash: 0 };
     G.fresh = !km; if (km) G.t = 9; say("", 0); hide(); audio(); music(false);
   }
   function say(t, s) { G.say = t ? { t: t, until: G.clock + (s || 1.5) } : null; }
   function pop(t, col, k, x, y, big) { if (big && pops.some(function (p) { return p.big && p.t === t; })) return; if (big) { y = H * (y < H * .4 ? .29 : y > H * .7 ? .78 : .44); var hit = true; while (hit) { hit = pops.some(function (p) { return p.big && Math.abs(p.y - y) < 7 * Math.max(k, p.k) + 5; }); if (hit) y += 7 * k + 7; } } pops.push({ t: t, c: col || AMBER, k: k || 1, x: x == null ? W / 2 : x, y: y == null ? H * .56 : y, a: 0, big: big }); if (pops.length > 7) pops.shift(); }
-  function add(n, label, col) { var v = n * G.mult; G.score += v; G.row = (G.row + 1) % 3; pop((label ? label + " " : "") + "+" + v, col, 1, W / 2 + [-30, 26, 0][G.row], H * .535 - G.row * 10); }
-  function fill(n) { if (G.furT > 0) return; G.fur = Math.min(1, G.fur + n); if (G.fur >= 1) { G.furT = 5; beat = .082; say(SHOUT.fur[0], 2.4); pop("FURIOUS!", RED, 3, W / 2, H * .30, 1); sfx("horn"); } }
-  function good(what, pts) { var m0 = G.mult; G.mult = Math.min(5, G.mult + 1); add(pts, what, AMBER); if (G.mult !== m0 && G.mult > 2) pop("X" + G.mult, MINT, 2, W - 24, 74); }
+  // THE RULES IN ONE PLACE. One task: at least 1 of the 4 pilots gets to Billing. A hit = one pilot less, and nobody gets in on the way: 4 chances.
+  // His temper rises by itself; every chai brings it down. Full = FURIOUS: much faster, until chai has calmed him. Nimbu-mirchi = STAR seconds when
+  // nothing hurts, and one way back from the edge. Points, whether the trip is finished or not: PILOT for each pilot aboard at every km, SPARE for a chai he did not need.
+  var PILOT = 100, SPARE = 10, CHARMS = 3, STAR = 6, RISE = .085, CUP = .06, CALMED = .5, MAD = 1.5;
+  function chai() { G.chai++; if (G.fur < CUP) { G.spare++; G.score += SPARE; pop("+" + SPARE, CREAM, 1, W - 22, 102); } G.fur = Math.max(0, G.fur - CUP); G.sip = .25; if (G.mad && G.fur <= CALMED) { G.mad = 0; beat = .1; pop("CALM AGAIN", MINT, 2, W / 2, H * .30, 1); sfx("up"); } }
+  function temper(dt) {
+    if (G.sip > 0) G.sip -= dt; if (G.star > 0) { G.star -= dt; if (G.star <= 0) { G.star = 0; G.safe = Math.max(G.safe, .6); } } if (G.mad) return; G.fur = Math.min(1, G.fur + RISE * (mode === "easy" ? .7 : 1) * dt);
+    if (G.fur > .55 && !G.toldC) { G.toldC = 1; pop("CHAI KEEPS HIM CALM", MINT, 1, W / 2, H * .30, 1); }
+    if (G.fur >= 1) { G.mad = 1; G.mads++; beat = .082; say(SHOUT.fur[0], 2.4); pop("FURIOUS!", RED, 3, W / 2, H * .30, 1); sfx("horn"); }
+  }
+  function good(what) { pop(what, AMBER, 1, W / 2, H * .535); }
   function bump(line) {
-    if (G.safe > 0 || G.st !== "play") return; G.mult = 1; G.safe = 1.8; G.shake = CALM ? 0 : .5; buzz(60); sfx("bump");
-    if (G.charm > 0) { G.charm--; pop("SAVED BY NIMBU-MIRCHI", MINT, 1, W / 2, H * .44, 1); G.speed *= .6; return; }
+    if (G.safe > 0 || G.star > 0 || G.st !== "play") return; G.safe = 1.8; G.shake = CALM ? 0 : .5; buzz(60); sfx("bump");
     var who = G.crew.pop(); G.lost++; G.speed *= .35; pop(line, CREAM, 1, W / 2, H * .30, 1); pop("-1 PILOT", RED, 2, W / 2, H * .50, 1); say(pick(SHOUT.bump), 1.8);
     parts.push({ k: "walk", who: who, x: carX() + (G.lane === 2 ? -62 : 46), y: H * CARY - 44, vx: G.lane === 2 ? -16 : 16, vy: 58, a: 1.7 });
     if (!G.crew.length) end(false);
@@ -601,10 +610,19 @@ window.HTH.startGame = function () {
   var FALLS = { full: [["skid", .6], ["leap", .55], ["panic", 1.9], ["calm", 2.1], ["switch", 1.2], ["wings", 1.9], ["fly", 3.1]], short: [["skid", .6], ["leap", .55], ["calm", 1.5], ["wings", 1.4], ["fly", 2.8]], bare: [["skid", .6], ["leap", .55], ["fly", 2.8]] };
   var fell = 0;
   function over(c) {
-    G.st = "fall"; G.fallT = 0; G.fallK = 0; G.fallC = c; G.fallD = c.dir || -segs[c.i - 1].side; G.falls++; G.mixT = 0; G.mult = 1; G.fur = 0; G.hop = 0; G.vy = 0; G.win = null; G.drift = 0; music(false); sfx("drift"); buzz(120); say(SHOUT.fall[fell % 2], 1.2); pops = [];
+    G.st = "fall"; G.fallT = 0; G.fallK = 0; G.fallC = c; G.fallD = c.dir || -segs[c.i - 1].side; G.falls++; G.mixT = 0; G.fur = 0; G.mad = 0; G.star = 0; beat = .1; G.hop = 0; G.vy = 0; G.win = null; G.drift = 0; music(false); sfx("drift"); buzz(120); say(SHOUT.fall[fell % 2], 1.2); pops = []; G.ask = 0; G.refused = 0; if (!G.charm) pop("NO NIMBU-MIRCHI LEFT", RED, 1, W / 2, H * .36, 1);
     G.fallL = FALLS[!have(FALLART) ? "bare" : !fell++ ? "full" : "short"]; var n = +(store("hth_px_falls") || 0); G.fallCap = LOST[n % LOST.length]; store("hth_px_falls", String((n + 1) % LOST.length));      // another line each time
   }
+  function answer(yes) {                                               // divine intervention?
+    if (!G.ask) return; G.ask = 0; hide(); if (!yes) { G.refused = 1; return; } G.charm--; G.saves++; G.st = "save"; G.saveT = 0; G.away = 0; sfx("bless");
+  }
+  function saveStep(dt) {                                              // up in one swoop, and down on the road past the bend
+    var t = G.saveT += dt, c = G.fallC, at, k; if (G.away) { G.speed = 900; if (plane() < N - 70) G.pos += 900 * dt; }
+    if (t > .75 && !G.away) { G.away = 1; at = c.dir ? c.i + 9 : c.i + 8; G.bend = null; G.old = null; G.mixT = 0; G.dir = 0; c.gone = 1; G.pos = at * SEG - CARZ; G.lane = 1; G.x = 0; clear(at, 46); onc = onc.filter(function (o) { return o.z / SEG < at || o.z / SEG > at + 80; }); for (k = c.i; k <= plane(); k++) mile(k); if (plane() > G.top) G.top = plane(); G.flash = CALM ? 0 : .12; sfx("wings"); }
+    if (t > 1.95) { G.st = "play"; G.speed = 1400; G.safe = 2; G.fallK = 0; G.hop = 0; if (!CALM) G.shake = .45; sfx("land"); for (k = 0; k < 14; k++) puff(); music(true); pop("BACK ON THE ROAD", MINT, 1, W / 2, H * .44, 1); say("NIMBU-MIRCHI KI JAI!", 1.8); }
+  }
   function fallStep(dt) {
+    if (G.ask) return; if (G.fallK === 1 && G.fallT > .34 && G.charm > 0 && !G.refused) { G.ask = 1; card("ask"); return; }
     var p = G.fallL[G.fallK], t0 = G.fallT, t = G.fallT += dt; function at(x) { return t0 < x && t >= x; }
     if (p[0] === "skid" && Math.random() < dt * 60) smoke(); if (p[0] === "calm" && at(p[1] * .55)) sfx("spark"); if (p[0] === "switch" && at(.5)) { sfx("click"); buzz(30); } if (p[0] === "wings" && at(p[1] * .55)) { sfx("jet"); buzz(80); if (!CALM) G.shake = .5; }
     if (t >= p[1]) fallNext();
@@ -614,35 +632,41 @@ window.HTH.startGame = function () {
     sfx({ leap: "fall", panic: "scream", calm: "tick", switch: "tick", wings: "wings", fly: "jet" }[n]);
   }
   function end(won) {
-    var ps = Math.max(plane(), G.top), km = toGo(ps); G.st = won ? "won" : "over"; G.endT = 0; G.kmLeft = won ? 0 : km; G.done = (Math.min(TOTAL, ps * MPS) - G.from * MPS) / 1000; music(false); beat = .1; sfx(won ? "win" : "over");
+    var ps = Math.max(plane(), G.top), km = toGo(ps); G.st = won ? "won" : "over"; G.endT = 0; G.kmLeft = won ? 0 : km; G.done = (Math.min(TOTAL, ps * MPS) - G.from * MPS) / 1000; music(false); beat = .1; sfx(won ? "win" : "over"); if (won) { sfx("cheer"); buzz(120); pops = []; pop("YOU MADE IT!", AMBER, 3, W / 2, H * .30, 1); pop("BILLING, 2,400 M", CREAM, 2, W / 2, H * .38, 1); pops.forEach(function (p) { p.a = -2.6; }); }
     G.high = height(Math.min(ps, N - 61)); G.newHigh = G.high > high; if (G.newHigh) { high = G.high; store("hth_px_high", String(high)); }
     G.clean = won && !G.from && mode === "full" && !G.lost && G.crew.length === SEATS;
-    if (won) G.score += G.crew.length * 500; G.newBest = G.score > best; if (G.newBest) { best = G.score; store("hth_px_best", String(best)); }
+    G.tally = [["PILOT POINTS", G.score - G.spare * SPARE], [G.spare + " SPARE CHAI", G.spare * SPARE]]; G.newBest = G.score > best; if (G.newBest) { best = G.score; store("hth_px_best2", String(best)); }
     G.resume = won ? 0 : G.check; G.up = G.crew.length;
-    var run = G; setTimeout(function () { if (G !== run || !running) return; if (won && have(ENDART)) showFilm(run); else card(won ? "won" : "over"); }, CALM || G.fell ? 600 : won ? 3000 : 1500);        // up at Billing the ending plays by itself
+    var run = G; setTimeout(function () { if (G !== run || !running) return; if (won && have(ENDART)) showFilm(run); else card(won ? "won" : "over"); }, CALM || G.fell ? 600 : won ? 4300 : 1500);        // up at Billing the ending plays by itself
   }
   function plane() { return (G.pos + CARZ) / SEG | 0; }
 
   function mile(k) {                                                   // a milestone: height, and a chai stop to start again from
     var s = segs[k]; if (!s || !s.km || s.km >= G.lastKm) return; G.lastKm = s.km;
-    if (STOPS.indexOf(s.km) >= 0) { G.check = s.km; pop("CHAI STOP: " + s.km + " KM", AMBER, 2, W / 2, H * .30, 1); if (G.crew.length < SEATS) { G.crew.push(PILOTS[rnd() * 3 | 0]); G.picked++; pop("+1 PILOT", MINT, 2, W / 2, H * .50, 1); say(pick(SHOUT.on), 1.5); } sfx("up"); }
+    if (s.km < toGo(G.from) - .5 && G.crew.length) { var pp = PILOT * G.crew.length; G.score += pp; pop("+" + pp, CREAM, 2, W / 2, H * .50, 1); }
+    if (STOPS.indexOf(s.km) >= 0) { G.check = s.km; G.fur = 0; if (G.mad) { G.mad = 0; beat = .1; } pop("CHAI STOP: " + s.km + " KM", AMBER, 2, W / 2, H * .30, 1); sfx("up"); }
     else pop(height(k) + " M UP", CREAM, 2, W / 2, H * .30, 1); sfx("mile");
   }
 
   // ---------- hairpins: the road really goes round, and the taxi only turns while its side is held ----------
   // Seen from above, with the turn always to the "in" side: the road comes up along x = 0, goes round (BR, 0) and leaves along x = 2 BR.
-  function bendV() { return mode === "easy" ? 2900 : 3600 * (1 + .3 * plane() / N); }
+  function bendV() { return mode === "easy" ? 2900 * (1 + .15 * plane() / N) : 3600 * (1 + .4 * plane() / N) * (G.mad ? 1.12 : 1); }
   function lane3(x, z) { if (z <= 0) return x < BR ? { inn: x, al: z } : { inn: 2 * BR - x, al: Math.PI * BR - z }; return { inn: BR - Math.sqrt((x - BR) * (x - BR) + z * z), al: Math.atan2(z, BR - x) * BR }; }
   function spot(al, inn) { if (al < 0) return [inn, al]; if (al > Math.PI * BR) return [2 * BR - inn, Math.PI * BR - al]; var th = al / BR, q = BR - inn; return [BR - q * Math.cos(th), q * Math.sin(th)]; }
-  function rise(al) { return [Math.max(0, Math.min(1, 1.25 - al / (Math.PI * BR) * 1.9)), Math.max(0, Math.min(1, al / (Math.PI * BR) * 2.4 - 1.25))]; }     // the hill: inside before the bend, outside after it
+  // the climb: the road gains height all the way round, so the way out lies well above the way in
+  var CLIMB = .2, HALF = Math.PI * BR;
+  function ramp(x, a, b) { return x <= a ? 0 : x >= b ? (b - a) / 2 + x - b : (x - a) * (x - a) / (2 * (b - a)); }
+  function up(al) { return CLIMB * (ramp(al, -2600, 600) - ramp(al, HALF + 500, HALF + 3200)); }
+  function hillIn(al) { return al >= HALF ? -120 : .9 * (up(HALF - Math.min(0, al)) - up(al)) - (al > 0 ? 120 * al / HALF : 0); }       // the bank between the two roads, measured from the road's own edge
+  function hillOut(al) { return ROCKH * Math.max(0, Math.min(1, al / HALF * 2.4 - 1.25)); }                                       // after the bend the hill is on the outside
   function bendStart(c, ps) {
     var b = G.bend = { c: c, t: -c.dir, x: 0, z: -NEAR * SEG, a: 0, av: 0, v: G.speed, lift: 0, al: 0, worst: 0, sp: [], learn: store("hth_bent") !== "1" }, P = Math.PI * BR, al, r;
     G.mixT = MIX; G.old = null; G.win = null; sfx("window"); makeWay(ps, c); if ((G.told = (G.told || 0) + 1) <= 2) say(b.t < 0 ? "LEFT, BHAIYA!" : "RIGHT, BHAIYA!", 1.4);
-    function put(k, al, inn, o) { var q = spot(al, inn); o = o || {}; o.k = k; o.x = q[0]; o.z = q[1]; b.sp.push(o); return o; }
+    function put(k, al, inn, o) { var q = spot(al, inn); o = o || {}; o.k = k; o.x = q[0]; o.z = q[1]; o.up = 0; o.h = up(al); if (o.al == null) o.al = al; b.sp.push(o); return o; }
     for (al = -9300; al < P * .56; al += 600) put("stone", al, -1660); for (al = P * .62; al < P + 9000; al += 600) put("stone", al, 1660);
     [.10, .24, .38, .52].forEach(function (f) { put("chev", P * f, -1980, { size: 1.6, flip: c.dir > 0 }); }); put("flags", P * .62, -2050);
-    for (al = -9000; al < P * .5; al += 1150) { r = rise(al)[0]; if (r > .45) put(rnd() < .6 ? "deodar" : "pine", al, 2350 + rnd() * 500, { rise: ROCKH * r }); }
-    for (al = P * .72; al < P + 9000; al += 1150) { r = rise(al)[1]; if (r > .45) put(rnd() < .6 ? "deodar" : "pine", al, -2350 - rnd() * 600, { rise: ROCKH * r }); }
+    for (al = -9000; al < P * .5; al += 1150) { r = hillIn(al); if (r > 700) put(rnd() < .6 ? "deodar" : "pine", al, 2150 + rnd() * 400, { rise: r - 60 }); }
+    for (al = P * .72; al < P + 9000; al += 1150) { r = hillOut(al); if (r > 900) put(rnd() < .6 ? "deodar" : "pine", al, -2350 - rnd() * 600, { rise: r + 300 }); }
     [.20, .34, .48, .62, .76].forEach(function (f) { put("chai", P * f, GOODL, { high: .14, al: P * f }); });                                                   // chai shows the good line
   }
   function bendStep(dt) {                                            // true = the taxi is in the bend, nothing else moves
@@ -655,13 +679,13 @@ window.HTH.startGame = function () {
     if (ok || b.fin) { var want = ph + Math.max(-.6, Math.min(.6, (GOODL * (b.fin ? .3 : 1) - w.inn) / 1500)); b.a += Math.max(-most, Math.min(most, want - b.a)); b.skid = .25; } else if (b.wrong) b.a -= b.v / BR * .8 * dt; else if (w.inn > 700) b.a = Math.min(b.a, ph);
     b.x += Math.sin(b.a) * b.v * dt; b.z += Math.cos(b.a) * b.v * dt; b.av += (b.a - b.av) * Math.min(1, dt * 8); w = lane3(b.x, b.z); b.al = w.al; if (w.inn > 1000) { var q = spot(w.al, 1000); b.x = q[0]; b.z = q[1]; w.inn = 1000; }
     var out = -w.inn / ROADW; b.worst = Math.max(b.worst, out); G.x = b.t * w.inn / ROADW; G.dir = b.t; if (b.skid > 0) { b.skid -= dt; if (Math.random() < dt * 45) smoke(); if ((b.snd = (b.snd || 0) + dt) > .55 && !b.fin) { b.snd = 0; sfx("tyre"); } }
-    b.sp.forEach(function (c) { if (c.k !== "chai" || c.done || w.al < c.al) return; c.done = 1; if (Math.abs(w.inn - GOODL) < 620) { G.chai++; G.score += 10; pop("+1", CREAM, 1, W / 2 + (Math.random() * 30 - 15), H * .64); sfx("chai", b.cups = (b.cups || 0) + 1); fill(.02); } });
+    b.sp.forEach(function (c) { if (c.k !== "chai" || c.done || w.al < c.al) return; c.done = 1; if (Math.abs(w.inn - GOODL) < 620) { chai(); sfx("chai", b.cups = (b.cups || 0) + 1); } });
     if (out > .55 && !ok && !CALM) G.shake = Math.max(G.shake, .12); if (out > 1.06) { over(b.c); return true; }
     if (b.fin && w.al >= P + 900 && Math.abs(b.a - Math.PI) < .06) bendDone(); return true;
   }
   function bendDone() {
     var b = G.bend, c = b.c, clean = b.worst < .5, k; c.gone = 1; b.al = Math.PI * BR - b.z; b.a = b.av = Math.PI; G.old = b; G.mixT = MIX; G.bend = null; G.dir = 0; G.pos = (c.i + 1) * SEG - b.z - CARZ; for (k = c.i; k <= plane(); k++) mile(k); if (plane() > G.top) G.top = plane();
-    G.lane = 0; LANES.forEach(function (l, n) { if (Math.abs(l - G.x) < Math.abs(LANES[G.lane] - G.x)) G.lane = n; }); G.drifts++; if (clean) G.perfect++; good(clean ? "CLEAN TURN" : b.worst > .85 ? "PHEW! TURN" : "TURN", clean ? 200 : 100); fill(.15); pop(c.no + " OF 13", CREAM, 2, W / 2, H * .33, 1); store("hth_bent", "1");
+    G.lane = 0; LANES.forEach(function (l, n) { if (Math.abs(l - G.x) < Math.abs(LANES[G.lane] - G.x)) G.lane = n; }); G.drifts++; if (clean) G.perfect++; good(clean ? "CLEAN TURN" : b.worst > .85 ? "PHEW! TURN" : "TURN"); pop(c.no + " OF 13", CREAM, 2, W / 2, H * .33, 1); store("hth_bent", "1");
   }
 
   // ---------- one step ----------
@@ -672,16 +696,16 @@ window.HTH.startGame = function () {
     if (G.st === "intro") { var was = G.t; G.t += dt; var n0 = G.fresh ? 1.3 : 9.2; if (G.t > n0) { var a = (was - n0) / .55 | 0, b = (G.t - n0) / .55 | 0; if (a !== b || was <= n0) { if (b < 3) { pop(String(3 - b), CREAM, 5, W / 2, H * .34, 1); sfx("tick"); } else { pop("CHALO!", AMBER, 4, W / 2, H * .34, 1); sfx("go"); G.st = "play"; music(true); } } } G.speed = 900; G.pos += G.speed * dt; return; }
     if (G.st === "over" || G.st === "won") { G.endT += dt; if (G.fell) return; G.speed *= Math.pow(G.st === "won" ? .45 : .1, dt); if (plane() < N - 12) G.pos += G.speed * dt; return; }
     if (G.st === "film") { filmStep(dt); return; }
-    if (G.st === "fall") { fallStep(dt); return; }
+    if (G.st === "fall") { fallStep(dt); return; } if (G.st === "save") { saveStep(dt); return; }
     if (G.st !== "play") return;
     if (G.mixT > 0) { G.mixT = Math.max(0, G.mixT - dt); if (G.old) { G.old.x += Math.sin(G.old.a) * G.old.v * dt; G.old.z += Math.cos(G.old.a) * G.old.v * dt; } }
-    if (G.bend && bendStep(dt)) return;
-    var fur = G.furT > 0; if (fur) { G.furT -= dt; if (G.furT <= 0) { G.fur = 0; beat = .1; } }
-    G.speed += ((G.bend ? bendV() * 1.25 : G.max * (fur ? 1.4 : 1) * (1 + (plane() / N) * (mode === "easy" ? .45 : .7))) - G.speed) * Math.min(1, dt * (G.bend ? 2.4 : 1.3)); var old = plane(); G.pos += G.speed * dt; G.safe = Math.max(0, G.safe - dt);
+    temper(dt); if (G.bend && bendStep(dt)) return;
+    var fur = G.mad;
+    G.speed += ((G.bend ? bendV() * 1.25 : G.max * (fur ? MAD : 1) * (1 + (plane() / N) * (mode === "easy" ? .45 : .7))) - G.speed) * Math.min(1, dt * (G.bend ? 2.4 : 1.3)); var old = plane(); G.pos += G.speed * dt; G.safe = Math.max(0, G.safe - dt);
     G.x += (LANES[G.lane] - G.x) * Math.min(1, dt * 13);
     if (G.buf > 0) G.buf -= dt; if (G.land > 0) G.land -= dt;
     if (G.hop > 0) { G.hop += G.vy * dt - AIRG * dt * dt / 2; G.vy -= AIRG * dt; if (G.hop <= 0) { G.hop = 0; G.vy = 0; G.land = .16; sfx("land"); if (!CALM) G.shake = Math.max(G.shake, .16); for (var d = 0; d < 10; d++) puff(); if (G.buf > 0) jump(); } }
-    if (G.late) { G.late.t -= dt; if (G.late.t <= 0) { G.late = null; bump("SWIPE UP AT THE YELLOW LINE"); if (G.st !== "play") return; } }
+    if (G.late) { G.late.t -= dt; if (G.late.t <= 0) { var lm = G.late.m; G.late = null; bump(lm); if (G.st !== "play") return; } }
         var ps = plane(), pz = G.pos + CARZ, le = choice(ps); if (ps > G.top) G.top = ps;
     if (le && le.dir && !le.gone && !G.bend && le.i - ps <= NEAR) bendStart(le, ps);
     if (G.bend && !G.bend.arc) { var bd = G.bend; bd.x = bd.t * G.x * ROADW; bd.z = pz - (bd.c.i + 1) * SEG; bd.v = G.speed; if (bd.z >= 0) { bd.arc = 1; G.pos = (bd.c.i + 1) * SEG - CARZ; ps = Math.min(ps, bd.c.i); } }
@@ -690,38 +714,35 @@ window.HTH.startGame = function () {
     if (G.win) { var hd = held(); G.win.h = hd ? G.win.h + dt : 0; if (hd) moved = true; if (G.win.h > .35 && G.win.pick == null) { G.win.pick = hd; sfx("chai", 4); } }
     if (le && !le.dir && le.i - ps <= 10 && !le.gone) {
       le.gone = 1; var got = (G.win && G.win.pick) || 0; G.win = null; if (got === le.valley) { over(le); return; }
-      if (!got) { good("ON THE ROAD", 50); fill(.05); } else { bump("A VILLAGE WALL. GO STRAIGHT ON"); if (G.st !== "play") return; }
+      if (!got) { good("ON THE ROAD"); } else { bump("A VILLAGE WALL. GO STRAIGHT ON"); if (G.st !== "play") return; }
     }
     onc.forEach(function (o) { o.z -= o.sp * dt; });
     for (var k = Math.max(0, old); k <= ps; k++) {
       var s = segs[k]; if (!s) continue;
       mile(k);
-      if (s.chai && !s.chai.done && Math.abs(LANES[s.chai.lane] - G.x) < .34 && Math.abs(G.hop - s.chai.high) < .75) { s.chai.done = 1; G.chai++; G.run = G.clock - (G.lastChai || 0) < 1 ? G.run + 1 : 0; G.lastChai = G.clock; G.score += 10; pop("+1", CREAM, 1, W / 2 + (Math.random() * 30 - 15), H * .64); sfx("chai", G.run); fill(.02); }
-      var ah = segs[k + 20] && segs[k + 20].hit; if (ah && ah.k === "hole" && (ah.all || ah.lane === G.lane) && (G.hint || 0) < 3) { G.hint = (G.hint || 0) + 1; pop("SWIPE ↑ AT THE LINE", AMBER, 1, W / 2, H * .44, 1); }
+      if (s.chai && !s.chai.done && Math.abs(LANES[s.chai.lane] - G.x) < .34 && Math.abs(G.hop - s.chai.high) < .75) { s.chai.done = 1; chai(); G.run = G.clock - (G.lastChai || 0) < 1 ? G.run + 1 : 0; G.lastChai = G.clock; sfx("chai", G.run); }
+      var ah = segs[k + 20] && segs[k + 20].hit; if (ah && ah.k !== "charm" && (ah.all || ah.lane === G.lane || ah.two && ah.lane + 1 === G.lane) && (G.hint || 0) < 3) { G.hint = (G.hint || 0) + 1; pop("SWIPE ↑ AT THE LINE", AMBER, 1, W / 2, H * .44, 1); }
       var h = s.hit; if (!h || h.done) continue; var near = h.all || (h.two ? [h.lane, h.lane + 1] : [h.lane]).some(function (l) { return Math.abs(LANES[l] - G.x) < .36; });
-      if (h.k === "pilot") {
-        if (!near) continue; h.done = 1;
-        if (G.crew.length < SEATS) { G.crew.push(h.p); G.picked++; pop("+1 PILOT", MINT, 2, W / 2, H * .50, 1); add(100, "", MINT); say(pick(SHOUT.on), 1.5); sfx("up"); fill(.2); parts.push({ k: "in", who: h.p, a: .35, side: h.lane ? 1 : -1 }); }
-        else { add(50, "HIGH FIVE", MINT); sfx("up"); fill(.1); } continue;
-      }
-      if (h.k === "charm") { if (near) { h.done = 1; if (G.charm < 2) G.charm++; pop("NIMBU-MIRCHI!", MINT, 2, W / 2, H * .46, 1); pop("SAVES YOU FROM 1 BUMP", CREAM, 1, W / 2, H * .50, 1); sfx("up"); } continue; }
-      if (near && (h.k === "hole" || h.k === "rocks") && (G.hop > .12 || G.hop > 0 && G.vy > 0)) { h.done = 1; hopped(G.hop > (mode === "easy" ? .62 : .82)); continue; }
-      if (near && h.k === "hole" && !fur) { h.done = 1; if (!G.late && G.safe <= 0) G.late = { t: .13 }; continue; }       // a swipe a moment late still counts
-      if (near) { h.done = 1; if (fur) { add(30, "PHEW", AMBER); continue; } bump(h.k.indexOf("cow") === 0 ? "THE COW DID NOT MOVE" : h.k === "goats" ? "GOATS EVERYWHERE" : "ROCKS ON THE ROAD"); if (G.st !== "play") return; }
-      else if (!h.nm && h.k !== "hole") { h.nm = 1; if ((h.two ? [h.lane, h.lane + 1] : [h.lane]).some(function (l) { return Math.abs(LANES[l] - G.x) < .75; })) { G.shaves++; good("CLOSE!", 40); sfx("close"); fill(.1); if (Math.random() < .5) say(pick(SHOUT.close), 1.1); } }
+      if (h.k === "charm") { if (near) { h.done = 1; if (G.charm < CHARMS) G.charm++; G.star = STAR; pop("NIMBU-MIRCHI!", AMBER, 2, W / 2, H * .44, 1); pop("NOTHING HURTS FOR " + STAR + " S", CREAM, 1, W / 2, H * .50, 1); sfx("bless"); } continue; }
+      if (near && over_(h.k)) { h.done = 1; hopped(G.hop > (mode === "easy" ? .62 : .82)); continue; }
+      if (near && G.star > 0) { h.done = 1; brush(); continue; }
+      if (near) { h.done = 1; if (!G.late && G.safe <= 0) G.late = { t: .13, m: h.k.indexOf("cow") === 0 ? "THE COW DID NOT MOVE" : h.k === "goats" ? "GOATS EVERYWHERE" : h.k === "rocks" ? "ROCKS ON THE ROAD" : "SWIPE UP AT THE YELLOW LINE" }; }       // a swipe a moment late still counts
+      else if (!h.nm && h.k !== "hole") { h.nm = 1; if ((h.two ? [h.lane, h.lane + 1] : [h.lane]).some(function (l) { return Math.abs(LANES[l] - G.x) < .75; })) { sfx("close"); if (Math.random() < .4) say(pick(SHOUT.close), 1.1); } }
     }
-    for (var n = 0; n < onc.length; n++) { var o = onc[n]; if (o.done) continue; var oz = o.z - pz; if (oz < SEG && oz > -SEG * 2) { var dx = Math.abs(LANES[o.lane] - G.x); if (dx < .4) { o.done = 1; if (fur) add(30, "PHEW", AMBER); else { bump("A TAXI COMING DOWN"); if (G.st !== "play") return; } } else if (!o.nm && oz < 0) { o.nm = 1; if (dx < .8) { G.shaves++; good("CLOSE!", 60); fill(.12); } sfx("horn1"); } } }
-    G.score += (ps - old) * .25; if (Math.random() < dt * (fur ? 40 : 7)) puff();
+    for (var n = 0; n < onc.length; n++) { var o = onc[n]; if (o.done) continue; var oz = o.z - pz; if (oz < SEG && oz > -SEG * 2) { var dx = Math.abs(LANES[o.lane] - G.x); if (dx < .4) { if (over_("f-alto")) { if (!o.hp) { o.hp = 1; hopped(1); } } else if (o.hp) {} else if (G.star > 0) { o.done = 1; brush(); } else { o.done = 1; bump("A TAXI COMING DOWN"); if (G.st !== "play") return; } } else if (!o.nm && oz < 0) { o.nm = 1; sfx("horn1"); } } }
+    if (Math.random() < dt * (fur ? 40 : 7)) puff();
     if (ps >= N - 60) end(true);
   }
-  var AIR = .8, AIRG = 8 / (AIR * AIR), WIN = 48, LIFT = 60;        // a hop: 0.8 seconds in the air, over half the taxi's own height
+  var AIR = .8, AIRG = 8 / (AIR * AIR), WIN = 48, LIFT = 74;        // a hop: 0.8 seconds in the air, as high as another taxi: a hop goes over everything on the road
   // the lane can't be changed at a bend or a fork: taxis coming down change lane in time, and none waits unseen behind the bend
   function makeWay(ps, le) {
     onc = onc.filter(function (o) { var z = o.z / SEG; return !(le.dir && z > le.i - 2 && z < le.i + 90); });
     onc.forEach(function (o) { var z = o.z / SEG - ps; if (z > 8 && z < 90 && o.lane === G.lane) o.lane = G.lane === 1 ? (Math.random() < .5 ? 0 : 2) : 1; });
   }
   function jump() { G.vy = AIRG * AIR / 2; G.hop = .0001; G.buf = 0; G.late = null; sfx("hop"); }
-  function hopped(best) { G.hops++; good(best ? "PERFECT HOP" : "HOP", best ? 100 : 50); fill(best ? .15 : .08); }
+  function over_(k) { return k === "hole" || k === "rocks" ? G.hop > .12 || G.hop > 0 && G.vy > 0 : G.hop > .34 || G.hop > .06 && G.vy > 0; }
+  function hopped(best) { G.hops++; good(best ? "PERFECT HOP" : "HOP"); }
+  function brush() { for (var i = 0; i < 12; i++) puff(); sfx("up"); if (!CALM) G.shake = Math.max(G.shake, .15); }
   function smoke() { var s = Math.random() < .5 ? -1 : 1; parts.push({ k: "dust", x: carX() + s * 34 - G.dir * 8, y: H * CARY - 4, vx: -G.dir * 46 + s * 8, vy: -6, r: 2.4, a: .6, c: "#E8E4DC" }); if (parts.length > 70) parts.shift(); }
   function puff() { var s = Math.random() < .5 ? -1 : 1; parts.push({ k: "dust", x: carX() + s * 34 + Math.random() * 6 - 3, y: H * CARY - 3, vx: s * 16, vy: 14, r: 1.4, a: .4 }); if (parts.length > 60) parts.shift(); }
   function carX() { return Math.round(W / 2 + (G.x || 0) * 17); }
@@ -744,7 +765,7 @@ window.HTH.startGame = function () {
   function act(d) {
     if (G.paused) return;
     if (G.st === "film") { if (G.t > .4) filmNext(); return; }
-    if (G.st === "fall") { if (G.fallT > .35 && G.fallK > 1) fallNext(); return; }                  // seen it before? a tap moves on
+    if (G.st === "fall") { if (G.ask) return; if (G.fallT > .35 && G.fallK > 1) fallNext(); return; }                  // seen it before? a tap moves on
     if (G.st !== "play" || G.bend) return; if (d === 0) { if (G.late) { G.late = null; jump(); hopped(false); return; } if (G.hop <= 0) jump(); else G.buf = .2; return; }
     if (G.win) return;
     G.lane = Math.max(0, Math.min(2, G.lane + d));
@@ -762,6 +783,11 @@ window.HTH.startGame = function () {
   function blit(t, f, X, Y, w, h, flip, fog, ghost) {                         // a sprite: feet at X (centre), Y (bottom)
     if (!t) return; w = Math.round(w); h = Math.round(h); if (h < 2 || w < 1) return; var x0 = Math.round(X - w / 2), y0 = Math.round(Y - h), fx = t.fw / w, fy = t.h / h, off = (f || 0) * t.fw, d = t.d;
     for (var y = Math.max(0, -y0); y < h && y0 + y < H; y++) { var row = (y * fy | 0) * t.w + off, o = (y0 + y) * W + x0; for (var x = Math.max(0, -x0); x < w && x0 + x < W; x++) { if (ghost && (x + y) % 2) continue; if (ZB && curZ > ZB[x0 + x] && y0 + y >= ZT[x0 + x]) continue; var u = x * fx | 0, c = d[row + (flip ? t.fw - 1 - u : u)]; if (c >>> 24 > 127) u32[o + x] = fog ? mix(c, fog) : c; } }
+  }
+  var EDGE = { cow: "#FF2A1C", cowlie: "#FF2A1C", rocks: "#FF2A1C", goats: "#FF2A1C", hole: "#FF2A1C", "f-alto": "#FF2A1C", chai: "#4DFF8C", charm: "#FFD21F" }, RING = [[], [[-1, 0], [1, 0], [0, -1], [0, 1]], [[-2, 0], [2, 0], [0, -2], [0, 2], [-1, -1], [1, -1], [-1, 1], [1, 1]], [[-3, 0], [3, 0], [0, -3], [0, 3], [-2, -2], [2, -2], [-2, 2], [2, 2], [-3, -1], [3, -1], [-3, 1], [3, 1], [-1, -3], [1, -3], [-1, 3], [1, 3]]];
+  function edge(t, f, X, Y, w, h, flip, c, n) {                             // the sprite's own shape in one colour, n pixels wider all round
+    w = Math.round(w); h = Math.round(h); if (h < 3 || w < 3) return; var x0 = Math.round(X - w / 2), y0 = Math.round(Y - h), fx = t.fw / w, fy = t.h / h, off = (f || 0) * t.fw, d = t.d, R = RING[n];
+    for (var y = 0; y < h; y++) { var row = (y * fy | 0) * t.w + off; for (var x = 0; x < w; x++) { var u = x * fx | 0; if (d[row + (flip ? t.fw - 1 - u : u)] >>> 24 < 128) continue; for (var i = 0; i < R.length; i++) { var a = x0 + x + R[i][0], b = y0 + y + R[i][1]; if (a < 0 || a >= W || b < 0 || b >= H || ZB && curZ > ZB[a] && b >= ZT[a]) continue; u32[b * W + a] = c; } } }
   }
   function tri(ax, ay, au, av, bx, by, bu, bv, cx, cy, cu, cv_, shade) {           // one textured (or grassy) triangle
     var y0 = Math.max(0, Math.ceil(Math.min(ay, by, cy))), y1 = Math.min(H - 1, Math.floor(Math.max(ay, by, cy))), D = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy); if (!D || y1 < y0) return;
@@ -790,7 +816,7 @@ window.HTH.startGame = function () {
         else if (sg.fork && q > 1 && (u > 0) !== (hill > 0)) c = ((zi * 31 ^ (u * 30 | 0) * 17) & 3) ? P.dirt[f] : P.dirt2[f];
         else if (q > 1.13) { if ((u > 0) === (hill > 0)) c = P.dirt2[f]; else c = P.lip[f]; }
         else if (q > 1) c = ((zi * 31 ^ (u * 30 | 0) * 17) & 3) ? P.dirt[f] : P.dirt2[f];
-        else if (sg.line != null && t > .12 && t < .8 && (sg.line === 3 ? q < .9 : Math.abs(u - LANES[sg.line]) < .27)) c = P.hop[f];
+        else if (sg.line != null && t > .12 && t < .8 && (sg.line === 3 ? q < .9 : Math.abs(u - LANES[sg.line]) < .27 || sg.line2 && Math.abs(u - LANES[sg.line + 1]) < .27)) c = P.hop[f];
         else if (q > .925 && q < .962) c = P.line[f];
         else if (dash && q > .298 && q < .326) c = P.line[f];
         else { var n = (zi * 73856093 ^ ((u * 34 + 60) | 0) * 19349663) >>> 0; n = n % 41; c = n < 2 ? P.dark[f] : n < 4 ? P.lite[f] : q > .5 && q < .72 ? P.road2[f] : P.road[f]; }
@@ -804,7 +830,8 @@ window.HTH.startGame = function () {
     if (o.rise) Y -= o.rise * a.s * H / 2; if (o.low) Y += h * o.low; if (o.high) Y -= o.high * 700 * a.s * W / 2;
     if (k === "cow") fr = ((G.clock || 0) * .8 + (o.ph || 0) | 0) % 2; if (k.indexOf("p-") === 0) fr = [0, 1, 2, 1][((G.clock || 0) * 6 + (o.ph || 0) | 0) % 4];
     if (o.road && h > 8) { var sw = Math.round(w * .9), sh = Math.max(1, h * .07 | 0); for (var y = 0; y < sh; y++) for (var i = 0; i < sw; i++) { var px = (X - sw / 2 + i) | 0, py = (a.Y - 1 + y) | 0; shade(px, py); } }
-    blit(t, fr, X, Y, w, h, o.flip, f);
+    var ec = EDGE[k], ew = h * (k === "hole" ? 2.2 : 1) > 24 ? 2 : 1; if (ec) { f = 0; if (k === "charm" && !CALM && (G.clock * 7 | 0) % 2) ec = "#FFF6C8"; edge(t, fr, X, Y, w, h, o.flip, 0xFF0E0A0A, ew + 1); edge(t, fr, X, Y, w, h, o.flip, col(ec), ew); }
+    blit(t, fr, X, Y, w, h, o.flip, f); if (k === "charm") twinkle(X, Y - h / 2, w * .5 + 5, h * .5 + 5, 5);
     if (k === "board" && h > 30) { labels.push(["BILLING", X, Y - h * .80, h > 90 ? 2 : 1]); labels.push(["↑", X, Y - h * .64, h > 90 ? 2 : 1]); }
     if (k === "mile" && h > 22) labels.push([String(o.t), X, Y - h * .55, h > 40 ? 2 : 1]);
   }
@@ -812,14 +839,16 @@ window.HTH.startGame = function () {
   function person(map, who, x, y, put) { var c = HEAD[who], C = { h: c[0], r: c[1], c: c[2], s: c[3], b: "#39405A", k: INK, w: "#FFF8E6" }; for (var j = 0; j < map.length; j++) for (var i = 0; i < 9; i++) { var q = map[j][i]; if (q !== ".") put(x + i, y + j, C[q]); } }
   function dot(x, y, c) { if (x >= 0 && x < W && y >= 0 && y < H) u32[(y | 0) * W + (x | 0)] = col(c); }
   function shade(x, y) { if (x < 0 || x >= W || y < 0 || y >= H) return; var o = (y | 0) * W + (x | 0), c = u32[o]; u32[o] = (0xff000000 | (c >> 16 & 255) * .55 << 16 | (c >> 8 & 255) * .55 << 8 | (c & 255) * .55) >>> 0; }
+  function heads(X, y, f, z) {                                         // the pilots, seen through the back window
+    var t = T["car-alto"], ox = [-38, -48, -60][f], put = [[30, 33], [25, 38], [43, 38], [61, 38]]; G.crew.forEach(function (who, n) { var q = put[n]; if (!q || !who) return; var b = (G.say || G.mad) && ((G.clock * 8 + n) | 0) % 2 ? 1 : 0; person(BACK, who, 0, 0, function (a, yy, c) { if (q[1] - b + yy >= 47) return; var x0 = X + (ox + q[0] + a) * z, y0 = y + (q[1] - b + yy - t.h) * z; dot(x0, y0, c); if (z > 1) { dot(x0 + 1, y0, c); dot(x0, y0 + 1, c); } }); });
+  }
   function taxi(X, Y, scale) {
     var t = T["car-alto"], lean = (LANES[G.lane] - G.x) * 3 + (G.now || 0) * .3, f = lean < -.28 ? 0 : lean > .28 ? 2 : 1, B = G.bend, y = Y - Math.round((G.hop || 0) * LIFT) + (G.land > 0 ? 2 : 0) - (G.st === "play" && !CALM && (G.clock * 9 | 0) % 2 ? 1 : 0);
     if (B && (B.on || B.fin)) { f = B.t > 0 ? 2 : 0; X -= Math.round(B.t * Math.max(0, Math.min(1, (B.a - B.av) * 3)) * 7); if (B.arc && !B.fin) for (var sk = 0; sk < 40; sk++) [-32, 30].forEach(function (o) { for (var q = 0; q < 4; q++) shade(X + o + q - Math.round(sk * sk * .012 + sk * .2) * B.t, Y - 2 + sk); }); }   // nose into the bend, tail out, two black lines behind
     if (G.st !== "fall") for (var j = 0; j < 7; j++) { var sw = Math.round((40 - (G.hop || 0) * 12)) + Math.min(j, 6 - j) * 2; for (var i = -sw; i < sw; i++) shade(X + i, Math.round(Y) - 6 + j); }
+    if (G.star > 0 && (G.star > 1.5 || CALM || (G.clock * 8 | 0) % 2)) { edge(t, f, X, y, t.fw, t.h, 0, col("#FFD21F"), 3); twinkle(X, y - t.h / 2, t.fw * .56, t.h * .6, 9); }
     blit(t, f, X, y, t.fw, t.h, 0, 0, G.safe > 0 && (G.clock * 8 | 0) % 2);
-    var dx = [10, 0, -12][f], ox = X - 48 + dx, oy = y - t.h, put = [[30, 33], [25, 38], [43, 38], [61, 38]], top = oy + 47;
-    G.crew.forEach(function (who, n) { var q = put[n]; if (!q || !who) return; var b = (G.say || G.furT > 0) && ((G.clock * 8 + n) | 0) % 2 ? 1 : 0; person(BACK, who, ox + q[0], oy + q[1] - b, function (a, yy, c) { if (yy < top) dot(a, yy, c); }); });
-    G.carTop = oy;
+    heads(X, y, f, 1); G.carTop = y - t.h;
   }
   function scene() {
     var cz = G.pos || 0, base = Math.min(N - 2, cz / SEG | 0), pct = (cz % SEG) / SEG, bs = segs[base]; G.now = bs.curve;
@@ -837,8 +866,7 @@ window.HTH.startGame = function () {
       for (var m = 0; m < sg.sp.length; m++) thing(sg.sp[m].k, a, sg.sp[m].x, sg.sp[m], f);
       if (sg.chai && !sg.chai.done) { var bob = Math.sin((G.clock || 0) * 6 + sg.i) * .05; thing("chai", a, LANES[sg.chai.lane], { high: sg.chai.high + .12 + bob }, 0); }
       var ht = sg.hit; if (ht && !ht.done) {
-        if (ht.k === "pilot") thing(ht.p, a, ht.lane ? 1.02 : -1.02, { ph: ht.ph, road: 1, flip: !ht.lane }, f);
-        else if (ht.k === "goats") { var o2 = (G.clock * 5 | 0) % 2; thing("goats", a, LANES[ht.lane] - .02, { road: 1 }, f); thing("goats", a, LANES[ht.lane + 1] + .04, { road: 1, flip: 1, high: o2 * .03 }, f); thing("shepherd", a, ht.lane ? 1.06 : -1.06, { flip: !ht.lane }, f); }
+        if (ht.k === "goats") { var o2 = (G.clock * 5 | 0) % 2; thing("goats", a, LANES[ht.lane] - .02, { road: 1 }, f); thing("goats", a, LANES[ht.lane + 1] + .04, { road: 1, flip: 1, high: o2 * .03 }, f); thing("shepherd", a, ht.lane ? 1.06 : -1.06, { flip: !ht.lane }, f); }
         else if (ht.all) [0, 1, 2].forEach(function (l) { thing("hole", a, LANES[l], { flip: l === 1 }, f); });
         else thing(ht.k, a, LANES[ht.lane], { flip: ht.flip, ph: ht.ph, road: ht.k !== "hole" && ht.k !== "charm", high: ht.k === "charm" ? .25 + Math.sin(G.clock * 5) * .05 : 0 }, f);
       }
@@ -848,40 +876,44 @@ window.HTH.startGame = function () {
 
   // ---------- the hairpin, painted as it is: every road pixel from the plan, the hill column by column ----------
   function bendScene(b) {
-    var cHI = 900 + 430 * b.lift, FX = DEPTH * W / 2, FY = DEPTH * H / 2, hor = CARY * H - FY * cHI / CARZ, hi = cHI + (CALM ? 0 : (G.hop || 0) * 210), P = Math.PI * BR, w = lane3(b.x, b.z), ph = Math.max(0, Math.min(Math.PI, w.al / BR)), a = b.av;
+    var cHI = 900 + 320 * b.lift, FX = DEPTH * W / 2, FY = DEPTH * H / 2, hor = CARY * H - FY * cHI / CARZ, hi = cHI + (CALM ? 0 : (G.hop || 0) * 210), P = Math.PI * BR, w = lane3(b.x, b.z), ph = Math.max(0, Math.min(Math.PI, w.al / BR)), a = b.av;
     var sa = Math.sin(a), ca = Math.cos(a), cx = b.x - .12 * w.inn * Math.cos(ph) - CARZ * sa, cz = b.z + .12 * w.inn * Math.sin(ph) - CARZ * ca, t = b.t, x, y, late_ = ph > 1.7; G.now = 0;
     if (b.sky != null) sky += t * (a - b.sky) * 84; b.sky = a; backdrop(Math.round(hor - H * HOR)); labels = [];
-    for (y = Math.max(0, Math.floor(hor) + 1); y < H; y++) {                  // the road and the ground inside the bend
-      var z = FY * hi / (y - hor), f = fogOf(z), o = y * W, k = z / FX; if (z > SEG * DRAW) continue; var X0 = cx + sa * z, Z0 = cz + ca * z;
-      for (x = 0; x < W; x++) {
-        var v = (x - W / 2) * k * t, X = X0 + ca * v, Z = Z0 - sa * v, inn, al;
-        if (Z <= 0) { if (X < BR) { if (late_) continue; inn = X; al = Z; } else { inn = 2 * BR - X; al = P - Z; } } else { var ex = BR - X, rr = Math.sqrt(ex * ex + Z * Z); inn = BR - rr; if (inn < -1830) continue; al = inn < 1800 ? Math.atan2(Z, ex) * BR : 0; }
-        if (inn < -1830) continue; var u = inn / ROADW, q = u < 0 ? -u : u, c, zi = (al + 1e5) / 46 | 0;
-        if (inn > 1800) { var g0 = (((X / 100 | 0) * 73856093 ^ (Z / 100 | 0) * 19349663) >>> 7) & 7; c = g0 < 3 ? P_.g1[f] : g0 < 5 ? P_.g2[f] : g0 < 7 ? P_.g4[f] : P_.g3[f]; }
-        else if (q > 1.13) c = u < 0 ? P_.lip[f] : P_.dirt2[f];
-        else if (q > 1) c = ((zi * 31 ^ (u * 30 | 0) * 17) & 3) ? P_.dirt[f] : P_.dirt2[f];
-        else if (q > .925 && q < .962) c = P_.line[f];
-        else if (((al + 1e5) / 620 | 0) % 2 === 0 && q > .298 && q < .326) c = P_.line[f];
-        else { var n = (zi * 73856093 ^ ((u * 34 + 60) | 0) * 19349663) >>> 0; n = n % 41; c = n < 2 ? P_.dark[f] : n < 4 ? P_.lite[f] : q > .5 && q < .72 ? P_.road2[f] : P_.road[f]; }
-        u32[o + x] = c;
-      }
-    }
     ZB = ZB_ && ZB_.length === W ? ZB_ : (ZB_ = new Float32Array(W)); ZT = ZT_ && ZT_.length === W ? ZT_ : (ZT_ = new Float32Array(W)); ZB.fill(1e9);
-    function wall(rad, inside) {                                   // the hill's rock face: a half circle with two straight sides
-      for (var x = 0; x < W; x++) {
-        var kx = (x - W / 2) / FX * t, dx = sa + ca * kx, dz = ca - sa * kx, best = 1e9, al = 0, px_ = cx - BR, A = dx * dx + dz * dz, B = px_ * dx + cz * dz, D = B * B - A * (px_ * px_ + cz * cz - rad * rad), m, Z;
-        if (D > 0) { D = Math.sqrt(D); m = inside ? (-B - D) / A : (-B + D) / A; Z = cz + dz * m; if (m > 60 && Z > 0) { best = m; al = Math.atan2(Z, -(px_ + dx * m)) * BR; } }
-        if (dx) { m = (-rad - px_) / dx; Z = cz + dz * m; if (m > 60 && m < best && Z <= 0) { best = m; al = Z; } m = (rad - px_) / dx; Z = cz + dz * m; if (m > 60 && m < best && Z <= 0) { best = m; al = P - Z; } }
-        if (best > SEG * DRAW) continue; var r = rise(al)[inside ? 0 : 1]; if (r <= 0) continue;
-        var f = fogOf(best), yb = hor + FY * hi / best, h1 = FY * ROCKH * r / best, z2 = best + 1500, yt = hor + FY * (hi - (ROCKH + TOPH) * r) / z2, y0 = Math.max(0, Math.round(yb - h1)), y1 = Math.min(H, Math.round(yb)), y, tu = ((al * .12 | 0) + 4096) & 255, tex = T.wall.d;
-        for (y = y0; y < y1; y++) { var c = tex[(Math.max(0, Math.min(255, 250 - (yb - y) / h1 * 246 * r | 0)) << 8) + tu]; u32[y * W + x] = f ? mix(c, f) : c; }
-        for (y = Math.max(0, Math.round(yt)); y < y0; y++) { var ga = al / 120 | 0, gb = (y - yt) * best / FY / 170 | 0, g1 = ((ga * 73856093 ^ gb * 19349663) >>> 7) & 7; u32[y * W + x] = (g1 < 3 ? P_.g1 : g1 < 5 ? P_.g2 : g1 < 7 ? P_.g4 : P_.g3)[f]; }
-        if (inside) { ZB[x] = best + 200; ZT[x] = yt; }
+    var hc = up(w.al), tex = T.wall.d, z0 = FY * hi / (H - hor) * .82, eL = up(0) + hillIn(0), eR = up(P) + hillIn(P), mid = (eL + eR) / 2, RI = BR - 1830;
+    for (x = 0; x < W; x++) {                                               // each column walks out over the land: road, bank, hill or drop, nearest first
+      var kx = (x - W / 2) / FX * t, dx = sa + ca * kx, dz = ca - sa * kx, z = z0, low = H, open = 1, was = 0;
+      while (z < 26000 && low > 0) {
+        var X = cx + dx * z, Z = cz + dz * z, inn, al, h, kind = 1, base = 0, c, y0, y1, f;
+        if (Z <= 0) { if (X < BR) { inn = X; al = Z; } else { inn = 2 * BR - X; al = P - Z; } } else { var ex = BR - X, rr = Math.sqrt(ex * ex + Z * Z); inn = BR - rr; al = Math.atan2(Z, ex) * BR; }
+        h = base = up(al);
+        if (inn > 1830) { kind = 2; if (Z <= 0) { var l = up(Z) + hillIn(Z), rgt = up(P - Z) + hillIn(P - Z); h = l + (rgt - l) * (X - 1830) / (2 * RI); } else h = mid + (h + hillIn(al) - mid) * (BR - inn) / RI; }
+        else if (inn < -1830) { var ho = hillOut(al); if (ho > 0) { kind = 3; h += ho * (1 + Math.min(2600, -inn - 1830) / 2900); } else if (inn > -2120) { kind = 4; h += (inn + 1830) * 1.5; } else kind = 0; }
+        var dz_ = Math.max(1.4, Math.min(z < 9000 ? 110 : 260, z * z / (FY * Math.max(320, hi - h + hc)) * .95));
+        if (!kind) { open = 0; was = 0; z += dz_; continue; }
+        f = fogOf(z); y0 = Math.max(0, Math.ceil(hor + FY * (hi - h + hc) / z)); y1 = low;
+        if (!open) { y1 = Math.min(low, Math.ceil(hor + FY * (hi - h + hc + 520) / z)); var tv = (al * .12 | 0) + 4096 & 255; for (y = y0; y < y1; y++) { c = tex[(Math.min(255, (y - y0) * z / FY * .3) << 8) + tv]; c = mix(c, Math.min(5, f + 0)); u32[y * W + x] = c; } }      // the wall that holds up the road, seen from below
+        else if (y0 < y1) {
+          if ((kind === 2 || kind === 3) && was !== kind && h - base > 150) {     // the cut rock beside the road
+            var yb = hor + FY * (hi - base + hc) / z, hh = Math.max(1, yb - y0), full = Math.min(1, (h - base) / ROCKH), tu = (al * .12 | 0) + 4096 & 255;
+            for (y = y0; y < y1; y++) { c = tex[(Math.max(0, Math.min(255, 250 - (yb - y) / hh * 246 * full | 0)) << 8) + tu]; u32[y * W + x] = f ? mix(c, f) : c; }
+            if (kind === 2) { ZB[x] = z + 200; ZT[x] = y0; }
+          } else {
+            if (kind === 1) {
+              var u = inn / ROADW, q = u < 0 ? -u : u, zi = (al + 1e5) / 46 | 0;
+              if (q > 1.13) c = u < 0 ? P_.lip[f] : P_.dirt2[f]; else if (q > 1) c = ((zi * 31 ^ (u * 30 | 0) * 17) & 3) ? P_.dirt[f] : P_.dirt2[f]; else if (q > .925 && q < .962) c = P_.line[f]; else if (((al + 1e5) / 620 | 0) % 2 === 0 && q > .298 && q < .326) c = P_.line[f];
+              else { var n = (zi * 73856093 ^ ((u * 34 + 60) | 0) * 19349663) >>> 0; n = n % 41; c = n < 2 ? P_.dark[f] : n < 4 ? P_.lite[f] : q > .5 && q < .72 ? P_.road2[f] : P_.road[f]; }
+            } else if (kind === 4) c = P_.lip[f];
+            else { var g0 = ((((X + 5e4) / 110 | 0) * 73856093 ^ ((Z + 5e4) / 110 | 0) * 19349663) >>> 7) & 7; c = g0 < 3 ? P_.g1[f] : g0 < 5 ? P_.g2[f] : g0 < 7 ? P_.g4[f] : P_.g3[f]; }
+            for (y = y0; y < y1; y++) u32[y * W + x] = c;
+            if (kind === 2 && ZB[x] < 1e9 && y0 < ZT[x]) ZT[x] = y0;
+          }
+        }
+        if (y0 < low) low = y0; open = 1; was = kind; z += dz_;
       }
     }
-    wall(BR + 1725, 0); wall(BR - 1725, 1);
     b.sp.map(function (q) { var X = q.x - cx, Z = q.z - cz; return { q: q, z: X * sa + Z * ca, x: (X * ca - Z * sa) * t }; }).filter(function (p) { return p.z > 300 && p.z < 26000 && !p.q.done && !(late_ && p.q.z < 0 && p.q.x < BR); }).sort(function (p, q) { return q.z - p.z; }).forEach(function (p) {
-      var s = DEPTH / p.z; curZ = p.q.rise ? p.z - 900 : p.z; thing(p.q.k, { s: s, X: W / 2 + s * p.x * W / 2, Y: hor + FY * hi / p.z, w: 0 }, 0, p.q, fogOf(p.z));
+      var s = DEPTH / p.z; curZ = p.q.rise ? p.z - 900 : p.z; thing(p.q.k, { s: s, X: W / 2 + s * p.x * W / 2, Y: hor + FY * (hi - p.q.h + hc) / p.z, w: 0 }, 0, p.q, fogOf(p.z));
     });
     ZB = null;
   }
@@ -905,13 +937,14 @@ window.HTH.startGame = function () {
   function icon(n, x, y, w) { var t = T[n]; if (t) { g.imageSmoothingEnabled = false; g.drawImage(t.img, 0, 0, t.fw, t.h, x, y, w, Math.round(w * t.h / t.fw)); } }
   function frect(x, y, w, h, c) { g.fillStyle = c; g.fillRect(x, y, w, h); }
   function hud() {
-    g.fillStyle = "#000"; g.fillRect(0, 0, W, 20); var fur = G.furT > 0, v = fur ? G.furT / 5 : G.fur, bl = fur && (G.clock * 6 | 0) % 2, c = bl ? RED : AMBER;
-    text(fur ? "FURIOUS!" : "FURIOUS", 5, 7, 1, c); frect(58, 7, 72, 7, "#3A4566"); frect(59, 8, 70, 5, "#06080E"); frect(59, 8, Math.round(70 * v), 5, c);
+    g.fillStyle = "#000"; g.fillRect(0, 0, W, 20); var v = G.mad ? 1 : G.fur, bl = (G.mad || v > .8) && !CALM && (G.clock * 6 | 0) % 2, c = G.sip > 0 ? "#FFF8E6" : v > .7 ? bl ? AMBER : "#FF2A1C" : v > .4 ? AMBER : MINT;
+    text(G.mad ? "FURIOUS!" : "FURIOUS", 5, 7, 1, v > .7 ? c : AMBER); if (G.mad) v = Math.max(0, (G.fur - CALMED) / (1 - CALMED)); frect(58, 7, 72, 7, "#3A4566"); frect(59, 8, 70, 5, "#06080E"); frect(59, 8, Math.round(70 * v), 5, c);      // his temper: it fills by itself, chai empties it
     var ps = plane(), pr = Math.min(1, ps / (N - 60)); frect(0, 19, W, 1, "#3A4566"); frect(0, 19, Math.round(W * pr), 1, AMBER);
     plate(4, 24, 76, 35); text(toGo(ps).toFixed(1), 8, 28, 2, CREAM); text("KM", 8 + textW(toGo(ps).toFixed(1), 2) + 5, 35, 1, AMBER); plate(4, 61, 46, 12); text(height(ps) + " M", 8, 64, 1, MINT);
-    for (var i = 0; i < SEATS; i++) { var x = 10 + i * 17; if (G.crew[i]) person(G.furT > 0 || (G.say && G.clock < G.say.until && SHOUT.close.indexOf(G.say.t) >= 0) ? SCARE : FACE, G.crew[i], x - 2, 47, function (a, b, cc) { frect(a, b, 1, 1, cc); }); else { g.fillStyle = "#6C7690"; for (var d = 0; d < 8; d += 2) { g.fillRect(x - 1 + d, 46, 1, 1); g.fillRect(x - 1 + d, 55, 1, 1); g.fillRect(x - 1, 46 + d, 1, 1); g.fillRect(x + 7, 47 + d, 1, 1); } } }
-    var sc = String(Math.floor(G.score)), w = Math.max(50, textW(sc, 2) + 8); plate(W - 4 - w, 24, w, 35); text(sc, W - 7 - textW(sc, 2), 28, 2, CREAM); icon("chai", W - w, 45, 8); text(G.chai, W - w + 11, 48, 1, CREAM); if (G.mult > 1) text("X" + G.mult, W - 20, 48, 1, MINT);
-    for (var n = 0; n < G.charm; n++) icon("charm", W - 20 - n * 16, 63, 13);
+    for (var i = 0; i < SEATS; i++) { var x = 10 + i * 17; if (G.crew[i]) person(G.mad || (G.say && G.clock < G.say.until && SHOUT.close.indexOf(G.say.t) >= 0) ? SCARE : FACE, G.crew[i], x - 2, 47, function (a, b, cc) { frect(a, b, 1, 1, cc); }); else { g.fillStyle = "#6C7690"; for (var d = 0; d < 8; d += 2) { g.fillRect(x - 1 + d, 46, 1, 1); g.fillRect(x - 1 + d, 55, 1, 1); g.fillRect(x - 1, 46 + d, 1, 1); g.fillRect(x + 7, 47 + d, 1, 1); } } }
+    var sc = String(Math.floor(G.score)), w = Math.max(50, textW(sc, 2) + 8); plate(W - 4 - w, 24, w, 35); text(sc, W - 7 - textW(sc, 2), 28, 2, CREAM); icon("chai", W - w, 45, 8); text(G.spare, W - w + 11, 48, 1, CREAM);
+    plate(W - 4 - 36, 61, 36, 21, G.charm ? "#FFD21F" : 0); g.globalAlpha = G.charm ? 1 : .4; icon("charm", W - 38, 63, 13); g.globalAlpha = 1; text("X" + G.charm, W - 21, 68, 1, G.charm ? CREAM : "#A9B3C7");      // nimbu-mirchi: how many ways back from the edge
+    if (G.star > 0) { frect(W - 40, 84, 36, 4, "#3A4566"); frect(W - 40, 84, Math.round(36 * G.star / STAR), 4, "#FFD21F"); }
     if (G.st === "play" && G.win) {                                  // a village track beside the road: hands off
       var c0 = G.win.c, y = Math.round(H * .215), px = W / 2 - 66, left = Math.max(0, (c0.i - ps - 10) / (WIN - 10)), pk = G.win.pick; plate(px, y, 132, 72, pk ? RED : AMBER);
       textC("WAY TO BILLING?", W / 2, y + 5, 1, CREAM); sign(W / 2 - 15, y + 14, 0); textC(pk ? "NOT THERE, BHAIYA!" : "STRAIGHT. HANDS OFF.", W / 2, y + 50, 1, pk ? RED : MINT); frect(px + 6, y + 63, 120, 4, "#3A4566"); frect(px + 6, y + 63, Math.round(120 * left), 4, AMBER);
@@ -932,7 +965,7 @@ window.HTH.startGame = function () {
     }
     labels.forEach(function (l) { var w = textW(l[0], l[3]); g.fillStyle = INK; text(l[0], l[1] - w / 2, l[2], l[3], INK, 0); });
     if (G.say && G.clock < G.say.until && G.st !== "won") { var t = G.say.t, bw = textW(t, 1) + 10, bx = Math.max(4, Math.min(W - bw - 4, carX() - bw / 2 - 10)), by = Math.round((G.carTop || H * .6) - 17 + (G.clock * 6 | 0) % 2); frect(bx - 1, by - 1, bw + 2, 17, INK); frect(bx, by, bw, 15, "#FFF8E6"); frect(bx + 14, by + 15, 5, 2, "#FFF8E6"); frect(bx + 14, by + 17, 2, 2, "#FFF8E6"); text(t, bx + 5, by + 4, 1, "#B3261C", 0); }
-    if (G.furT > 0 && !CALM) { g.fillStyle = "rgba(255,248,230,.75)"; for (var r = 0; r < 12; r++) { var yy = (r * 37 + (G.clock * 260 | 0)) % (H - 60) + 40, side = r % 2; g.fillRect(side ? W - 6 - r : 0, yy, 6 + r, 1); } }
+    if (G.mad && !CALM) { g.fillStyle = "rgba(255,248,230,.75)"; for (var r = 0; r < 12; r++) { var yy = (r * 37 + (G.clock * 260 | 0)) % (H - 60) + 40, side = r % 2; g.fillRect(side ? W - 6 - r : 0, yy, 6 + r, 1); } }
   }
   var BEND = ["...kkkk....", "..kkkkkk...", ".kkk..kkk..", ".kk....kk..", ".kk....kk..", "kkkk...kk..", "kkkkk..kk..", ".kkk...kk..", "..k....kk..", ".......kk..", ".......kk.."], AHEAD = [".....k.....", "....kkk....", "...kkkkk...", "..kkkkkkk..", "....kkk....", "....kkk....", "....kkkkkk.", "....kkkkkk.", "....kkk....", "....kkk....", "....kkk...."];
   var WAY = ["....k....", "...kk....", "..kkk....", ".kkkkkkkk", "kkkkkkkkk", ".kkkkkkkk", "..kkk....", "...kk....", "....k...."];
@@ -948,7 +981,11 @@ window.HTH.startGame = function () {
     var sc = Math.max(W / t.w, (y1 - y0) / t.h) * m[2], w = t.w * sc, h = t.h * sc, x = Math.min(0, Math.max(W - w, W / 2 - m[0] * w)), y = Math.min(y0, Math.max(y1 - h, (y0 + y1) / 2 - m[1] * h)); still(t, sc, x, y, 0); return { x: x, y: y, sc: sc, X: function (a) { return Math.round(x + a * sc); }, Y: function (b) { return Math.round(y + b * sc); } };
   }
   function bars(y0, y1) { for (var yy = 0; yy < H; yy++) if (yy < y0 || yy >= y1) u32.fill(0xFF080606, yy * W, yy * W + W); }
+  function party(y0, y1, t) {                                           // marigold petals and prayer-flag colours, falling
+    if (CALM) return; var C = [0xFF2882F0, 0xFF3CA0FF, 0xFFE8F4F8, 0xFF3A34C4, 0xFF4E9A3E, 0xFFC08A2E, 0xFF30C8F0]; for (var i = 0; i < 90; i++) { var a = (t * (26 + i % 6 * 7) + i * 53) % (y1 - y0), x = Math.round((i * 71 % W) + Math.sin(t * 2 + i) * 7), y = Math.round(y0 + a), c = C[i % 7], w = (t * 5 + i | 0) % 3; px(x, y, c); px(x + 1, y, c); if (w) { px(x, y + 1, c); px(x + 1, y + 1, c); } if (w > 1) px(x + 2, y + 1, c); }
+  }
   function px(x, y, c) { if (x >= 0 && y >= 0 && x < W && y < H) u32[y * W + x] = c; }
+  function twinkle(X, Y, rx, ry, n) { for (var i = 0; i < n; i++) { var a = (CALM ? 0 : G.clock * 2.6) + i * 6.283 / n, q = CALM ? 1 : (G.clock * 5 + i * 1.7) % 3; star(Math.round(X + Math.cos(a) * rx), Math.round(Y + Math.sin(a) * ry), q, col(i % 2 ? "#FFD21F" : "#FFF8E6")); } }
   function star(x, y, r, c) { r = Math.round(r); for (var i = -r; i <= r; i++) { var a = Math.abs(i), n = a < r * .35 ? 1 : 0; for (var j = -n; j <= n; j++) { px(x + i, y + j, c); px(x + j, y + i, c); } } }
   function glow(x, y, r, c, f) { for (var j = -r; j <= r; j++) for (var i = -r; i <= r; i++) { var d = Math.sqrt(i * i + j * j) / r; if (d < 1 && MELT[((y + j) & 3) * 4 + ((x + i) & 3)] / 16 > d + 1 - f) px(x + i, y + j, c); } }
   function between(a, b, u) { return a.map(function (v, i) { return v + (b[i] - v) * u; }); }
@@ -963,7 +1000,7 @@ window.HTH.startGame = function () {
     if (n === "skid" || n === "leap") {                               // the tail slides out, tyres smoking, then nothing under the wheels
       view(); var c = T["car-alto"], z = n === "leap" ? 1 - u * .62 : 1, y = H * CARY - (n === "leap" ? H * .36 * u + Math.sin(u * Math.PI) * 26 : 0), X = n === "skid" ? carX() + d * u * u * 30 : (carX() + d * 30) * (1 - u) + (W / 2 + d * 20) * u;      // over the far edge, on the outside
       if (n === "skid") for (k = 0; k < 46; k++) [-32, 30].forEach(function (o) { for (var q = 0; q < 4; q++) shade(Math.round(X + o + q - d * k * u * .8), Math.round(y) - 2 + k); });
-      if (n === "skid") taxi(X, y); else blit(c, d > 0 ? 0 : 2, X, y, c.fw * z, c.h * z); G.carTop = y - c.h * z; return;
+      if (n === "skid") taxi(X, y); else { blit(c, d > 0 ? 0 : 2, X, y, c.fw * z, c.h * z); heads(X, y, d > 0 ? 0 : 2, z); } G.carTop = y - c.h * z; return;
     }
     G.film = 1;
     if (n === "fly") {                                                // up and away past the ridge
@@ -983,6 +1020,13 @@ window.HTH.startGame = function () {
       if (u >= .55) { var fl = function (a) { return B.X(d > 0 ? 179 - a : a); }; for (i = 0; i < 26; i++) { var a = Math.random(); px(fl(142 + a * 30), B.Y(158 + (Math.random() - .5) * 5 * (1 - a) + a * 2), a < .35 ? 0xFFFFF4E0 : a < .7 ? 0xFF46B4FF : 0xFF3264F0); } if (u < .62) glow(fl(142), B.Y(158), 34, WHITE, 1 - (u - .55) * 9); }
     }
     bars(y0, y1);
+  }
+  function savePic() {
+    var t = G.saveT, c = T["car-alto"], d = G.fallD, u, X, y, z, m = T.charm, f, k; view(); G.film = 0;
+    if (!G.away) { u = Math.min(1, t / .75); var e = u * u; z = .7 + e * .25; X = (carX() + d * 30) * .4 + (W / 2 + d * 20) * .6; y = H * .67 - e * H * .85 + Math.sin(u * 9) * 3; f = 1; }      // caught in mid air, then straight up
+    else { u = Math.min(1, (t - .75) / 1.2); var o = 1 - Math.pow(1 - u, 3); z = 1.25 - .25 * o; X = W / 2 + Math.sin(u * 7) * 16 * (1 - u); y = -20 + (H * CARY + 20) * o; f = [0, 1, 2, 1][(t * 7 | 0) % 4]; for (var j = 0; j < 7; j++) { var sw = Math.round(14 + 26 * o) + Math.min(j, 6 - j) * 2; for (var i = -sw; i < sw; i++) if ((i + j) % 2 === 0 || o > .9) shade(W / 2 + i, Math.round(H * CARY) - 6 + j); } }
+    for (k = 0; k < 9; k++) { var a = t * 5 + k * .7; star(Math.round(X + Math.cos(a) * 62 * z), Math.round(y - c.h * z * .5 + Math.sin(a) * 26 * z), 2 + k % 3, col(k % 2 ? AMBER : "#FFF8E6")); }
+    blit(c, f, X, y, c.fw * z, c.h * z); heads(X, y, f, z); if (m && t < 1.5) blit(m, 0, X + Math.sin(t * 9) * 5, y - c.h * z - 6, m.fw * .16 * (m.fw > 120 ? 1 : 4), m.h * .16 * (m.fw > 120 ? 1 : 4)); G.carTop = y - c.h * z;
   }
   function fallWords() {
     var n = G.fallL[G.fallK][0], t = G.fallT, y1 = H - 84; if (!G.film) return;
@@ -1028,6 +1072,7 @@ window.HTH.startGame = function () {
     if (B && c.who && !CALM) [[36, 172], [72, 217], [108, 178], [146, 191]].forEach(function (p, j) { for (var q = 0; q < 3; q++) { var r = G.t * 3 + q * 2.1 + j; star(B.X(p[0]) + Math.round(Math.cos(r) * 15), B.Y(p[1]) - 10 + Math.round(Math.sin(r) * 4), 1.6 + q % 2, col(AMBER)); } });
     if (c.petals && !CALM) for (i = 0; i < 16; i++) { a = (G.t * (22 + i % 5 * 5) + i * 47) % (y1 - y0); var fx = Math.round((i * 59 % W) + Math.sin(G.t * 2 + i) * 6); px(fx, y0 + (a | 0), 0xFF2882F0); px(fx + 1, y0 + (a | 0), 0xFF3CA0FF); px(fx, y0 + (a | 0) + 1, 0xFF1E64DC); }
     if (B && c.spark) { a = (G.t - c.spark) / .6; if (a > 0 && a < 1) star(B.X(101), B.Y(84), Math.sin(a * Math.PI) * 18, 0xFFFFFFFF); }
+    if (c.wx && G.asked) party(y0, y1, G.t);
     bars(y0, y1); g.setTransform(1, 0, 0, 1, 0, 0); g.putImageData(img, 0, 0);
     if (B && c.who) c.who.forEach(function (p, j) { if (G.t > .4 + j * .75) textC(p[0], B.X(p[1]), B.Y(p[2]) - 14, 1, j === 3 ? MINT : CREAM); });
     if (c.big) c.big.forEach(function (b, q) { if (G.t > q * .7) textC(b, W / 2, (c.black ? H * .36 : y1 + 10) + q * 28, 3, q ? AMBER : CREAM); });
@@ -1037,13 +1082,14 @@ window.HTH.startGame = function () {
     if (G.st === "load") return; if (!u32) return;
     if (G.st === "film") { filmPic(); return; }
     if (G.st === "title") { titlePic(); return; }
-    if (G.st === "fall") fallPic(); else if (G.st === "over" && G.fell) fallPic(); else { view(); if (G.st !== "menu") taxi(carX(), Math.round(H * CARY)); }
+    if (G.st === "fall") fallPic(); else if (G.st === "save") savePic(); else if (G.st === "over" && G.fell) fallPic(); else { view(); if (G.st !== "menu") taxi(carX(), Math.round(H * CARY)); }
     if (G.st === "intro" && G.fresh && G.t < 1.25) {                             // the intro's last picture melts into the game
       var t = T.start, u = CALM ? (G.t < .6 ? 0 : 1) : Math.max(0, Math.min(1, (G.t - .35) / .8)), q = Math.round(u * 12) / 12, z = 1 - q * .33, B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], sc = Math.max(W / 180, H / 320) * z, w = 180 * sc, hh = 320 * sc, x0 = W / 2 - w / 2, y0 = H * CARY - 275 * sc * (1 - q) - 275 * sc * q + (H - H * CARY - (320 - 275) * sc) * (1 - q) ;
       still(t, sc, x0, y0, q, B);
     }
     parts.forEach(function (p) { if (p.k === "dust") { var r = Math.round(p.r), c = col(p.c || "#CDB892"); for (var yy = -r; yy <= r; yy++) for (var xx = -r; xx <= r; xx++) if (xx * xx + yy * yy <= r * r && (xx + yy + (p.x | 0)) % 2 === 0) { var X = p.x + xx | 0, Y = p.y + yy | 0; if (X >= 0 && X < W && Y >= 0 && Y < H) u32[Y * W + X] = c; } } else if (p.k === "walk") { var M = FACE.slice(0, 8).concat(WALK, LEGS[(p.a * 7 | 0) % 2]); person(M, p.who, 0, 0, function (a, b, c) { for (var m = 0; m < 4; m++) dot((p.x | 0) + a * 2 + m % 2, (p.y | 0) + b * 2 + (m >> 1), c); }); } else if (p.k === "in") { var a = p.a / .35, tt = T[p.who]; blit(tt, 2, carX() + p.side * 46 * a, H * CARY - 52 - 26 * Math.sin(a * 3.14), tt.fw * (.35 + a * .5), tt.h * (.35 + a * .5)); } });
     if (G.st === "won") { var ng = G.crew.length; for (var i = 0; i < ng; i++) { var a = G.endT - .3 - i * .45; if (a < 0) continue; if (!G["f" + i]) { G["f" + i] = 1; G.crew[ng - 1 - i] = null; } var s = T[["g-red", "g-blue", "g-yellow"][i % 3]], sc2 = Math.max(.8, 2.4 - a * .5); blit(s, 0, W / 2 + Math.sin(a * 1.1 + i) * 46 + (i - ng / 2) * 16, H * .74 - a * 70, s.w * sc2, s.h * sc2); } }
+    if (G.st === "won") party(20, H, G.endT);
     g.setTransform(1, 0, 0, 1, 0, 0); g.putImageData(img, 0, 0);
     if (G.shake > 0) { var m = Math.ceil(G.shake * 8); g.drawImage(cv, (Math.random() * m * 2 - m) | 0, (Math.random() * m * 2 - m) | 0); }
     if (G.flash > 0) { g.fillStyle = "rgba(255,248,230,.35)"; g.fillRect(0, 0, W, H); }
@@ -1057,6 +1103,11 @@ window.HTH.startGame = function () {
   function line(s, k, c) { var d = document.createElement("div"); d.className = "ln"; d.setAttribute("role", "text"); words(d, s, k, c); return d; }
   function hide() { $("g-card").hidden = true; var b = $("g-skip"); if (b) b.hidden = true; }
   function row(a, b, c) { var d = document.createElement("div"); d.className = "rw"; d.appendChild(line(a, 1, "#A9B3C7")); d.appendChild(line(b, 1, c || CREAM)); return d; }
+  function rule(k, L, ec) {                                               // a small picture and what it means
+    var d = document.createElement("div"), r = document.createElement("canvas"), keep = g, t = T[k], x = document.createElement("div"), z; d.className = "hth-rule"; r.width = 20; r.height = 20; r.style.width = r.style.height = 20 * K / DPR + "px"; r.setAttribute("aria-hidden", "true"); g = r.getContext("2d");
+    if (k === "face") person(FACE, "cap", 1, 1, function (a, b, c) { frect(a * 2 - 1, b * 2 - 1, 2, 2, c); }); else if (t) { z = Math.min(20 / t.fw, 20 / t.h); g.imageSmoothingEnabled = false; g.drawImage(t.img, 0, 0, t.fw, t.h, Math.round(10 - t.fw * z / 2), Math.round(10 - t.h * z / 2), Math.round(t.fw * z), Math.round(t.h * z)); }
+    if (ec && k !== "face") r.style.outline = "2px solid " + ec; g = keep; L.forEach(function (l) { x.appendChild(line(l, 1, CREAM)); }); d.appendChild(r); d.appendChild(x); return d;
+  }
   // the game's own link (/g): its picture and words are the game's, not Ride Up's
   function share(me, won, R) {
     var t = (won ? "🏁 Up to Billing in Chintu Bhai's taxi: " : "🚕 " + R.high + " m up the Billing road: ") + Math.floor(R.score).toLocaleString("en-IN") + " points. Beat me?"; if (EMB) t += "\n" + location.origin + "/g";
@@ -1066,23 +1117,29 @@ window.HTH.startGame = function () {
   function card(kind) {
     var c = $("g-card"); c.textContent = ""; c.hidden = false; c.className = kind === "won" && G.st === "film" ? "card end" : "card"; var R = G.run && G.run.st ? G.run : G;
     if (kind === "start") {
-      c.appendChild(line("HIGHWAY", 3, AMBER)); c.appendChild(line("TO HEAVEN", 3, AMBER)); c.appendChild(line("15.6 KM. 13 HAIRPINS.", 1, CREAM)); c.appendChild(line("GET 4 PILOTS UP TO 2,400 M.", 1, CREAM));
+      c.appendChild(line("HIGHWAY", 3, AMBER)); c.appendChild(line("TO HEAVEN", 3, AMBER)); c.appendChild(line("15.6 KM. 13 HAIRPINS.", 1, CREAM)); c.appendChild(line("GET AT LEAST 1 PILOT UP.", 1, CREAM));
       var m = document.createElement("div"); m.className = "two"; m.setAttribute("role", "group"); m.setAttribute("aria-label", "Speed"); c.appendChild(line("SPEED", 1, AMBER));
-      [["easy", "EASY"], ["full", "FAST"]].forEach(function (q) { var b = btn(q[1], mode === q[0] ? "on" : "", function () { mode = q[0]; store("hth_px_mode", mode); card("start"); }); b.setAttribute("aria-pressed", mode === q[0]); m.appendChild(b); }); c.appendChild(m); c.appendChild(line(mode === "easy" ? "SLOWER. ONE BUMP IS FREE." : "FULL CHINTU BHAI SPEED.", 1, CREAM));
+      [["easy", "EASY"], ["full", "FAST"]].forEach(function (q) { var b = btn(q[1], mode === q[0] ? "on" : "", function () { mode = q[0]; store("hth_px_mode", mode); card("start"); }); b.setAttribute("aria-pressed", mode === q[0]); m.appendChild(b); }); c.appendChild(m); c.appendChild(line(mode === "easy" ? "SLOWER. 2 NIMBU-MIRCHI." : "FULL CHINTU BHAI SPEED.", 1, CREAM));
       c.appendChild(btn("START", "main", function () { start(0); })); if (high) c.appendChild(line("YOUR HIGHEST: " + high + " M", 1, MINT));
       c.appendChild(line("SWIPE LEFT, RIGHT, UP TO HOP.", 1, "#A9B3C7")); c.appendChild(line("HAIRPINS: PRESS AND HOLD.", 1, "#A9B3C7"));
-      if (EMB) c.appendChild(btn("WATCH THE INTRO", "", EMB.intro));
+      var wi = document.createElement("div"); wi.className = "two"; wi.appendChild(btn("HOW TO PLAY", "", function () { card("rules"); })); if (EMB) wi.appendChild(btn("THE INTRO", "", EMB.intro)); c.appendChild(wi);
+    } else if (kind === "ask") {                                       // over the edge, everything stands still
+      c.className = "card low"; c.appendChild(line("DIVINE", 2, AMBER)); c.appendChild(line("INTERVENTION?", 2, AMBER)); c.appendChild(line("USE 1 NIMBU-MIRCHI TO GET", 1, CREAM)); c.appendChild(line("BACK ON THE ROAD?", 1, CREAM)); c.appendChild(line("YOU HAVE " + G.charm, 1, MINT)); var yn = document.createElement("div"); yn.className = "two"; yn.appendChild(btn("YES", "main", function () { answer(true); })); yn.appendChild(btn("NO", "", function () { answer(false); })); c.appendChild(yn);
+    } else if (kind === "rules") {
+      c.classList.add("rules"); c.appendChild(line("HOW TO PLAY", 2, AMBER));
+      [["face", CREAM, "4 PILOTS, 4 CHANCES: GET AT", "LEAST 1 UP TO BILLING."], ["cow", "#FF2A1C", "RED EDGE: A HIT COSTS 1", "PILOT. DODGE IT, OR SWIPE", "UP AT THE YELLOW LINE."], ["chai", "#4DFF8C", "GREEN EDGE: CHAI KEEPS HIM", "CALM. WITHOUT IT HE GETS", "FURIOUS AND DRIVES CRAZY."], ["charm", "#FFD21F", "GOLD EDGE: NOTHING HURTS", "FOR 6 S. ALSO BRINGS YOU", "BACK FROM THE EDGE ONCE."], ["chev", 0, "HAIRPIN: HOLD ITS SIDE.", "SIDE TRACK: HANDS OFF."], ["mile", 0, "POINTS: 100 PER PILOT PER", "KM, 10 PER SPARE CHAI."]].forEach(function (q) { c.appendChild(rule(q[0], q.slice(2), q[1])); });
+      c.appendChild(btn("START", "main", function () { start(0); })); c.appendChild(btn("BACK", "", function () { card("start"); }));
     } else if (kind === "pause") {
       c.appendChild(line("PAUSED", 3, AMBER)); c.appendChild(btn("KEEP DRIVING", "main", go)); if (EMB) c.appendChild(btn("BACK TO RIDE UP", "", EMB.close));
     } else if (kind === "won") {                                       // the score, then: post it, play again, or a look at the sky
-      var p = document.createElement("div"), q = document.createElement("div"), tw = document.createElement("div"), n = R.crew.length || R.up; p.className = "hth-sc"; q.className = "hth-sc hth-go"; tw.className = "two";
-      p.appendChild(line("BILLING!", 3, MINT)); p.appendChild(line(n + (n === 1 ? " PILOT FLIES" : " PILOTS FLY") + " TODAY", 1, CREAM)); p.appendChild(line(String(Math.floor(R.score)), 4, AMBER)); p.appendChild(line(R.drifts + " OF " + R.bends + " HAIRPINS. " + R.hops + (R.hops === 1 ? " HOP." : " HOPS."), 1, "#A9B3C7"));
-      if (R.newBest || R.clean) p.appendChild(line(R.clean ? "NOBODY LOST. SHABASH, BHAIYA!" : "YOUR BEST SCORE!", 1, MINT));
-      q.appendChild(btn("POST MY SCORE", "main", function () { share(this, true, R); })); tw.appendChild(btn("PLAY AGAIN", "", function () { start(0); })); if (G.at && EMB && EMB.weather) tw.appendChild(btn("THE WEATHER", "", toWeather)); q.appendChild(tw); c.appendChild(p); c.appendChild(q);
+      var p = document.createElement("div"), q = document.createElement("div"), tw = document.createElement("div"), sum = 0, all = Math.floor(R.score), num = line(String(CALM ? all : sum), 4, AMBER), n = 0, T0 = R.tally || []; p.className = "hth-sc"; q.className = "hth-sc hth-go"; tw.className = "two";
+      p.appendChild(line("YOU MADE IT!", 3, MINT)); p.appendChild(line(R.up + (R.up === 1 ? " PILOT UP" : " PILOTS UP"), 1, CREAM)); T0.forEach(function (k) { p.appendChild(row(k[0], "+" + k[1])); }); p.appendChild(num); if (R.newBest || R.clean) p.appendChild(line(R.clean ? "NOBODY LOST. SHABASH, BHAIYA!" : "YOUR BEST SCORE!", 1, MINT));
+      q.appendChild(line("TELL YOUR FRIENDS?", 1, CREAM)); q.appendChild(btn("POST MY SCORE", "main", function () { share(this, true, R); })); tw.appendChild(btn("PLAY AGAIN", "", function () { start(0); })); if (G.at && EMB && EMB.weather) tw.appendChild(btn("THE WEATHER", "", toWeather)); q.appendChild(tw); c.appendChild(p); c.appendChild(q);
+      if (!CALM) { q.style.visibility = "hidden"; sfx("win"); var steps = 24, tick = setInterval(function () { if (!num.isConnected || !running) { clearInterval(tick); return; } n++; words(num, String(Math.round(sum + (all - sum) * Math.min(1, n / steps))), 4, AMBER); if (n % 3 === 0 && n < steps) sfx("chai", n / 5 | 0); if (n === steps) sfx("cheer"); if (n >= steps + 8) { clearInterval(tick); q.style.visibility = ""; var m = q.querySelector("button.main"); if (m) m.focus({ preventScroll: true }); } }, 65); }      // the score counts up first; the question comes after
     } else {
       c.appendChild(line("GAME OVER", 3, AMBER)); c.appendChild(line(G.fell ? (G.fallC.dir ? "OFF THE ROAD AT HAIRPIN " + G.fallC.no : "THAT TRACK HAD NO ROAD") : "THE TAXI IS EMPTY", 1, CREAM)); c.appendChild(line(G.kmLeft.toFixed(1) + " KM SHORT OF BILLING", 1, CREAM));
       c.appendChild(row("HEIGHT", G.high + " M", MINT)); if (G.newHigh) c.appendChild(line("YOUR HIGHEST YET!", 1, MINT));
-      [["HAIRPINS", G.drifts + " OF " + G.bends], ["HOPS", String(G.hops)]].forEach(function (r) { c.appendChild(row(r[0], r[1])); });
+      [["HAIRPINS", G.drifts + " OF " + G.bends], ["PILOT POINTS", String(G.tally[0][1])], [G.tally[1][0], String(G.tally[1][1])]].forEach(function (r) { c.appendChild(row(r[0], r[1])); });
       c.appendChild(row("SCORE", String(Math.floor(G.score)), AMBER)); if (G.newBest) c.appendChild(line("YOUR BEST SCORE!", 1, MINT));
       var d = document.createElement("div"), r = G.resume; d.className = "two"; c.appendChild(btn("PLAY AGAIN", "main", function () { start(0); })); if (r) d.appendChild(btn("FROM " + r + " KM", "", function () { start(r); })); d.appendChild(btn("POST SCORE", "", function () { share(this, false, G); })); c.appendChild(d);
     }
@@ -1101,16 +1158,16 @@ window.HTH.startGame = function () {
   function showMute() { var b = $("g-mute"); b.setAttribute("aria-pressed", muted); b.setAttribute("aria-label", muted ? "Sound on" : "Sound off"); $("g-waves").style.display = muted ? "none" : ""; $("g-cross").style.display = muted ? "" : "none"; }
   $("g-mute").onclick = function () { muted = !muted; store("hth_intro_muted", muted ? "1" : "0"); if (AC) master.gain.value = muted ? 0 : .16; showMute(); };
   document.addEventListener("visibilitychange", function () { if (!running) return; if (document.hidden) { music(false); G.hold = 1; pause(); } else { G.hold = 0; last = performance.now(); if (G.st === "film") filmTune(); } });
-  function pause() { if ((G.st !== "play" && G.st !== "intro" && G.st !== "fall") || G.paused) return; G.paused = 1; music(false); card("pause"); }
-  function go() { G.paused = 0; G.safe = Math.max(G.safe, 1.5); hide(); last = performance.now(); if (G.st === "play") music(true); }
+  function pause() { if ((G.st !== "play" && G.st !== "intro" && G.st !== "fall" && G.st !== "save") || G.paused) return; G.paused = 1; music(false); card("pause"); }
+  function go() { G.paused = 0; G.safe = Math.max(G.safe, 1.5); hide(); last = performance.now(); if (G.st === "play") music(true); if (G.ask) card("ask"); }
   if ($("g-skip")) { words($("g-skip"), "SKIP", 1, CREAM); $("g-skip").onclick = filmSkip; } build(); size(); showMute(); addEventListener("resize", function () { size(); });
-  function blank(st) { return { st: st, t: 0, pos: 400 * SEG, speed: 1500, x: 0, lane: 1, crew: [], whip: 0, dir: 0, turned: {}, clock: 0, hop: 0, safe: 0, fur: 0, furT: 0 }; }
+  function blank(st) { return { st: st, t: 0, pos: 400 * SEG, speed: 1500, x: 0, lane: 1, crew: [], whip: 0, dir: 0, turned: {}, clock: 0, hop: 0, safe: 0, fur: 0, mad: 0, star: 0 }; }
   if (EMB) {
     EMB.game = {
       title: function (w) { muted = store("hth_intro_muted") === "1"; if (AC) master.gain.value = muted ? 0 : .16; showMute(); size(); hide(); G = blank("title"); G.from0 = w ? w * DPR / K / 180 : 0; running = true; last = performance.now(); requestAnimationFrame(loop); setTimeout(function () { if (G.st === "title") card("start"); }, w && !CALM ? 750 : 0); },
-      pause: function () { if (G.st === "film") filmSkip(); else pause(); }, busy: function () { return ((G.st === "film" && !G.asked) || G.st === "play" || G.st === "intro" || G.st === "fall") && !G.paused; },
+      pause: function () { if (G.st === "film") filmSkip(); else pause(); }, busy: function () { return ((G.st === "film" && !G.asked) || G.st === "play" || G.st === "intro" || G.st === "fall" || G.st === "save") && !G.paused; },
       stop: function () { running = false; music(false); hide(); G = blank("title"); }
     }; running = false; load(dress);
   } else load(function () { dress(); G = blank("menu"); if (/[?&]go/.test(location.search)) start(0); else card("start"); last = performance.now(); requestAnimationFrame(loop); });
-  window.__hth = { choices: choices, over: over, end: end, film: showFilm, hold: function (d) { keyd = d; }, BR: BR, FILM: FILM, FALLS: FALLS, LOST: LOST, late: function () { return have(FALLART) && have(ENDART); }, next: function () { fallNext(); }, WIN: WIN, get G() { return G; }, segs: segs, legEnds: legEnds, get onc() { return onc; }, act: act, start: start, plane: plane, LANES: LANES, update: update, frame: frame, SEG: SEG, N: function () { return N; }, mode: function (m) { mode = m; } };
+  window.__hth = { choices: choices, over: over, end: end, answer: answer, up: up, film: showFilm, hold: function (d) { keyd = d; }, BR: BR, FILM: FILM, FALLS: FALLS, LOST: LOST, late: function () { return have(FALLART) && have(ENDART); }, next: function () { fallNext(); }, WIN: WIN, get G() { return G; }, segs: segs, legEnds: legEnds, get onc() { return onc; }, act: act, start: start, plane: plane, LANES: LANES, update: update, frame: frame, SEG: SEG, N: function () { return N; }, mode: function (m) { mode = m; } };
 };

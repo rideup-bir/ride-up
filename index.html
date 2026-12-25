@@ -3144,11 +3144,11 @@
         </article>
         <article class="g-page" id="help-game" data-kw="game play highway to heaven billing road hairpin cows offline no signal waiting" data-shot="game">
           <h3>Highway to Heaven</h3>
-          <ol><li>When nobody is going up, or there's no signal, tap <b>Waiting? Highway to Heaven</b>.</li><li>Swipe left or right to change lanes, up to hop a pothole (at the yellow line). At a hairpin, press and hold the side the arrow shows, all the way round the bend. At a village track, hands off: go straight on. Leave the road and the trip is over (Chintu Bhai has a switch for that). Pick up the pilots who wave.</li><li>It's the real road to Billing: 15.6 km and 13 hairpins. After one visit it works with no signal.</li></ol>
+          <ol><li>When nobody is going up, or there's no signal, tap <b>Waiting? Highway to Heaven</b>.</li><li>Swipe left or right to change lanes, up to hop: at the yellow line you clear anything on the road. At a hairpin, press and hold the side the arrow shows, all the way round the bend. At a village track, hands off: go straight on. Leave the road and the trip is over, unless you use a nimbu-mirchi to come back.</li><li>You have 4 pilots, so 4 chances: every hit costs one. Get at least one of them up to Billing.</li><li>Chintu Bhai gets furious all by himself and then drives much too fast. Chai (green edge) keeps him calm. Red edge: dodge it or hop it. Nimbu-mirchi (gold edge): nothing hurts for 6 seconds, and it can bring you back once from the edge.</li><li>Points count even if you don't make it: 100 a kilometre for each pilot aboard, 10 for each spare chai. All the rules are under <b>How to play</b> in the game.</li><li>It's the real road to Billing: 15.6 km and 13 hairpins. After one visit it works with no signal.</li></ol>
         </article>
         <article class="g-page" id="help-start" data-kw="start a ride taxi alto bolero eeco other seats friends time car" data-shot="ride-start">
           <h3>Start a Ride</h3>
-          <ol><li>The car: ALTO (up to 4), BOLERO (5), EECO (6) or OTHER (7–8).</li><li>Friends with you? Tap +1, +2… They take seats too.</li><li>Tap <b>Post and share</b>: your ride is posted, and WhatsApp opens so you can tell your group.</li></ol>
+          <ol><li>The car: ALTO (up to 4), BOLERO (5), EECO (6) or OTHER (7–8).</li><li>Friends with you? Tap +1, +2… They take seats too.</li><li>Tap <b>Start and share</b>: your ride is on, and WhatsApp opens so you can tell your group.</li></ol>
           <p>It leaves from the landing taxi stand. A note can say where you'll be.</p>
         </article>
         <article class="g-page" id="help-join" data-kw="join a ride in place friends name number whatsapp joining as" data-shot="ride-join">
@@ -5959,7 +5959,7 @@ if (window.CW_FRAME) {
     $("rpFriends").innerHTML = '<span>Bringing friends?</span>' + links;
     var after = cap - used;
     $("rpNeed").textContent = start ? (after > 0 ? "Looking for " + after + " more" : "That's everyone, the car is full") : (after > 0 ? after + " " + plural(after, "seat", "seats") + " left after you" : "You fill it");
-    $("rpGo").textContent = start ? (DEMO ? "Start a practice ride" : "Post and share") : "Join";   // 1.1: posts the ride and opens WhatsApp to share it
+    $("rpGo").textContent = start ? (DEMO ? "Start a practice ride" : "Start and share") : "Join";   // 1.1: posts the ride and opens WhatsApp to share it
     $("rpLift").hidden = true;   // 2.0: no lifts
   }
   $("rpChange").onclick = function () { rp.carOpen = !rp.carOpen; rpRender(); };
@@ -9138,7 +9138,7 @@ if (window.CW_FRAME) {
   // ---------- 2.0 GAME: HIGHWAY TO HEAVEN (sheets 70-71) ----------
   // A pixel drive up the real 15.6 km Bir -> Billing road, in Chintu Bhai's Alto. game/play.js and game/art/ load only when the
   // game opens; sw.js keeps them for no signal. The best run stays on this phone only (hth_ keys).
-  var GAME_V = "7";   // raise GAME_V when game/play.js changes, so phones fetch the new one
+  var GAME_V = "9";   // raise GAME_V when game/play.js changes, so phones fetch the new one
   function openGame() {
     var H = window.HTH = window.HTH || {}; H.toWeather = H.toWeather || gameToWeather;
     try { H.ac = H.ac || new (window.AudioContext || window.webkitAudioContext)(); H.ac.resume(); } catch (e) {}   // sound may only start from a tap
