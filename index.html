@@ -3144,7 +3144,7 @@
         </article>
         <article class="g-page" id="help-game" data-kw="game play highway to heaven billing road hairpin cows offline no signal waiting" data-shot="game">
           <h3>Highway to Heaven</h3>
-          <ol><li>When nobody is going up, or there's no signal, tap <b>Waiting? Highway to Heaven</b>.</li><li>Swipe left or right to change lanes, up to hop a pothole (at the yellow line). At a hairpin or a fork a road sign shows: swipe its way, or do nothing to go straight on. The wrong way takes you over the edge, where Chintu Bhai has a switch for that, but one pilot gets off. Pick up the pilots who wave.</li><li>It's the real road to Billing: 15.6 km and 13 hairpins. After one visit it works with no signal.</li></ol>
+          <ol><li>When nobody is going up, or there's no signal, tap <b>Waiting? Highway to Heaven</b>.</li><li>Swipe left or right to change lanes, up to hop a pothole (at the yellow line). At a hairpin, press and hold the side the arrow shows, all the way round the bend. At a village track, hands off: go straight on. Leave the road and the trip is over (Chintu Bhai has a switch for that). Pick up the pilots who wave.</li><li>It's the real road to Billing: 15.6 km and 13 hairpins. After one visit it works with no signal.</li></ol>
         </article>
         <article class="g-page" id="help-start" data-kw="start a ride taxi alto bolero eeco other seats friends time car" data-shot="ride-start">
           <h3>Start a Ride</h3>
@@ -9138,7 +9138,7 @@ if (window.CW_FRAME) {
   // ---------- 2.0 GAME: HIGHWAY TO HEAVEN (sheets 70-71) ----------
   // A pixel drive up the real 15.6 km Bir -> Billing road, in Chintu Bhai's Alto. game/play.js and game/art/ load only when the
   // game opens; sw.js keeps them for no signal. The best run stays on this phone only (hth_ keys).
-  var GAME_V = "6";   // raise GAME_V when game/play.js changes, so phones fetch the new one
+  var GAME_V = "7";   // raise GAME_V when game/play.js changes, so phones fetch the new one
   function openGame() {
     var H = window.HTH = window.HTH || {}; H.toWeather = H.toWeather || gameToWeather;
     try { H.ac = H.ac || new (window.AudioContext || window.webkitAudioContext)(); H.ac.resume(); } catch (e) {}   // sound may only start from a tap

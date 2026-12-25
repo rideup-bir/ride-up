@@ -30,9 +30,9 @@
     [["#070B15", 1], [c, 0]].forEach(function (d) { g.fillStyle = d[0]; for (var i = 0; i < s.length; i++) { var b = F[s[i]] || F[" "]; for (var p = 0; p < 35; p++) if (b[p] === "1") g.fillRect(i * 6 + p % 5 + d[1], (p / 5 | 0) + d[1], 1, 1); } });
     el.textContent = ""; el.appendChild(r);
   }
-  var css = document.createElement("style"); css.textContent = "html.hth-open, html.hth-open body { overflow: hidden; overscroll-behavior: none; }\n#hth { position: fixed; inset: 0; z-index: 50; background: #000; color: #F3E6C8; --top: env(safe-area-inset-top, 0px); padding: var(--top) 0 0; font: 700 12px/1.2 \"Courier New\", monospace; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: none; overscroll-behavior: none; }\n#hth [hidden], #hth[hidden] { display: none !important; }\n#hth canvas { image-rendering: pixelated; display: block; }\n#hth button { font: inherit; border-radius: 0; -webkit-tap-highlight-color: transparent; }\n#hth .stage { position: relative; height: 100%; max-width: 430px; max-height: 932px; margin: 0 auto; overflow: hidden; }\n#hth #i-stage { display: grid; place-items: center; line-height: 0; }\n#hth #i-frame { position: relative; }\n#hth .ib { position: absolute; top: 0; right: 0; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: none; border: 0; opacity: .8; cursor: pointer; }\n#hth .ib:hover, #hth .ib:focus-visible { opacity: 1; }\n#hth .ib svg { width: 18px; height: 18px; shape-rendering: crispEdges; }\n#hth #g-stage #g-mute { right: 42px; }\n#hth #hth-x { right: max(0px, calc(50% - 215px)); top: var(--top); z-index: 3; }\n#hth #i-skip { position: absolute; top: 6px; right: 44px; min-height: 30px; letter-spacing: .06em; color: #F3E6C8; background: rgba(0,0,0,.55); border: 2px solid #F3E6C8; padding: 5px 9px; cursor: pointer; line-height: 1.2; }\n#hth #i-skip::after { content: \"\"; position: absolute; inset: -9px -4px; }\n#hth #hth-load { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }\n#hth #hth-bar { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; width: min(260px, 70vw); height: 14px; }\n#hth #hth-bar i { background: #26314F; } #hth #hth-bar i.on { background: #F5B13D; box-shadow: inset 0 -3px 0 #C9801F; }\n#hth #hth-bar i.next { animation: hthb .6s steps(1) infinite; } @keyframes hthb { 50% { background: #F5B13D; } }\n#hth #hth-again { background: #F5B13D; border: 0; padding: 14px 20px; min-height: 46px; cursor: pointer; }\n#hth .card { position: absolute; left: 10px; right: 10px; top: 50%; transform: translateY(-50%); background: rgba(6,9,18,.92); border: 2px solid #F5B13D; padding: 18px 8px; display: flex; flex-direction: column; align-items: center; gap: 11px; max-height: 100%; box-sizing: border-box; overflow-y: auto; }\n#hth .card.low { top: auto; bottom: 8px; transform: none; background: none; border: 0; padding: 0; gap: 8px; } #hth .card.low .pb { min-height: 44px; max-width: none; } #hth .card.low .pb.main { min-height: 48px; }\n#hth-melt { position: fixed; inset: 0; z-index: 8001; overflow: hidden; pointer-events: none; background: #06060A; transition: background 1s .1s, opacity .4s; } #hth-melt img { position: absolute; max-width: none; transform-origin: 0 0; image-rendering: pixelated; }\n#hth-melt.go { background: rgba(6,6,10,0); } #hth-melt.go img { transition: transform 1.05s cubic-bezier(.6,0,.2,1), clip-path 1.05s cubic-bezier(.6,0,.2,1); } #hth-melt.off { opacity: 0; }\n#hth .ln { line-height: 0; } #hth .card canvas { max-width: 100%; } #hth .rw { display: flex; justify-content: space-between; width: 100%; max-width: 300px; }\n#hth .two { display: flex; gap: 8px; width: 100%; max-width: 320px; } #hth .two .pb { flex: 1; }\n#hth .pb { min-height: 46px; width: 100%; max-width: 320px; background: #10182B; border: 2px solid #3A4566; display: grid; place-items: center; cursor: pointer; padding: 6px; }\n#hth .pb.main { background: #F5B13D; border-color: #F5B13D; min-height: 54px; } #hth .pb.on { background: #F3E6C8; border-color: #F3E6C8; }\n#hth button:focus-visible { outline: 3px solid #8FE3B0; outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) { #hth #hth-bar i.next { animation: none; } }\n"; document.head.appendChild(css);
+  var css = document.createElement("style"); css.textContent = "html.hth-open, html.hth-open body { overflow: hidden; overscroll-behavior: none; }\n#hth { position: fixed; inset: 0; z-index: 50; background: #000; color: #F3E6C8; --top: env(safe-area-inset-top, 0px); padding: var(--top) 0 0; font: 700 12px/1.2 \"Courier New\", monospace; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: none; overscroll-behavior: none; }\n#hth [hidden], #hth[hidden] { display: none !important; }\n#hth canvas { image-rendering: pixelated; display: block; }\n#hth button { font: inherit; border-radius: 0; -webkit-tap-highlight-color: transparent; }\n#hth .stage { position: relative; height: 100%; max-width: 430px; max-height: 932px; margin: 0 auto; overflow: hidden; }\n#hth #i-stage { display: grid; place-items: center; line-height: 0; }\n#hth #i-frame { position: relative; }\n#hth .ib { position: absolute; top: 0; right: 0; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: none; border: 0; opacity: .8; cursor: pointer; }\n#hth .ib:hover, #hth .ib:focus-visible { opacity: 1; }\n#hth .ib svg { width: 18px; height: 18px; shape-rendering: crispEdges; }\n#hth #g-stage #g-mute { right: 42px; }\n#hth #hth-x { right: max(0px, calc(50% - 215px)); top: var(--top); z-index: 3; }\n#hth #i-skip { position: absolute; top: 6px; right: 44px; min-height: 30px; letter-spacing: .06em; color: #F3E6C8; background: rgba(0,0,0,.55); border: 2px solid #F3E6C8; padding: 5px 9px; cursor: pointer; line-height: 1.2; }\n#hth #i-skip::after { content: \"\"; position: absolute; inset: -9px -4px; }\n#hth #hth-load { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }\n#hth #hth-bar { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; width: min(260px, 70vw); height: 14px; }\n#hth #hth-bar i { background: #26314F; } #hth #hth-bar i.on { background: #F5B13D; box-shadow: inset 0 -3px 0 #C9801F; }\n#hth #hth-bar i.next { animation: hthb .6s steps(1) infinite; } @keyframes hthb { 50% { background: #F5B13D; } }\n#hth #hth-again { background: #F5B13D; border: 0; padding: 14px 20px; min-height: 46px; cursor: pointer; }\n#hth .card { position: absolute; left: 10px; right: 10px; top: 50%; transform: translateY(-50%); background: rgba(6,9,18,.92); border: 2px solid #F5B13D; padding: 18px 8px; display: flex; flex-direction: column; align-items: center; gap: 11px; max-height: 100%; box-sizing: border-box; overflow-y: auto; }\n#hth .card.end { inset: 34px 0 0; transform: none; background: none; border: 0; padding: 0 10px 10px; justify-content: flex-end; gap: 10px; overflow: hidden; pointer-events: none; }\n#hth .hth-sc { display: flex; flex-direction: column; align-items: center; gap: 9px; width: 100%; max-width: 340px; box-sizing: border-box; padding: 12px 8px; background: rgba(6,9,18,.8); pointer-events: auto; animation: hthc .5s steps(6); } #hth .hth-sc.hth-go { background: none; padding: 0; gap: 8px; } @keyframes hthc { from { opacity: 0; } }\n#hth #g-skip { position: absolute; top: 6px; right: 88px; min-height: 32px; padding: 4px 9px; background: rgba(0,0,0,.6); border: 2px solid #F3E6C8; cursor: pointer; z-index: 2; } #hth #g-skip::after { content: \"\"; position: absolute; inset: -7px -4px; }\n#hth-melt { position: fixed; inset: 0; z-index: 8001; overflow: hidden; pointer-events: none; background: #06060A; transition: background 1s .1s, opacity .4s; } #hth-melt img { position: absolute; max-width: none; transform-origin: 0 0; image-rendering: pixelated; }\n#hth-melt.go { background: rgba(6,6,10,0); } #hth-melt.go img { transition: transform 1.05s cubic-bezier(.6,0,.2,1), clip-path 1.05s cubic-bezier(.6,0,.2,1); } #hth-melt.off { opacity: 0; }\n#hth .ln { line-height: 0; } #hth .card canvas { max-width: 100%; } #hth .rw { display: flex; justify-content: space-between; width: 100%; max-width: 300px; }\n#hth .two { display: flex; gap: 8px; width: 100%; max-width: 320px; } #hth .two .pb { flex: 1; }\n#hth .pb { min-height: 46px; width: 100%; max-width: 320px; background: #10182B; border: 2px solid #3A4566; display: grid; place-items: center; cursor: pointer; padding: 6px; }\n#hth .pb.main { background: #F5B13D; border-color: #F5B13D; min-height: 54px; } #hth .pb.on { background: #F3E6C8; border-color: #F3E6C8; }\n#hth button:focus-visible { outline: 3px solid #8FE3B0; outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) { #hth #hth-bar i.next { animation: none; } }\n"; document.head.appendChild(css);
   var box = document.createElement("div"); box.id = "hth"; box.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Highway to Heaven, a small driving game");
-  box.innerHTML = "<div id=\"hth-load\"><div id=\"hth-word\"></div><div id=\"hth-bar\" role=\"progressbar\" aria-label=\"Loading the game\" aria-valuemin=\"0\" aria-valuemax=\"100\"></div><button id=\"hth-again\" type=\"button\" aria-label=\"Try again\" hidden></button></div>\n<div class=\"stage\" id=\"i-stage\" hidden><div id=\"i-frame\"><canvas id=\"i-cv\" width=\"180\" height=\"320\" role=\"img\" aria-label=\"The intro: a taxi ride from the Bir landing up to Billing\"></canvas></div><button id=\"i-skip\" type=\"button\">SKIP ▸</button><button class=\"ib\" id=\"i-mute\" type=\"button\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path fill=\"#F3E6C8\" d=\"M1 6h3l4-4v12l-4-4H1z\"/><g id=\"i-waves\" fill=\"#F3E6C8\"><rect x=\"10\" y=\"6\" width=\"1\" height=\"4\"/><rect x=\"12\" y=\"4\" width=\"1\" height=\"8\"/><rect x=\"14\" y=\"2\" width=\"1\" height=\"12\"/></g><g id=\"i-cross\" fill=\"#F5B13D\"><rect x=\"10\" y=\"5\" width=\"2\" height=\"2\"/><rect x=\"12\" y=\"7\" width=\"2\" height=\"2\"/><rect x=\"14\" y=\"9\" width=\"2\" height=\"2\"/><rect x=\"14\" y=\"5\" width=\"2\" height=\"2\"/><rect x=\"10\" y=\"9\" width=\"2\" height=\"2\"/></g></svg></button></div>\n<div class=\"stage\" id=\"g-stage\" hidden><canvas id=\"g-cv\" tabindex=\"-1\" aria-label=\"Highway to Heaven. Arrow keys: left and right change lane, up hops.\"></canvas><div class=\"card\" id=\"g-card\" hidden></div><button class=\"ib\" id=\"g-mute\" type=\"button\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path fill=\"#F3E6C8\" d=\"M1 6h3l4-4v12l-4-4H1z\"/><g id=\"g-waves\" fill=\"#F3E6C8\"><rect x=\"10\" y=\"6\" width=\"1\" height=\"4\"/><rect x=\"12\" y=\"4\" width=\"1\" height=\"8\"/><rect x=\"14\" y=\"2\" width=\"1\" height=\"12\"/></g><g id=\"g-cross\" fill=\"#F5B13D\"><rect x=\"10\" y=\"5\" width=\"2\" height=\"2\"/><rect x=\"12\" y=\"7\" width=\"2\" height=\"2\"/><rect x=\"14\" y=\"9\" width=\"2\" height=\"2\"/><rect x=\"14\" y=\"5\" width=\"2\" height=\"2\"/><rect x=\"10\" y=\"9\" width=\"2\" height=\"2\"/></g></svg></button></div>\n<button class=\"ib\" id=\"hth-x\" type=\"button\" aria-label=\"Close the game\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path fill=\"#F3E6C8\" d=\"M2 2h3v2h2v2h2V4h2V2h3v3h-2v2h-2v2h2v2h2v3h-3v-2H9v-2H7v2H5v2H2v-3h2V9h2V7H4V5H2z\"/></svg></button>\n"; document.documentElement.appendChild(box);   // beside <body>: the app turns its body upright by itself
+  box.innerHTML = "<div id=\"hth-load\"><div id=\"hth-word\"></div><div id=\"hth-bar\" role=\"progressbar\" aria-label=\"Loading the game\" aria-valuemin=\"0\" aria-valuemax=\"100\"></div><button id=\"hth-again\" type=\"button\" aria-label=\"Try again\" hidden></button></div>\n<div class=\"stage\" id=\"i-stage\" hidden><div id=\"i-frame\"><canvas id=\"i-cv\" width=\"180\" height=\"320\" role=\"img\" aria-label=\"The intro: a taxi ride from the Bir landing up to Billing\"></canvas></div><button id=\"i-skip\" type=\"button\">SKIP ▸</button><button class=\"ib\" id=\"i-mute\" type=\"button\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path fill=\"#F3E6C8\" d=\"M1 6h3l4-4v12l-4-4H1z\"/><g id=\"i-waves\" fill=\"#F3E6C8\"><rect x=\"10\" y=\"6\" width=\"1\" height=\"4\"/><rect x=\"12\" y=\"4\" width=\"1\" height=\"8\"/><rect x=\"14\" y=\"2\" width=\"1\" height=\"12\"/></g><g id=\"i-cross\" fill=\"#F5B13D\"><rect x=\"10\" y=\"5\" width=\"2\" height=\"2\"/><rect x=\"12\" y=\"7\" width=\"2\" height=\"2\"/><rect x=\"14\" y=\"9\" width=\"2\" height=\"2\"/><rect x=\"14\" y=\"5\" width=\"2\" height=\"2\"/><rect x=\"10\" y=\"9\" width=\"2\" height=\"2\"/></g></svg></button></div>\n<div class=\"stage\" id=\"g-stage\" hidden><canvas id=\"g-cv\" tabindex=\"-1\" aria-label=\"Highway to Heaven. Arrow keys: left and right change lane, up hops.\"></canvas><div class=\"card\" id=\"g-card\" hidden></div><button id=\"g-skip\" type=\"button\" hidden></button><button class=\"ib\" id=\"g-mute\" type=\"button\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path fill=\"#F3E6C8\" d=\"M1 6h3l4-4v12l-4-4H1z\"/><g id=\"g-waves\" fill=\"#F3E6C8\"><rect x=\"10\" y=\"6\" width=\"1\" height=\"4\"/><rect x=\"12\" y=\"4\" width=\"1\" height=\"8\"/><rect x=\"14\" y=\"2\" width=\"1\" height=\"12\"/></g><g id=\"g-cross\" fill=\"#F5B13D\"><rect x=\"10\" y=\"5\" width=\"2\" height=\"2\"/><rect x=\"12\" y=\"7\" width=\"2\" height=\"2\"/><rect x=\"14\" y=\"9\" width=\"2\" height=\"2\"/><rect x=\"14\" y=\"5\" width=\"2\" height=\"2\"/><rect x=\"10\" y=\"9\" width=\"2\" height=\"2\"/></g></svg></button></div>\n<button class=\"ib\" id=\"hth-x\" type=\"button\" aria-label=\"Close the game\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path fill=\"#F3E6C8\" d=\"M2 2h3v2h2v2h2V4h2V2h3v3h-2v2h-2v2h2v2h2v3h-3v-2H9v-2H7v2H5v2H2v-3h2V9h2V7H4V5H2z\"/></svg></button>\n"; document.documentElement.appendChild(box);   // beside <body>: the app turns its body upright by itself
   function $(id) { return document.getElementById(id); }
   var isOpen = false, at = "", opener, bar = $("hth-bar"), page = document.querySelector("main");
   for (var i = 0; i < 12; i++) bar.appendChild(document.createElement("i"));
@@ -459,20 +459,24 @@ window.HTH.startGame = function () {
     "p-teal": 760, "p-turban": 740, "p-orange": 730, chai: 300, charm: 330 };
 
   // ---------- the road: every real 20 m is 8 pieces of 2.5 m; hairpins cut it into legs; hill and valley swap sides at each ----------
-  var SEG = 200, ROADW = 1500, PER = 8, MPS = 2.5, CAMH = 900, DEPTH = 1 / Math.tan(50 * Math.PI / 180), DRAW = 150, LANES = [-.62, 0, .62], HOR = .40, CARY = .885;
+  var NEAR = 46, BR = 3400, GOODL = 420, MIX = .3, SEG = 200, ROADW = 1500, PER = 8, MPS = 2.5, CAMH = 900, DEPTH = 1 / Math.tan(50 * Math.PI / 180), DRAW = 150, LANES = [-.62, 0, .62], HOR = .40, CARY = .885;
   var ROCKH = 2600, ROCKL = .85, TOPH = 2400, TOPL = 2.6, CARZ, segs = [], legEnds = [], N = 0, TOTAL = 0;
   function build() {
-    var side = 1, hp = TRACK.hair.slice(), y = 0, C = TRACK.curve, E = TRACK.elev, no = 0;
+    var hp = TRACK.hair.slice(), side = -hp[0][1], y = 0, C = TRACK.curve, E = TRACK.elev, no = 0;
     for (var s = 0; s < C.length; s++) {
       var next = hp.length && hp[0][0] === s ? hp.shift() : null;
       for (var k = 0; k < PER; k++) {
         var i = segs.length, dy = (E[Math.min(E.length - 1, s + 1)] - E[s]) / PER * MPS * 4;
-        segs.push({ i: i, curve: -C[s] / PER * 2.1, y1: y, y2: y + dy, side: side, band: (i / 3 | 0) % 2, sp: [] }); y += dy;
+        segs.push({ i: i, curve: -C[s] / PER * 2.1, y1: y, y2: y + dy, side: side, k: 1, band: (i / 3 | 0) % 2, sp: [] }); y += dy;
       }
-      if (next) { var l = segs.length - 1; for (var j = l - 24; j <= l; j++) segs[j].curve = 0; legEnds.push({ i: l, dir: next[1], no: ++no }); segs[l].end = next[1]; side = -side; }
+      if (next) { var l = segs.length - 1; for (var j = l - NEAR - 3; j <= l; j++) segs[j].curve = 0; legEnds.push({ i: l, dir: next[1], no: ++no }); segs[l].end = next[1]; side = next[1]; }
     }
-    for (var q = 0; q < 60; q++) { var n = segs.length; segs.push({ i: n, curve: 0, y1: y, y2: y, side: side, band: (n / 3 | 0) % 2, sp: [] }); }
+    for (var q = 0; q < 60; q++) { var n = segs.length; segs.push({ i: n, curve: 0, y1: y, y2: y, side: side, k: 1, band: (n / 3 | 0) % 2, sp: [] }); }
     N = segs.length; TOTAL = (N - 60) * MPS; for (var w = N - 96; w < N; w++) segs[w].top = 1;
+    legEnds.forEach(function (l, n) {
+      for (var j = l.i + 1; j < l.i + 14; j++) segs[j].curve = 0; var b = legEnds[n + 1]; if (!b || b.dir !== l.dir) return;
+      var m = (l.i + b.i) >> 1; for (j = m; j <= b.i; j++) segs[j].side = -b.dir; for (j = m - 26; j < m + 26; j++) { segs[j].k = Math.max(0, Math.abs(j - m + .5) - 3) / 23; segs[j].saddle = j === m ? 2 : 1; }
+    });
   }
   function legEnd(i) { for (var k = 0; k < legEnds.length; k++) if (legEnds[k].i >= i) return legEnds[k]; return null; }
   function choice(i) { for (var k = 0; k < choices.length; k++) if (choices[k].i >= i) return choices[k]; return null; }
@@ -485,17 +489,18 @@ window.HTH.startGame = function () {
       var s = segs[i], h = s.side; s.sp = []; s.hit = null; s.chai = null; s.fork = 0; s.line = null;
       if (s.top) { if (i % 11 === 3) s.sp.push({ k: "flags", x: 1.35 }, { k: "flags", x: -1.35 }); if (i % 17 === 8) s.sp.push({ k: "deodar", x: 3.4 + rnd() * 2 }, { k: "deodar", x: -3.2 - rnd() * 2 }); if (i % 13 === 6) s.sp.push({ k: PILOTS[rnd() * 3 | 0], x: (rnd() < .5 ? -1 : 1) * (1.5 + rnd() * .5), ph: rnd() * 4 | 0 }); continue; }
       if (i % 3 === 0) s.sp.push({ k: "stone", x: -h * 1.10 });
-      if (i % 6 === 0) s.sp.push({ k: rnd() < .6 ? "deodar" : "pine", x: h * (2.0 + rnd() * .5), up: 1 });
+            if (i % 6 === 0) s.sp.push({ k: rnd() < .6 ? "deodar" : "pine", x: h * (2.0 + rnd() * .5), up: 1 });
       if (i % 9 === 4) s.sp.push({ k: rnd() < .5 ? "deodar" : "pine", x: h * (2.7 + rnd()), up: 1 });
       if (i % 13 === 5) s.sp.push({ k: "bush", x: h * (1.2 + rnd() * .1) });
       if (i % 173 === 50) s.sp.push({ k: "flags", x: h * 1.22 });
       if (i % 19 === 9) s.sp.push({ k: "pine", x: -h * (1.6 + rnd() * .5), low: .62 });
       var m = TOTAL - i * MPS, km = Math.round(m / 1000); if (i > 0 && km > 0 && Math.abs(m - km * 1000) < MPS / 2) { s.sp.push({ k: "mile", x: -h * 1.22, t: km }); s.km = km; }
+      if (s.saddle) { s.sp = s.sp.filter(function (o) { return !o.up && !o.low && o.k !== "bush"; }); if (s.saddle === 2) s.sp.push({ k: "flags", x: 1.3 }, { k: "flags", x: -1.3 }); }      // between two bends the same way the road crosses a saddle
       if (s.end) [-.9, -.45, 0, .45, .9].forEach(function (x) { s.sp.push({ k: "stone", x: x }); });
     }
     // three village tracks leave the road in the middle of long stretches: there, going straight on is right
     forks = []; choices.length = 0; var L0 = 60, long = []; legEnds.forEach(function (l) { if (l.i - L0 > 330) long.push([L0, l.i]); L0 = l.i; });
-    while (forks.length < 3 && long.length) { var lg = long.splice(rnd() * long.length | 0, 1)[0], fi = Math.round(lg[0] + 130 + rnd() * (lg[1] - lg[0] - 260)); forks.push({ i: fi, dir: 0, valley: -segs[fi].side }); for (var fk = 0; fk < 7; fk++) segs[fi + fk].fork = 1; segs[fi - 2].sp.push({ k: "board", x: segs[fi].side * 1.24 }); }
+    while (forks.length < 3 && long.length) { var lg = long.splice(rnd() * long.length | 0, 1)[0], fi = Math.round(lg[0] + 130 + rnd() * (lg[1] - lg[0] - 260)); if (segs[fi].saddle || segs[fi + 7].saddle || segs[fi - 12].saddle) fi += 64; forks.push({ i: fi, dir: 0, valley: -segs[fi].side }); for (var fk = 0; fk < 7; fk++) segs[fi + fk].fork = 1; segs[fi - 2].sp.push({ k: "board", x: segs[fi].side * 1.24 }); }
     legEnds.concat(forks).sort(function (a, b) { return a.i - b.i; }).forEach(function (c) { c.gone = 0; choices.push(c); });
     var at = 60, lastPilot = 0;
     while (at < N - 80) {
@@ -544,7 +549,7 @@ window.HTH.startGame = function () {
     up: function (t) { [72, 76, 79, 84].forEach(function (m, j) { tone("square", m, t + j * .06, .13, .12); }); },
     close: function (t) { noise(t, .16, .25, 1800); tone("square", 88, t + .04, .08, .08); },
     hop: function (t) { tone("square", 260, t, .34, .11, 780); }, land: function (t) { noise(t, .12, .35, 300); tone("sine", 130, t, .14, .4, 50); },
-    drift: function (t) { noise(t, .75, .34, 2200); noise(t + .1, .5, .2, 3800); tone("sawtooth", 900, t, .6, .03, 620); }, fall: function (t) { tone("square", 1100, t, 1.0, .1, 170); }, scream: function (t) { [0, .5, 1].forEach(function (d) { tone("sawtooth", 700, t + d, .45, .05, 1050); tone("square", 520, t + d + .05, .42, .05, 840); tone("sawtooth", 930, t + d + .1, .4, .035, 1300); }); }, spark: function (t) { [88, 95, 100].forEach(function (m, j) { tone("triangle", m, t + j * .05, .3, .3); }); }, click: function (t) { noise(t, .03, .8, 2500); tone("square", 180, t, .05, .3); tone("sine", 880, t + .08, .3, .3); },
+    tyre: function (t) { noise(t, .5, .16, 2600); tone("sawtooth", 840, t, .45, .018, 640); }, drift: function (t) { noise(t, .75, .34, 2200); noise(t + .1, .5, .2, 3800); tone("sawtooth", 900, t, .6, .03, 620); }, fall: function (t) { tone("square", 1100, t, 1.0, .1, 170); }, scream: function (t) { [0, .5, 1].forEach(function (d) { tone("sawtooth", 700, t + d, .45, .05, 1050); tone("square", 520, t + d + .05, .42, .05, 840); tone("sawtooth", 930, t + d + .1, .4, .035, 1300); }); }, spark: function (t) { [88, 95, 100].forEach(function (m, j) { tone("triangle", m, t + j * .05, .3, .3); }); }, click: function (t) { noise(t, .03, .8, 2500); tone("square", 180, t, .05, .3); tone("sine", 880, t + .08, .3, .3); },
     wings: function (t) { [0, .16, .32].forEach(function (d) { noise(t + d, .07, .5, 900); tone("square", 110 + d * 200, t + d, .08, .16); }); }, jet: function (t) { noise(t, 1.9, .55, 260); noise(t + .1, 1.4, .3, 1400); tone("sawtooth", 70, t, 1.8, .22, 210); }, shock: function (t) { [45, 46, 51].forEach(function (m) { tone("sawtooth", m, t, 1.1, .16); }); noise(t, .5, .6, 200); }, roxx: function (t) { [[57, 0], [57, .14], [60, .28], [62, .42], [57, .62], [64, .76], [69, .9]].forEach(function (n) { tone("sawtooth", n[0], t + n[1], .22, .16); tone("sawtooth", n[0] + 7, t + n[1], .22, .12); tone("square", n[0] - 12, t + n[1], .2, .16); }); [0, .28, .62, .9].forEach(function (d) { noise(t + d, .12, .5, 900); }); }, window: function (t) { tone("square", 84, t, .07, .1); tone("square", 84, t + .11, .07, .1); }, radio: function (t) { noise(t, .3, .16, 3200); noise(t + .4, .12, .16, 3200); },
     bump: function (t) { noise(t, .3, .7, 200); tone("sawtooth", 170, t, .35, .3, 50); },
     turn: function (t) { noise(t, .35, .3, 2600); tone("square", 79, t, .1, .1); tone("square", 84, t + .1, .16, .1); },
@@ -558,14 +563,14 @@ window.HTH.startGame = function () {
 
   // ---------- state ----------
   var G = { st: "load" }, mode = store("hth_px_mode") === "easy" ? "easy" : "full", pops = [], parts = [], sky = 0, best = 0;
-  var high = 0, film = store("hth_film") === "1"; try { best = +(store("hth_px_best") || 0); high = +(store("hth_px_high") || 0); } catch (e) {}
+  var high = 0; try { best = +(store("hth_px_best") || 0); high = +(store("hth_px_high") || 0); } catch (e) {}
   // people: the four pilots from the intro, then whoever waves by the road. hat / hair / coat colours for their little heads
   var HEAD = { cap: ["#6E7A44", "#3A2A20", "#4F7A3C", "#C98E62"], grey: ["#77736E", "#4A4745", "#3C4A72", "#B97F56"], blue: ["#2F6CB0", "#2A1E18", "#5B6C92", "#8F5B3A"], red: ["#C43A34", "#2A1A16", "#C43A34", "#D9A277"],
     "p-teal": ["#1E1B22", "#1E1B22", "#2C9C9C", "#C98E62"], "p-turban": ["#EDA52C", "#B8741C", "#A32A30", "#B97F56"], "p-orange": ["#3A251B", "#2A1A14", "#E8702A", "#7A4A2C"] };
   var BACK = ["..kkkkk..", ".khhhhhk.", "khhhhhhhk", "khhhhhhhk", "srrrrrrrs", "krrrrrrrk", ".krrrrrk.", "kccssscck", "kccccccck", "kccccccck", "kccccccck"],
     FACE = ["..kkkkk..", ".khhhhhk.", "khhhhhhhk", "krsssssrk", "ksksssksk", "ksssssssk", ".kskkksk.", "kccssscck", "kccccccck"],
     SCARE = ["..kkkkk..", ".khhhhhk.", "khhhhhhhk", "krsssssrk", "kwksssskw", "ksssssssk", ".kskkksk.", "kccskscck", "kccccccck"];
-  var SEATS = 4, SHOUT = { close: ["SO CLOSE!", "AAAH!", "MY CHAI!", "I SAW THAT COW BLINK!", "WAH, BHAIYA!"], bump: ["I'LL WALK!", "LET ME OUT!", "BYE, BHAIYA!", "I'LL TAKE THE BUS!"], on: ["LET'S GO!", "BILLING, PLEASE!", "SHUKRIYA!", "ROOM FOR ME?"], fur: ["BHAIYA, DHEERE!"], turn: ["WHEEE!", "MY STOMACH!", "HOLD ON!"], fall: ["RESERVE! RESERVE!", "WRONG WAY, BHAIYA!"], off: ["I'LL WALK, THANKS!", "ONE FLIGHT IS ENOUGH!", "I LAND HERE!"] };
+  var SEATS = 4, SHOUT = { close: ["SO CLOSE!", "AAAH!", "MY CHAI!", "I SAW THAT COW BLINK!", "WAH, BHAIYA!"], bump: ["I'LL WALK!", "LET ME OUT!", "BYE, BHAIYA!", "I'LL TAKE THE BUS!"], on: ["LET'S GO!", "BILLING, PLEASE!", "SHUKRIYA!", "ROOM FOR ME?"], fur: ["BHAIYA, DHEERE!"], turn: ["WHEEE!", "MY STOMACH!", "HOLD ON!"], fall: ["RESERVE! RESERVE!", "THE ROAD, BHAIYA!"] };
   var WALK = ["kccccccck", "kcccccccs", "scccccck.", ".kccccck.", ".kbbbbbk.", ".kbbkbbk."], LEGS = [[".kbbkbbk.", ".kbk.kbk.", "kbbk.kbbk", "kkk...kkk"], ["..kbbbk..", "..kbbbk..", "..kbbbk..", "..kkkkk.."]];
   function pick(a) { return a[Math.random() * a.length | 0]; }
   function clear(a, n) { for (var i = a; i < a + n; i++) if (segs[i] && segs[i].hit) { segs[i].hit = null; if (segs[i - 11]) segs[i - 11].line = null; } }
@@ -591,13 +596,13 @@ window.HTH.startGame = function () {
     parts.push({ k: "walk", who: who, x: carX() + (G.lane === 2 ? -62 : 46), y: H * CARY - 44, vx: G.lane === 2 ? -16 : 16, vy: 58, a: 1.7 });
     if (!G.crew.length) end(false);
   }
-  // the wrong way at a hairpin or a fork: the taxi skids wide, over the edge, and Chintu Bhai reaches for his switch
+  // off the road at a hairpin or a fork: the taxi skids wide, over the edge, Chintu Bhai reaches for his switch, and the trip is over
   var LOST = [["YOU LOST THE ROAD.", "CHINTU BHAI FOUND THE SKY."], ["JET, FIRST CLASS.", "THE FARE IS STILL RS 800."], ["WE COULDN'T SHOW A CRASH.", "SO HE ADDED WINGS."], ["BY DAY, A TAXI DRIVER.", "BY NIGHT, ALSO A TAXI DRIVER."], ["DANGER GAVE HIM WINGS.", "CHAI GAVE HIM THE IDEA."], ["AIRSPACE CLEARANCE?", "HE IS THE CLEARANCE."]];
   var FALLS = { full: [["skid", .6], ["leap", .55], ["panic", 1.9], ["calm", 2.1], ["switch", 1.2], ["wings", 1.9], ["fly", 3.1]], short: [["skid", .6], ["leap", .55], ["calm", 1.5], ["wings", 1.4], ["fly", 2.8]], bare: [["skid", .6], ["leap", .55], ["fly", 2.8]] };
+  var fell = 0;
   function over(c) {
-    G.st = "fall"; G.fallT = 0; G.fallK = 0; G.fallC = c; G.fallD = -segs[c.i - 1].side; G.falls++; G.mult = 1; G.fur = 0; G.hop = 0; G.vy = 0; G.win = null; G.drift = 0; music(false); sfx("drift"); buzz(120); say(SHOUT.fall[G.falls % 2], 1.2); pops = [];
-    G.fallL = FALLS[!have(FALLART) ? "bare" : G.falls === 1 ? "full" : "short"]; var n = +(store("hth_px_falls") || 0); G.fallCap = LOST[n % LOST.length]; store("hth_px_falls", String((n + 1) % LOST.length));      // another line each time
-    G.spared = G.charm > 0; if (G.spared) G.charm--;
+    G.st = "fall"; G.fallT = 0; G.fallK = 0; G.fallC = c; G.fallD = c.dir || -segs[c.i - 1].side; G.falls++; G.mixT = 0; G.mult = 1; G.fur = 0; G.hop = 0; G.vy = 0; G.win = null; G.drift = 0; music(false); sfx("drift"); buzz(120); say(SHOUT.fall[fell % 2], 1.2); pops = [];
+    G.fallL = FALLS[!have(FALLART) ? "bare" : !fell++ ? "full" : "short"]; var n = +(store("hth_px_falls") || 0); G.fallCap = LOST[n % LOST.length]; store("hth_px_falls", String((n + 1) % LOST.length));      // another line each time
   }
   function fallStep(dt) {
     var p = G.fallL[G.fallK], t0 = G.fallT, t = G.fallT += dt; function at(x) { return t0 < x && t >= x; }
@@ -605,25 +610,59 @@ window.HTH.startGame = function () {
     if (t >= p[1]) fallNext();
   }
   function fallNext() {
-    G.fallT = 0; if (++G.fallK >= G.fallL.length) { landed(); return; } var n = G.fallL[G.fallK][0]; parts = []; pops = []; G.say = null;
+    if (G.fallK >= G.fallL.length - 1) { G.fell = 1; end(false); return; } G.fallT = 0; G.fallK++; var n = G.fallL[G.fallK][0]; parts = []; pops = []; G.say = null;
     sfx({ leap: "fall", panic: "scream", calm: "tick", switch: "tick", wings: "wings", fly: "jet" }[n]);
-  }
-  function landed() {
-    var c = G.fallC, k = choices.indexOf(c), prev = k > 0 ? choices[k - 1].i + 6 : 0, to = Math.max(prev, G.from, c.i - 170); G.pos = to * SEG; G.st = "play"; G.whip = 0; G.dir = 0; G.speed = 1200; G.safe = 2.4; G.lane = 1; G.x = 0; G.shake = CALM ? 0 : .4; delete G.turned[c.i]; c.gone = 0;
-    clear(to, 45); onc = onc.filter(function (o) { return o.z / SEG < to || o.z / SEG > to + 70; }); sfx("land"); for (var d = 0; d < 12; d++) puff();
-    if (G.spared) pop("NIMBU-MIRCHI KEPT YOUR PILOT", MINT, 1, W / 2, H * .44, 1);
-    else { var who = G.crew.pop(); G.lost++; pop("-1 PILOT", RED, 2, W / 2, H * .50, 1); parts.push({ k: "walk", who: who, x: carX() + 46, y: H * CARY - 44, vx: 16, vy: 58, a: 1.7 }); if (G.crew.length) say(pick(SHOUT.off), 1.8); }
-    if (!G.crew.length) { end(false); return; } music(true); pop("BACK ON THE ROAD", CREAM, 1, W / 2, H * .30, 1);
   }
   function end(won) {
     var ps = Math.max(plane(), G.top), km = toGo(ps); G.st = won ? "won" : "over"; G.endT = 0; G.kmLeft = won ? 0 : km; G.done = (Math.min(TOTAL, ps * MPS) - G.from * MPS) / 1000; music(false); beat = .1; sfx(won ? "win" : "over");
     G.high = height(Math.min(ps, N - 61)); G.newHigh = G.high > high; if (G.newHigh) { high = G.high; store("hth_px_high", String(high)); }
-    G.clean = won && !G.from && mode === "full" && !G.lost && G.crew.length === SEATS; if (won) { film = true; store("hth_film", "1"); }
+    G.clean = won && !G.from && mode === "full" && !G.lost && G.crew.length === SEATS;
     if (won) G.score += G.crew.length * 500; G.newBest = G.score > best; if (G.newBest) { best = G.score; store("hth_px_best", String(best)); }
-    G.resume = won ? 0 : G.check;
-    var run = G; setTimeout(function () { if (G !== run || !running) return; card(won ? "won" : "over"); }, CALM ? 600 : won ? 3000 : 1500);
+    G.resume = won ? 0 : G.check; G.up = G.crew.length;
+    var run = G; setTimeout(function () { if (G !== run || !running) return; if (won && have(ENDART)) showFilm(run); else card(won ? "won" : "over"); }, CALM || G.fell ? 600 : won ? 3000 : 1500);        // up at Billing the ending plays by itself
   }
   function plane() { return (G.pos + CARZ) / SEG | 0; }
+
+  function mile(k) {                                                   // a milestone: height, and a chai stop to start again from
+    var s = segs[k]; if (!s || !s.km || s.km >= G.lastKm) return; G.lastKm = s.km;
+    if (STOPS.indexOf(s.km) >= 0) { G.check = s.km; pop("CHAI STOP: " + s.km + " KM", AMBER, 2, W / 2, H * .30, 1); if (G.crew.length < SEATS) { G.crew.push(PILOTS[rnd() * 3 | 0]); G.picked++; pop("+1 PILOT", MINT, 2, W / 2, H * .50, 1); say(pick(SHOUT.on), 1.5); } sfx("up"); }
+    else pop(height(k) + " M UP", CREAM, 2, W / 2, H * .30, 1); sfx("mile");
+  }
+
+  // ---------- hairpins: the road really goes round, and the taxi only turns while its side is held ----------
+  // Seen from above, with the turn always to the "in" side: the road comes up along x = 0, goes round (BR, 0) and leaves along x = 2 BR.
+  function bendV() { return mode === "easy" ? 2900 : 3600 * (1 + .3 * plane() / N); }
+  function lane3(x, z) { if (z <= 0) return x < BR ? { inn: x, al: z } : { inn: 2 * BR - x, al: Math.PI * BR - z }; return { inn: BR - Math.sqrt((x - BR) * (x - BR) + z * z), al: Math.atan2(z, BR - x) * BR }; }
+  function spot(al, inn) { if (al < 0) return [inn, al]; if (al > Math.PI * BR) return [2 * BR - inn, Math.PI * BR - al]; var th = al / BR, q = BR - inn; return [BR - q * Math.cos(th), q * Math.sin(th)]; }
+  function rise(al) { return [Math.max(0, Math.min(1, 1.25 - al / (Math.PI * BR) * 1.9)), Math.max(0, Math.min(1, al / (Math.PI * BR) * 2.4 - 1.25))]; }     // the hill: inside before the bend, outside after it
+  function bendStart(c, ps) {
+    var b = G.bend = { c: c, t: -c.dir, x: 0, z: -NEAR * SEG, a: 0, av: 0, v: G.speed, lift: 0, al: 0, worst: 0, sp: [], learn: store("hth_bent") !== "1" }, P = Math.PI * BR, al, r;
+    G.mixT = MIX; G.old = null; G.win = null; sfx("window"); makeWay(ps, c); if ((G.told = (G.told || 0) + 1) <= 2) say(b.t < 0 ? "LEFT, BHAIYA!" : "RIGHT, BHAIYA!", 1.4);
+    function put(k, al, inn, o) { var q = spot(al, inn); o = o || {}; o.k = k; o.x = q[0]; o.z = q[1]; b.sp.push(o); return o; }
+    for (al = -9300; al < P * .56; al += 600) put("stone", al, -1660); for (al = P * .62; al < P + 9000; al += 600) put("stone", al, 1660);
+    [.10, .24, .38, .52].forEach(function (f) { put("chev", P * f, -1980, { size: 1.6, flip: c.dir > 0 }); }); put("flags", P * .62, -2050);
+    for (al = -9000; al < P * .5; al += 1150) { r = rise(al)[0]; if (r > .45) put(rnd() < .6 ? "deodar" : "pine", al, 2350 + rnd() * 500, { rise: ROCKH * r }); }
+    for (al = P * .72; al < P + 9000; al += 1150) { r = rise(al)[1]; if (r > .45) put(rnd() < .6 ? "deodar" : "pine", al, -2350 - rnd() * 600, { rise: ROCKH * r }); }
+    [.20, .34, .48, .62, .76].forEach(function (f) { put("chai", P * f, GOODL, { high: .14, al: P * f }); });                                                   // chai shows the good line
+  }
+  function bendStep(dt) {                                            // true = the taxi is in the bend, nothing else moves
+    var b = G.bend, h = held(), ok = h === b.t, P = Math.PI * BR; if (h) moved = true;           // letting go later is not a tap
+    b.wrong = h && !ok; b.lift += ((b.fin ? 0 : 1) - b.lift) * Math.min(1, dt * (b.fin ? 6 : 3));
+    b.wait = b.learn && !ok && (b.arc ? -lane3(b.x, b.z).inn > 500 : b.z > -900) && !b.fin; if (b.wait) { G.speed = Math.min(G.speed, bendV()); return true; }      // the very first bend stands still until the side is held
+    if (ok && !b.on) { b.on = 1; sfx("drift"); if (b.arc && !b.said) { b.said = 1; say(pick(SHOUT.turn), 1.2); } } if (!ok) b.on = 0; if (!b.arc) return false;
+    b.v += (bendV() - b.v) * Math.min(1, dt * 3); G.speed = b.v; G.safe = Math.max(0, G.safe - dt); if (G.hop > 0) { G.hop = Math.max(0, G.hop - dt * 3); G.vy = 0; }
+    var w = lane3(b.x, b.z), ph = Math.max(0, Math.min(Math.PI, w.al / BR)), most = b.v / BR * 2.3 * dt; if (ph > Math.PI * .86 && !b.fin) { b.fin = 1; sfx("up"); }
+    if (ok || b.fin) { var want = ph + Math.max(-.6, Math.min(.6, (GOODL * (b.fin ? .3 : 1) - w.inn) / 1500)); b.a += Math.max(-most, Math.min(most, want - b.a)); b.skid = .25; } else if (b.wrong) b.a -= b.v / BR * .8 * dt; else if (w.inn > 700) b.a = Math.min(b.a, ph);
+    b.x += Math.sin(b.a) * b.v * dt; b.z += Math.cos(b.a) * b.v * dt; b.av += (b.a - b.av) * Math.min(1, dt * 8); w = lane3(b.x, b.z); b.al = w.al; if (w.inn > 1000) { var q = spot(w.al, 1000); b.x = q[0]; b.z = q[1]; w.inn = 1000; }
+    var out = -w.inn / ROADW; b.worst = Math.max(b.worst, out); G.x = b.t * w.inn / ROADW; G.dir = b.t; if (b.skid > 0) { b.skid -= dt; if (Math.random() < dt * 45) smoke(); if ((b.snd = (b.snd || 0) + dt) > .55 && !b.fin) { b.snd = 0; sfx("tyre"); } }
+    b.sp.forEach(function (c) { if (c.k !== "chai" || c.done || w.al < c.al) return; c.done = 1; if (Math.abs(w.inn - GOODL) < 620) { G.chai++; G.score += 10; pop("+1", CREAM, 1, W / 2 + (Math.random() * 30 - 15), H * .64); sfx("chai", b.cups = (b.cups || 0) + 1); fill(.02); } });
+    if (out > .55 && !ok && !CALM) G.shake = Math.max(G.shake, .12); if (out > 1.06) { over(b.c); return true; }
+    if (b.fin && w.al >= P + 900 && Math.abs(b.a - Math.PI) < .06) bendDone(); return true;
+  }
+  function bendDone() {
+    var b = G.bend, c = b.c, clean = b.worst < .5, k; c.gone = 1; b.al = Math.PI * BR - b.z; b.a = b.av = Math.PI; G.old = b; G.mixT = MIX; G.bend = null; G.dir = 0; G.pos = (c.i + 1) * SEG - b.z - CARZ; for (k = c.i; k <= plane(); k++) mile(k); if (plane() > G.top) G.top = plane();
+    G.lane = 0; LANES.forEach(function (l, n) { if (Math.abs(l - G.x) < Math.abs(LANES[G.lane] - G.x)) G.lane = n; }); G.drifts++; if (clean) G.perfect++; good(clean ? "CLEAN TURN" : b.worst > .85 ? "PHEW! TURN" : "TURN", clean ? 200 : 100); fill(.15); pop(c.no + " OF 13", CREAM, 2, W / 2, H * .33, 1); store("hth_bent", "1");
+  }
 
   // ---------- one step ----------
   function update(dt) {
@@ -631,35 +670,32 @@ window.HTH.startGame = function () {
     parts.forEach(function (q) { q.a -= dt; q.x += (q.vx || 0) * dt; q.y += (q.vy || 0) * dt; if (q.k === "dust") q.r += dt * 4; }); parts = parts.filter(function (q) { return q.a > 0; });
     if (G.st === "title") { G.t += dt; return; }
     if (G.st === "intro") { var was = G.t; G.t += dt; var n0 = G.fresh ? 1.3 : 9.2; if (G.t > n0) { var a = (was - n0) / .55 | 0, b = (G.t - n0) / .55 | 0; if (a !== b || was <= n0) { if (b < 3) { pop(String(3 - b), CREAM, 5, W / 2, H * .34, 1); sfx("tick"); } else { pop("CHALO!", AMBER, 4, W / 2, H * .34, 1); sfx("go"); G.st = "play"; music(true); } } } G.speed = 900; G.pos += G.speed * dt; return; }
-    if (G.st === "over" || G.st === "won") { G.endT += dt; G.speed *= Math.pow(G.st === "won" ? .45 : .1, dt); if (plane() < N - 12) G.pos += G.speed * dt; return; }
+    if (G.st === "over" || G.st === "won") { G.endT += dt; if (G.fell) return; G.speed *= Math.pow(G.st === "won" ? .45 : .1, dt); if (plane() < N - 12) G.pos += G.speed * dt; return; }
     if (G.st === "film") { filmStep(dt); return; }
     if (G.st === "fall") { fallStep(dt); return; }
     if (G.st !== "play") return;
+    if (G.mixT > 0) { G.mixT = Math.max(0, G.mixT - dt); if (G.old) { G.old.x += Math.sin(G.old.a) * G.old.v * dt; G.old.z += Math.cos(G.old.a) * G.old.v * dt; } }
+    if (G.bend && bendStep(dt)) return;
     var fur = G.furT > 0; if (fur) { G.furT -= dt; if (G.furT <= 0) { G.fur = 0; beat = .1; } }
-    G.speed += (G.max * (fur ? 1.4 : 1) * (1 + (plane() / N) * (mode === "easy" ? .45 : .7)) - G.speed) * Math.min(1, dt * 1.3); var old = plane(); G.pos += G.speed * dt; G.safe = Math.max(0, G.safe - dt);
+    G.speed += ((G.bend ? bendV() * 1.25 : G.max * (fur ? 1.4 : 1) * (1 + (plane() / N) * (mode === "easy" ? .45 : .7))) - G.speed) * Math.min(1, dt * (G.bend ? 2.4 : 1.3)); var old = plane(); G.pos += G.speed * dt; G.safe = Math.max(0, G.safe - dt);
     G.x += (LANES[G.lane] - G.x) * Math.min(1, dt * 13);
     if (G.buf > 0) G.buf -= dt; if (G.land > 0) G.land -= dt;
     if (G.hop > 0) { G.hop += G.vy * dt - AIRG * dt * dt / 2; G.vy -= AIRG * dt; if (G.hop <= 0) { G.hop = 0; G.vy = 0; G.land = .16; sfx("land"); if (!CALM) G.shake = Math.max(G.shake, .16); for (var d = 0; d < 10; d++) puff(); if (G.buf > 0) jump(); } }
     if (G.late) { G.late.t -= dt; if (G.late.t <= 0) { G.late = null; bump("SWIPE UP AT THE YELLOW LINE"); if (G.st !== "play") return; } }
-    if (G.whip > 0) G.whip = Math.max(0, G.whip - dt * 1.9); if (G.drift > 0) { G.drift = Math.max(0, G.drift - dt); if (Math.random() < dt * 50) smoke(); }
-    var ps = plane(), pz = G.pos + CARZ, le = choice(ps); if (ps > G.top) G.top = ps;
-    // a short moment to choose: left, right, or straight on (= do nothing)
-    if (le && !le.gone && le.i - ps <= WIN && le.i - ps > 10 && !G.win) { G.win = { c: le, a: ps, pick: null }; sfx("window"); makeWay(ps, le); if (!le.dir) { if (!G.toldF) { G.toldF = 1; say("STRAIGHT ON!", 1.2); } } else if ((G.told = (G.told || 0) + 1) <= 2) say(le.dir > 0 ? "LEFT, BHAIYA!" : "RIGHT, BHAIYA!", 1.2); }
-    if (le && le.i - ps <= 10 && !le.gone) {
-      le.gone = 1; var w = G.win || {}, got = w.pick == null ? 0 : w.pick, ok = got === -le.dir || (fur && !!le.dir && !got); G.win = null;
-      if (!ok && (le.dir || got === le.valley)) { over(le); return; }
-      if (!le.dir) { if (ok) { good("ON THE ROAD", 50); fill(.05); } else { bump("A VILLAGE WALL. GO STRAIGHT ON"); if (G.st !== "play") return; } }
-      else {                                                          // round the hairpin, sideways
-        G.dir = le.dir; G.whip = 1; G.drift = DRIFT; G.pos = (le.i + 2) * SEG - CARZ + 1; ps = old = plane(); G.flash = CALM ? 0 : .12; sfx("drift"); G.drifts++; var fast = w.when != null && w.when < .5; if (fast) G.perfect++;
-        good(fast ? "QUICK DRIFT" : "DRIFT", fast ? 200 : 100); fill(.15); say(pick(SHOUT.turn), 1.2); pop(le.no + " OF 13", CREAM, 2, W / 2, H * .33, 1);
-      }
+        var ps = plane(), pz = G.pos + CARZ, le = choice(ps); if (ps > G.top) G.top = ps;
+    if (le && le.dir && !le.gone && !G.bend && le.i - ps <= NEAR) bendStart(le, ps);
+    if (G.bend && !G.bend.arc) { var bd = G.bend; bd.x = bd.t * G.x * ROADW; bd.z = pz - (bd.c.i + 1) * SEG; bd.v = G.speed; if (bd.z >= 0) { bd.arc = 1; G.pos = (bd.c.i + 1) * SEG - CARZ; ps = Math.min(ps, bd.c.i); } }
+    // a village track beside the road: hands off = straight on; holding a side for a moment takes the track
+    if (le && !le.dir && !le.gone && le.i - ps <= WIN && le.i - ps > 10 && !G.win) { G.win = { c: le, a: ps, pick: null, h: 0 }; sfx("window"); makeWay(ps, le); if (!G.toldF) { G.toldF = 1; say("STRAIGHT ON!", 1.2); } }
+    if (G.win) { var hd = held(); G.win.h = hd ? G.win.h + dt : 0; if (hd) moved = true; if (G.win.h > .35 && G.win.pick == null) { G.win.pick = hd; sfx("chai", 4); } }
+    if (le && !le.dir && le.i - ps <= 10 && !le.gone) {
+      le.gone = 1; var got = (G.win && G.win.pick) || 0; G.win = null; if (got === le.valley) { over(le); return; }
+      if (!got) { good("ON THE ROAD", 50); fill(.05); } else { bump("A VILLAGE WALL. GO STRAIGHT ON"); if (G.st !== "play") return; }
     }
     onc.forEach(function (o) { o.z -= o.sp * dt; });
     for (var k = Math.max(0, old); k <= ps; k++) {
       var s = segs[k]; if (!s) continue;
-      if (s.km && s.km < G.lastKm) {
-        G.lastKm = s.km; if (STOPS.indexOf(s.km) >= 0) { G.check = s.km; pop("CHAI STOP: " + s.km + " KM", AMBER, 2, W / 2, H * .30, 1); if (G.crew.length < SEATS) { G.crew.push(PILOTS[rnd() * 3 | 0]); G.picked++; pop("+1 PILOT", MINT, 2, W / 2, H * .50, 1); say(pick(SHOUT.on), 1.5); } sfx("up"); }
-        else pop(height(k) + " M UP", CREAM, 2, W / 2, H * .30, 1); sfx("mile"); }
+      mile(k);
       if (s.chai && !s.chai.done && Math.abs(LANES[s.chai.lane] - G.x) < .34 && Math.abs(G.hop - s.chai.high) < .75) { s.chai.done = 1; G.chai++; G.run = G.clock - (G.lastChai || 0) < 1 ? G.run + 1 : 0; G.lastChai = G.clock; G.score += 10; pop("+1", CREAM, 1, W / 2 + (Math.random() * 30 - 15), H * .64); sfx("chai", G.run); fill(.02); }
       var ah = segs[k + 20] && segs[k + 20].hit; if (ah && ah.k === "hole" && (ah.all || ah.lane === G.lane) && (G.hint || 0) < 3) { G.hint = (G.hint || 0) + 1; pop("SWIPE ↑ AT THE LINE", AMBER, 1, W / 2, H * .44, 1); }
       var h = s.hit; if (!h || h.done) continue; var near = h.all || (h.two ? [h.lane, h.lane + 1] : [h.lane]).some(function (l) { return Math.abs(LANES[l] - G.x) < .36; });
@@ -678,32 +714,39 @@ window.HTH.startGame = function () {
     G.score += (ps - old) * .25; if (Math.random() < dt * (fur ? 40 : 7)) puff();
     if (ps >= N - 60) end(true);
   }
-  var AIR = .8, AIRG = 8 / (AIR * AIR), WIN = 48, DRIFT = .85, LIFT = 60;        // a hop: 0.8 seconds in the air, over half the taxi's own height
-  // the lane can't be changed while the sign is up: taxis coming down change lane in time, and none waits unseen behind the bend
+  var AIR = .8, AIRG = 8 / (AIR * AIR), WIN = 48, LIFT = 60;        // a hop: 0.8 seconds in the air, over half the taxi's own height
+  // the lane can't be changed at a bend or a fork: taxis coming down change lane in time, and none waits unseen behind the bend
   function makeWay(ps, le) {
     onc = onc.filter(function (o) { var z = o.z / SEG; return !(le.dir && z > le.i - 2 && z < le.i + 90); });
     onc.forEach(function (o) { var z = o.z / SEG - ps; if (z > 8 && z < 90 && o.lane === G.lane) o.lane = G.lane === 1 ? (Math.random() < .5 ? 0 : 2) : 1; });
   }
   function jump() { G.vy = AIRG * AIR / 2; G.hop = .0001; G.buf = 0; G.late = null; sfx("hop"); }
   function hopped(best) { G.hops++; good(best ? "PERFECT HOP" : "HOP", best ? 100 : 50); fill(best ? .15 : .08); }
-  function smoke() { var s = Math.random() < .5 ? -1 : 1; parts.push({ k: "dust", x: carX() + s * 34 + G.dir * 10, y: H * CARY - 4, vx: G.dir * 46 + s * 8, vy: -6, r: 2.4, a: .6, c: "#E8E4DC" }); if (parts.length > 70) parts.shift(); }
+  function smoke() { var s = Math.random() < .5 ? -1 : 1; parts.push({ k: "dust", x: carX() + s * 34 - G.dir * 8, y: H * CARY - 4, vx: -G.dir * 46 + s * 8, vy: -6, r: 2.4, a: .6, c: "#E8E4DC" }); if (parts.length > 70) parts.shift(); }
   function puff() { var s = Math.random() < .5 ? -1 : 1; parts.push({ k: "dust", x: carX() + s * 34 + Math.random() * 6 - 3, y: H * CARY - 3, vx: s * 16, vy: 14, r: 1.4, a: .4 }); if (parts.length > 60) parts.shift(); }
   function carX() { return Math.round(W / 2 + (G.x || 0) * 17); }
 
   // ---------- controls: swipe, tap the sides, or arrow keys ----------
-  var sx = 0, sy = 0, down = false, moved = false;
+  // At a hairpin the side is HELD: a pad, anywhere on that half of the screen, a swipe that stays down, or an arrow key
+  var sx = 0, sy = 0, down = false, moved = false, pid = null, side = 0, keyd = 0;
   function pt(e) { return EMB && EMB.pt ? EMB.pt(e) : { x: e.clientX, y: e.clientY }; }       // on the page the game may be turned to stay upright on the phone
-  cv.addEventListener("pointerdown", function (e) { var p = pt(e); sx = p.x; sy = p.y; down = true; moved = false; });
-  cv.addEventListener("pointermove", function (e) { if (!down || moved) return; var p = pt(e), dx = p.x - sx, dy = p.y - sy; if (Math.abs(dx) > 24 && Math.abs(dx) > Math.abs(dy)) { act(dx > 0 ? 1 : -1); moved = true; } else if (dy < -24) { act(0); moved = true; } });
-  cv.addEventListener("pointerup", function (e) { if (down && !moved) { var f; if (EMB && EMB.pt) f = (pt(e).x - cv.offsetLeft - cv.offsetParent.offsetLeft) / cv.offsetWidth; else { var r = cv.getBoundingClientRect(); f = (e.clientX - r.left) / r.width; } act(f < .36 ? -1 : f > .64 ? 1 : 0); } down = false; });
-  cv.addEventListener("pointercancel", function () { down = false; });
-  addEventListener("keydown", function (e) { var d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: 0, " ": 0 }[e.key]; if (d === undefined || G.paused || (G.st !== "play" && G.st !== "film" && G.st !== "fall")) return; e.preventDefault(); act(d); });
+  function across(e) { if (EMB && EMB.pt) return (pt(e).x - cv.offsetLeft - cv.offsetParent.offsetLeft) / cv.offsetWidth; var r = cv.getBoundingClientRect(); return (e.clientX - r.left) / r.width; }
+  function held() { return down ? side : keyd; }
+  cv.addEventListener("pointerdown", function (e) { var p = pt(e); pid = e.pointerId; sx = p.x; sy = p.y; down = true; moved = false; side = across(e) < .5 ? -1 : 1; });
+  cv.addEventListener("pointermove", function (e) {
+    if (!down || e.pointerId !== pid) return; var p = pt(e), dx = p.x - sx, dy = p.y - sy;
+    if (Math.abs(dx) > 24 && Math.abs(dx) > Math.abs(dy)) { side = dx > 0 ? 1 : -1; if (!moved) act(side); moved = true; sx = p.x - side * 24; sy = p.y; } else if (dy < -24 && !moved) { act(0); moved = true; }
+  });
+  cv.addEventListener("pointerup", function (e) { if (e.pointerId !== pid) return; if (down && !moved) { var f = across(e); act(f < .36 ? -1 : f > .64 ? 1 : 0); } down = false; });
+  cv.addEventListener("pointercancel", function () { down = false; }); addEventListener("blur", function () { down = false; keyd = 0; });
+  addEventListener("keydown", function (e) { var d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: 0, " ": 0 }[e.key]; if (d === undefined || G.paused || (G.st !== "play" && G.st !== "film" && G.st !== "fall")) return; if (G.st === "film" && (G.asked || e.target.tagName === "BUTTON")) return; e.preventDefault(); if (d) keyd = d; if (!e.repeat) act(d); });
+  addEventListener("keyup", function (e) { if ((e.key === "ArrowLeft" && keyd < 0) || (e.key === "ArrowRight" && keyd > 0)) keyd = 0; });
   function act(d) {
     if (G.paused) return;
     if (G.st === "film") { if (G.t > .4) filmNext(); return; }
     if (G.st === "fall") { if (G.fallT > .35 && G.fallK > 1) fallNext(); return; }                  // seen it before? a tap moves on
-    if (G.st !== "play") return; if (d === 0) { if (G.late) { G.late = null; jump(); hopped(false); return; } if (G.hop <= 0) jump(); else G.buf = .2; return; }
-    if (G.win) { if (G.win.pick == null) { var w = G.win; w.pick = d; w.when = (plane() - w.a) / (WIN - 10); sfx("chai", 4); } return; }
+    if (G.st !== "play" || G.bend) return; if (d === 0) { if (G.late) { G.late = null; jump(); hopped(false); return; } if (G.hop <= 0) jump(); else G.buf = .2; return; }
+    if (G.win) return;
     G.lane = Math.max(0, Math.min(2, G.lane + d));
   }
 
@@ -713,11 +756,12 @@ window.HTH.startGame = function () {
   function mix(c, f) { if (!f) return c; var a = FOG[f]; return (0xff000000 | ((c >> 16 & 255) * (1 - a) + HAZE[2] * a) << 16 | ((c >> 8 & 255) * (1 - a) + HAZE[1] * a) << 8 | ((c & 255) * (1 - a) + HAZE[0] * a)) >>> 0; }
   function col(hex) { return (0xff000000 | parseInt(hex.slice(5, 7), 16) << 16 | parseInt(hex.slice(3, 5), 16) << 8 | parseInt(hex.slice(1, 3), 16)) >>> 0; }
   function C6(h) { return FOG.map(function (_, i) { return mix(col(h), i); }); }
-  var P = { road: C6("#7C736B"), road2: C6("#766D66"), dark: C6("#665E58"), lite: C6("#8E857B"), line: C6("#E9E2D0"), dirt: C6("#A58A5E"), dirt2: C6("#947A52"), lip: C6("#5C5336"), hop: C6("#F5B13D"), g1: C6("#59702F"), g2: C6("#4A6029"), g3: C6("#6E8438"), g4: C6("#3B4E24") };
+  var P_, P = P_ = { road: C6("#7C736B"), road2: C6("#766D66"), dark: C6("#665E58"), lite: C6("#8E857B"), line: C6("#E9E2D0"), dirt: C6("#A58A5E"), dirt2: C6("#947A52"), lip: C6("#5C5336"), hop: C6("#F5B13D"), g1: C6("#59702F"), g2: C6("#4A6029"), g3: C6("#6E8438"), g4: C6("#3B4E24") };
   function rect(x, y, w, h, c) { x |= 0; y |= 0; var x1 = Math.min(W, x + w), y1 = Math.min(H, y + h); for (var j = Math.max(0, y); j < y1; j++) for (var i = Math.max(0, x); i < x1; i++) u32[j * W + i] = c; }
+  var ZB = null, ZT = null, curZ = 0;                                             // how far the hill is in each column, and where its top is
   function blit(t, f, X, Y, w, h, flip, fog, ghost) {                         // a sprite: feet at X (centre), Y (bottom)
     if (!t) return; w = Math.round(w); h = Math.round(h); if (h < 2 || w < 1) return; var x0 = Math.round(X - w / 2), y0 = Math.round(Y - h), fx = t.fw / w, fy = t.h / h, off = (f || 0) * t.fw, d = t.d;
-    for (var y = Math.max(0, -y0); y < h && y0 + y < H; y++) { var row = (y * fy | 0) * t.w + off, o = (y0 + y) * W + x0; for (var x = Math.max(0, -x0); x < w && x0 + x < W; x++) { if (ghost && (x + y) % 2) continue; var u = x * fx | 0, c = d[row + (flip ? t.fw - 1 - u : u)]; if (c >>> 24 > 127) u32[o + x] = fog ? mix(c, fog) : c; } }
+    for (var y = Math.max(0, -y0); y < h && y0 + y < H; y++) { var row = (y * fy | 0) * t.w + off, o = (y0 + y) * W + x0; for (var x = Math.max(0, -x0); x < w && x0 + x < W; x++) { if (ghost && (x + y) % 2) continue; if (ZB && curZ > ZB[x0 + x] && y0 + y >= ZT[x0 + x]) continue; var u = x * fx | 0, c = d[row + (flip ? t.fw - 1 - u : u)]; if (c >>> 24 > 127) u32[o + x] = fog ? mix(c, fog) : c; } }
   }
   function tri(ax, ay, au, av, bx, by, bu, bv, cx, cy, cu, cv_, shade) {           // one textured (or grassy) triangle
     var y0 = Math.max(0, Math.ceil(Math.min(ay, by, cy))), y1 = Math.min(H - 1, Math.floor(Math.max(ay, by, cy))), D = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy); if (!D || y1 < y0) return;
@@ -755,9 +799,9 @@ window.HTH.startGame = function () {
     }
   }
   function thing(k, a, x, o, f) {
-    var t = T[k]; if (!t) return; var h = SIZE[k] * a.s * W / 2, w = h * t.fw / t.h, X = a.X + a.w * x, Y = a.Y, fr = 0;
+    var t = T[k]; if (!t) return; var h = SIZE[k] * (o.size || 1) * a.s * W / 2, w = h * t.fw / t.h, X = a.X + a.w * x, Y = a.Y, fr = 0;
     if (o.up) { var q = (Math.abs(x) - 1.15); Y -= (q < ROCKL ? q / ROCKL * ROCKH : ROCKH + (q - ROCKL) / TOPL * TOPH) * a.s * H / 2; }
-    if (o.low) Y += h * o.low; if (o.high) Y -= o.high * 700 * a.s * W / 2;
+    if (o.rise) Y -= o.rise * a.s * H / 2; if (o.low) Y += h * o.low; if (o.high) Y -= o.high * 700 * a.s * W / 2;
     if (k === "cow") fr = ((G.clock || 0) * .8 + (o.ph || 0) | 0) % 2; if (k.indexOf("p-") === 0) fr = [0, 1, 2, 1][((G.clock || 0) * 6 + (o.ph || 0) | 0) % 4];
     if (o.road && h > 8) { var sw = Math.round(w * .9), sh = Math.max(1, h * .07 | 0); for (var y = 0; y < sh; y++) for (var i = 0; i < sw; i++) { var px = (X - sw / 2 + i) | 0, py = (a.Y - 1 + y) | 0; shade(px, py); } }
     blit(t, fr, X, Y, w, h, o.flip, f);
@@ -769,8 +813,8 @@ window.HTH.startGame = function () {
   function dot(x, y, c) { if (x >= 0 && x < W && y >= 0 && y < H) u32[(y | 0) * W + (x | 0)] = col(c); }
   function shade(x, y) { if (x < 0 || x >= W || y < 0 || y >= H) return; var o = (y | 0) * W + (x | 0), c = u32[o]; u32[o] = (0xff000000 | (c >> 16 & 255) * .55 << 16 | (c >> 8 & 255) * .55 << 8 | (c & 255) * .55) >>> 0; }
   function taxi(X, Y, scale) {
-    var t = T["car-alto"], lean = (LANES[G.lane] - G.x) * 3 + (G.now || 0) * .3 - (G.whip > 0 ? G.dir * 2 * G.whip : 0), f = lean < -.28 ? 0 : lean > .28 ? 2 : 1, dr = G.drift > 0 ? 1 - G.drift / DRIFT : 0, y = Y - Math.round((G.hop || 0) * LIFT) + (G.land > 0 ? 2 : 0) - (G.st === "play" && !CALM && (G.clock * 9 | 0) % 2 ? 1 : 0);
-    if (dr) { f = dr < .72 ? (G.dir > 0 ? 0 : 2) : dr < .88 ? (G.dir > 0 ? 2 : 0) : 1; X += Math.round(Math.sin(Math.min(1, dr / .8) * Math.PI) * 26) * G.dir; for (var sk = 0; sk < 34; sk++) [-32, 30].forEach(function (o) { for (var q = 0; q < 4; q++) shade(X + o + q + Math.round(sk * .55 * (1 - dr)) * G.dir, Y - 2 + sk); }); }   // nose into the bend, tail out, then a flick back
+    var t = T["car-alto"], lean = (LANES[G.lane] - G.x) * 3 + (G.now || 0) * .3, f = lean < -.28 ? 0 : lean > .28 ? 2 : 1, B = G.bend, y = Y - Math.round((G.hop || 0) * LIFT) + (G.land > 0 ? 2 : 0) - (G.st === "play" && !CALM && (G.clock * 9 | 0) % 2 ? 1 : 0);
+    if (B && (B.on || B.fin)) { f = B.t > 0 ? 2 : 0; X -= Math.round(B.t * Math.max(0, Math.min(1, (B.a - B.av) * 3)) * 7); if (B.arc && !B.fin) for (var sk = 0; sk < 40; sk++) [-32, 30].forEach(function (o) { for (var q = 0; q < 4; q++) shade(X + o + q - Math.round(sk * sk * .012 + sk * .2) * B.t, Y - 2 + sk); }); }   // nose into the bend, tail out, two black lines behind
     if (G.st !== "fall") for (var j = 0; j < 7; j++) { var sw = Math.round((40 - (G.hop || 0) * 12)) + Math.min(j, 6 - j) * 2; for (var i = -sw; i < sw; i++) shade(X + i, Math.round(Y) - 6 + j); }
     blit(t, f, X, y, t.fw, t.h, 0, 0, G.safe > 0 && (G.clock * 8 | 0) % 2);
     var dx = [10, 0, -12][f], ox = X - 48 + dx, oy = y - t.h, put = [[30, 33], [25, 38], [43, 38], [61, 38]], top = oy + 47;
@@ -779,14 +823,14 @@ window.HTH.startGame = function () {
   }
   function scene() {
     var cz = G.pos || 0, base = Math.min(N - 2, cz / SEG | 0), pct = (cz % SEG) / SEG, bs = segs[base]; G.now = bs.curve;
-    var cy = bs.y1 + (bs.y2 - bs.y1) * pct + CAMH + (CALM ? 0 : (G.hop || 0) * 210), cx = (G.x || 0) * ROADW * .88; if (G.st === "play" || G.st === "intro" || G.st === "menu") sky -= bs.curve * (G.speed || 0) / SEG * .016; if (G.whip > 0) sky += -G.dir * G.whip * 5;
+    var cy = bs.y1 + (bs.y2 - bs.y1) * pct + CAMH + (CALM ? 0 : (G.hop || 0) * 210), cx = (G.x || 0) * ROADW * .88; if (G.st === "play" || G.st === "intro" || G.st === "menu") sky -= bs.curve * (G.speed || 0) / SEG * .016;
     backdrop(); labels = [];
-    var x = 0, dx = -(bs.curve * pct) - G.dir * 260 * (G.whip || 0) * (G.whip || 0), maxy = H + 400, vis = [], le = legEnd(base), stop = le ? le.i : N - 1;
+    var x = 0, dx = -(bs.curve * pct), maxy = H + 400, vis = [], le = legEnd(base), stop = le ? le.i : N - 1;
     for (var n = 0; n < DRAW; n++) { var i = base + n; if (i >= N || i > stop) break; var s = segs[i]; s.p1 = { x: x, y: s.y1, z: i * SEG }; s.p2 = { x: x + dx, y: s.y2, z: (i + 1) * SEG }; if (s.p1.z - cz < 260) { x += dx; dx += s.curve; continue; } proj(s.p1, cx, cy, cz); proj(s.p2, cx, cy, cz); x += dx; dx += s.curve; s.hid = s.p2.Y >= maxy; if (!s.hid) maxy = s.p2.Y; vis.push(s); }
     for (var k = vis.length - 1; k >= 0; k--) {
       var sg = vis[k], a = sg.p1, b = sg.p2, h = sg.side, f = fogOf(a.z - cz);
-      var wa = a.X + h * a.w * 1.15, wb = b.X + h * b.w * 1.15, ta = [wa + h * a.w * ROCKL, a.Y - a.s * ROCKH * H / 2], tb = [wb + h * b.w * ROCKL, b.Y - b.s * ROCKH * H / 2], ua = [ta[0] + h * a.w * TOPL, ta[1] - a.s * TOPH * H / 2], ub = [tb[0] + h * b.w * TOPL, tb[1] - b.s * TOPH * H / 2], u0 = sg.i * 24, u1 = u0 + 24;
-      if (!sg.top) { tri(ta[0], ta[1], u0, 0, tb[0], tb[1], u1, 0, ua[0], ua[1], u0, 160, { g: 1, f: f }); tri(tb[0], tb[1], u1, 0, ub[0], ub[1], u1, 160, ua[0], ua[1], u0, 160, { g: 1, f: f });
+      var wa = a.X + h * a.w * 1.15, wb = b.X + h * b.w * 1.15, k1 = sg.k, k2 = segs[sg.i + 1] && segs[sg.i + 1].side === h ? segs[sg.i + 1].k : sg.k, ta = [wa + h * a.w * ROCKL, a.Y - a.s * ROCKH * k1 * H / 2], tb = [wb + h * b.w * ROCKL, b.Y - b.s * ROCKH * k2 * H / 2], ua = [ta[0] + h * a.w * TOPL, ta[1] - a.s * TOPH * k1 * H / 2], ub = [tb[0] + h * b.w * TOPL, tb[1] - b.s * TOPH * k2 * H / 2], u0 = sg.i * 24, u1 = u0 + 24;
+      if (!sg.top && k1 + k2 > 0) { tri(ta[0], ta[1], u0, 0, tb[0], tb[1], u1, 0, ua[0], ua[1], u0, 160, { g: 1, f: f }); tri(tb[0], tb[1], u1, 0, ub[0], ub[1], u1, 160, ua[0], ua[1], u0, 160, { g: 1, f: f });
       tri(wa, a.Y, u0, 250, wb, b.Y, u1, 250, ta[0], ta[1], u0, 4, { f: f }); tri(wb, b.Y, u1, 250, tb[0], tb[1], u1, 4, ta[0], ta[1], u0, 4, { f: f }); }
       if (!sg.hid) roadRows(a, b, sg, cz, f);
       if (sg.end) [-.62, 0, .62].forEach(function (l) { var t = T.chev, hh = SIZE.chev * a.s * W / 2 * 1.6; blit(t, 0, a.X + a.w * l, a.Y, hh * t.w / t.h, hh, sg.end > 0, 0); });
@@ -800,6 +844,53 @@ window.HTH.startGame = function () {
       }
       for (var q = 0; q < onc.length; q++) { var oc = onc[q]; if (!oc.done && (oc.z / SEG | 0) === sg.i) thing(oc.f, a, LANES[oc.lane], { road: 1 }, f); }
     }
+  }
+
+  // ---------- the hairpin, painted as it is: every road pixel from the plan, the hill column by column ----------
+  function bendScene(b) {
+    var cHI = 900 + 430 * b.lift, FX = DEPTH * W / 2, FY = DEPTH * H / 2, hor = CARY * H - FY * cHI / CARZ, hi = cHI + (CALM ? 0 : (G.hop || 0) * 210), P = Math.PI * BR, w = lane3(b.x, b.z), ph = Math.max(0, Math.min(Math.PI, w.al / BR)), a = b.av;
+    var sa = Math.sin(a), ca = Math.cos(a), cx = b.x - .12 * w.inn * Math.cos(ph) - CARZ * sa, cz = b.z + .12 * w.inn * Math.sin(ph) - CARZ * ca, t = b.t, x, y, late_ = ph > 1.7; G.now = 0;
+    if (b.sky != null) sky += t * (a - b.sky) * 84; b.sky = a; backdrop(Math.round(hor - H * HOR)); labels = [];
+    for (y = Math.max(0, Math.floor(hor) + 1); y < H; y++) {                  // the road and the ground inside the bend
+      var z = FY * hi / (y - hor), f = fogOf(z), o = y * W, k = z / FX; if (z > SEG * DRAW) continue; var X0 = cx + sa * z, Z0 = cz + ca * z;
+      for (x = 0; x < W; x++) {
+        var v = (x - W / 2) * k * t, X = X0 + ca * v, Z = Z0 - sa * v, inn, al;
+        if (Z <= 0) { if (X < BR) { if (late_) continue; inn = X; al = Z; } else { inn = 2 * BR - X; al = P - Z; } } else { var ex = BR - X, rr = Math.sqrt(ex * ex + Z * Z); inn = BR - rr; if (inn < -1830) continue; al = inn < 1800 ? Math.atan2(Z, ex) * BR : 0; }
+        if (inn < -1830) continue; var u = inn / ROADW, q = u < 0 ? -u : u, c, zi = (al + 1e5) / 46 | 0;
+        if (inn > 1800) { var g0 = (((X / 100 | 0) * 73856093 ^ (Z / 100 | 0) * 19349663) >>> 7) & 7; c = g0 < 3 ? P_.g1[f] : g0 < 5 ? P_.g2[f] : g0 < 7 ? P_.g4[f] : P_.g3[f]; }
+        else if (q > 1.13) c = u < 0 ? P_.lip[f] : P_.dirt2[f];
+        else if (q > 1) c = ((zi * 31 ^ (u * 30 | 0) * 17) & 3) ? P_.dirt[f] : P_.dirt2[f];
+        else if (q > .925 && q < .962) c = P_.line[f];
+        else if (((al + 1e5) / 620 | 0) % 2 === 0 && q > .298 && q < .326) c = P_.line[f];
+        else { var n = (zi * 73856093 ^ ((u * 34 + 60) | 0) * 19349663) >>> 0; n = n % 41; c = n < 2 ? P_.dark[f] : n < 4 ? P_.lite[f] : q > .5 && q < .72 ? P_.road2[f] : P_.road[f]; }
+        u32[o + x] = c;
+      }
+    }
+    ZB = ZB_ && ZB_.length === W ? ZB_ : (ZB_ = new Float32Array(W)); ZT = ZT_ && ZT_.length === W ? ZT_ : (ZT_ = new Float32Array(W)); ZB.fill(1e9);
+    function wall(rad, inside) {                                   // the hill's rock face: a half circle with two straight sides
+      for (var x = 0; x < W; x++) {
+        var kx = (x - W / 2) / FX * t, dx = sa + ca * kx, dz = ca - sa * kx, best = 1e9, al = 0, px_ = cx - BR, A = dx * dx + dz * dz, B = px_ * dx + cz * dz, D = B * B - A * (px_ * px_ + cz * cz - rad * rad), m, Z;
+        if (D > 0) { D = Math.sqrt(D); m = inside ? (-B - D) / A : (-B + D) / A; Z = cz + dz * m; if (m > 60 && Z > 0) { best = m; al = Math.atan2(Z, -(px_ + dx * m)) * BR; } }
+        if (dx) { m = (-rad - px_) / dx; Z = cz + dz * m; if (m > 60 && m < best && Z <= 0) { best = m; al = Z; } m = (rad - px_) / dx; Z = cz + dz * m; if (m > 60 && m < best && Z <= 0) { best = m; al = P - Z; } }
+        if (best > SEG * DRAW) continue; var r = rise(al)[inside ? 0 : 1]; if (r <= 0) continue;
+        var f = fogOf(best), yb = hor + FY * hi / best, h1 = FY * ROCKH * r / best, z2 = best + 1500, yt = hor + FY * (hi - (ROCKH + TOPH) * r) / z2, y0 = Math.max(0, Math.round(yb - h1)), y1 = Math.min(H, Math.round(yb)), y, tu = ((al * .12 | 0) + 4096) & 255, tex = T.wall.d;
+        for (y = y0; y < y1; y++) { var c = tex[(Math.max(0, Math.min(255, 250 - (yb - y) / h1 * 246 * r | 0)) << 8) + tu]; u32[y * W + x] = f ? mix(c, f) : c; }
+        for (y = Math.max(0, Math.round(yt)); y < y0; y++) { var ga = al / 120 | 0, gb = (y - yt) * best / FY / 170 | 0, g1 = ((ga * 73856093 ^ gb * 19349663) >>> 7) & 7; u32[y * W + x] = (g1 < 3 ? P_.g1 : g1 < 5 ? P_.g2 : g1 < 7 ? P_.g4 : P_.g3)[f]; }
+        if (inside) { ZB[x] = best + 200; ZT[x] = yt; }
+      }
+    }
+    wall(BR + 1725, 0); wall(BR - 1725, 1);
+    b.sp.map(function (q) { var X = q.x - cx, Z = q.z - cz; return { q: q, z: X * sa + Z * ca, x: (X * ca - Z * sa) * t }; }).filter(function (p) { return p.z > 300 && p.z < 26000 && !p.q.done && !(late_ && p.q.z < 0 && p.q.x < BR); }).sort(function (p, q) { return q.z - p.z; }).forEach(function (p) {
+      var s = DEPTH / p.z; curZ = p.q.rise ? p.z - 900 : p.z; thing(p.q.k, { s: s, X: W / 2 + s * p.x * W / 2, Y: hor + FY * hi / p.z, w: 0 }, 0, p.q, fogOf(p.z));
+    });
+    ZB = null;
+  }
+  var ZB_, ZT_, KEEP;
+  function view() {                                                    // the plain road, the bend, or one melting into the other
+    if (!(G.mixT > 0)) { if (G.bend) bendScene(G.bend); else scene(); return; }
+    var i, x, y, q = (G.mixT / MIX) * 16, was = sky; if (G.bend) scene(); else if (G.old) bendScene(G.old); if (!KEEP || KEEP.length !== u32.length) KEEP = new Uint32Array(u32.length); KEEP.set(u32); if (G.bend) sky = was;
+    if (G.bend) bendScene(G.bend); else scene();
+    for (y = 0, i = 0; y < H; y++) for (x = 0; x < W; x++, i++) if (MELT[(y & 3) * 4 + (x & 3)] < q) u32[i] = KEEP[i];
   }
 
   // ---------- words (the intro's letters, always outlined) ----------
@@ -821,17 +912,31 @@ window.HTH.startGame = function () {
     for (var i = 0; i < SEATS; i++) { var x = 10 + i * 17; if (G.crew[i]) person(G.furT > 0 || (G.say && G.clock < G.say.until && SHOUT.close.indexOf(G.say.t) >= 0) ? SCARE : FACE, G.crew[i], x - 2, 47, function (a, b, cc) { frect(a, b, 1, 1, cc); }); else { g.fillStyle = "#6C7690"; for (var d = 0; d < 8; d += 2) { g.fillRect(x - 1 + d, 46, 1, 1); g.fillRect(x - 1 + d, 55, 1, 1); g.fillRect(x - 1, 46 + d, 1, 1); g.fillRect(x + 7, 47 + d, 1, 1); } } }
     var sc = String(Math.floor(G.score)), w = Math.max(50, textW(sc, 2) + 8); plate(W - 4 - w, 24, w, 35); text(sc, W - 7 - textW(sc, 2), 28, 2, CREAM); icon("chai", W - w, 45, 8); text(G.chai, W - w + 11, 48, 1, CREAM); if (G.mult > 1) text("X" + G.mult, W - 20, 48, 1, MINT);
     for (var n = 0; n < G.charm; n++) icon("charm", W - 20 - n * 16, 63, 13);
-    if (G.st === "play" && G.win) {                                  // the choice: a road sign, three ways, and the time running out
-      var c0 = G.win.c, y = Math.round(H * .215), px = W / 2 - 66, left = Math.max(0, (c0.i - ps - 10) / (WIN - 10)), pk = G.win.pick; plate(px, y, 132, 72, pk == null ? AMBER : MINT);
-      textC(c0.dir ? "HAIRPIN " + c0.no : "WAY TO BILLING?", W / 2, y + 5, 1, CREAM); sign(W / 2 - 15, y + 14, c0.dir);
-      [["←", -1], ["↑", 0], ["→", 1]].forEach(function (q, n) { var bx = [px + 8, W / 2 - 10, px + 104][n], by = n === 1 ? y + 46 : y + 28, on = pk === q[1]; if (n === 1) return; frect(bx, by, 20, 20, on ? MINT : "#3A4566"); frect(bx + 1, by + 1, 18, 18, on ? "#1E5B3E" : "#0B1122"); text(q[0], bx + 5, by + 3, 2, on ? CREAM : AMBER); });
-      textC("WAIT: STRAIGHT ON", W / 2, y + 50, 1, "#A9B3C7"); if (!pk) { frect(px + 6, y + 63, 120, 4, "#3A4566"); frect(px + 6, y + 63, Math.round(120 * left), 4, left < .35 ? RED : AMBER); } else textC("OK, BHAIYA!", W / 2, y + 61, 1, MINT);
+    if (G.st === "play" && G.win) {                                  // a village track beside the road: hands off
+      var c0 = G.win.c, y = Math.round(H * .215), px = W / 2 - 66, left = Math.max(0, (c0.i - ps - 10) / (WIN - 10)), pk = G.win.pick; plate(px, y, 132, 72, pk ? RED : AMBER);
+      textC("WAY TO BILLING?", W / 2, y + 5, 1, CREAM); sign(W / 2 - 15, y + 14, 0); textC(pk ? "NOT THERE, BHAIYA!" : "STRAIGHT. HANDS OFF.", W / 2, y + 50, 1, pk ? RED : MINT); frect(px + 6, y + 63, 120, 4, "#3A4566"); frect(px + 6, y + 63, Math.round(120 * left), 4, AMBER);
+    }
+    if (G.st === "play" && G.bend) {
+      var b = G.bend, on = b.on || b.fin, bad = !on && b.arc, bl2 = CALM || (G.clock * 5 | 0) % 2, done = Math.max(0, Math.min(1, b.al / (Math.PI * BR * .86))), y2 = Math.round(H * .42), c2 = bad ? RED : AMBER;
+      if (!on) {                                                      // what to do, below the bend so the road stays in sight
+        plate(W / 2 - 62, y2, 124, 42, c2); sign(W / 2 - 57, y2 + 6, b.c.dir); text("HAIRPIN " + b.c.no, W / 2 - 20, y2 + 7, 1, CREAM); text("HOLD", W / 2 - 20, y2 + 20, 2, bad && !bl2 ? CREAM : c2); way(W / 2 + 34, y2 + 18, b.t, 2, bad && !bl2 ? CREAM : c2);
+        if (b.wait) { textC("PRESS AND HOLD THIS SIDE", W / 2, y2 + 50, 1, CREAM); textC(b.wrong ? "THE OTHER SIDE, BHAIYA!" : "ALL THE WAY ROUND THE BEND", W / 2, y2 + 62, 1, b.wrong ? RED : AMBER); }
+      } else {                                                        // how far round, under the taxi
+        y2 = H - 32; plate(W / 2 - 50, y2, 100, 24, MINT); textC(b.fin ? "LET GO!" : "KEEP HOLDING", W / 2, y2 + 5, 1, MINT); frect(W / 2 - 44, y2 + 16, 88, 4, "#3A4566"); frect(W / 2 - 44, y2 + 16, Math.round(88 * (b.fin ? 1 : done)), 4, MINT);
+      }
+      if (!b.fin) [-1, 1].forEach(function (d) {                      // the pads: the side to hold beats, the other one is dim
+        var hot = d === b.t, hh = held() === d, sz = 38, x0 = d < 0 ? 3 : W - 41, y0 = Math.round(H * CARY) - 58 + (hh ? 2 : 0), c = hot ? (hh ? MINT : bl2 ? AMBER : "#C9801F") : hh ? RED : "#3A4566";
+        if (hot && !hh && !CALM) { var e = 1 + (G.clock * 5 | 0) % 3; frect(x0 - e, y0 - e, sz + e * 2, sz + e * 2, INK); }
+        frect(x0, y0, sz, sz, c); frect(x0 + 2, y0 + 2, sz - 4, sz - 4, hot && hh ? "#1E5B3E" : "#0B1122"); way(x0 + (hot ? 5 : 10), y0 + (hot ? 5 : 10), d, hot ? 3 : 2, hot ? (hh ? CREAM : AMBER) : "#6C7690"); if (hot) text("HOLD", x0 + 8, y0 + sz + 3, 1, hh ? MINT : AMBER);
+      });
     }
     labels.forEach(function (l) { var w = textW(l[0], l[3]); g.fillStyle = INK; text(l[0], l[1] - w / 2, l[2], l[3], INK, 0); });
     if (G.say && G.clock < G.say.until && G.st !== "won") { var t = G.say.t, bw = textW(t, 1) + 10, bx = Math.max(4, Math.min(W - bw - 4, carX() - bw / 2 - 10)), by = Math.round((G.carTop || H * .6) - 17 + (G.clock * 6 | 0) % 2); frect(bx - 1, by - 1, bw + 2, 17, INK); frect(bx, by, bw, 15, "#FFF8E6"); frect(bx + 14, by + 15, 5, 2, "#FFF8E6"); frect(bx + 14, by + 17, 2, 2, "#FFF8E6"); text(t, bx + 5, by + 4, 1, "#B3261C", 0); }
     if (G.furT > 0 && !CALM) { g.fillStyle = "rgba(255,248,230,.75)"; for (var r = 0; r < 12; r++) { var yy = (r * 37 + (G.clock * 260 | 0)) % (H - 60) + 40, side = r % 2; g.fillRect(side ? W - 6 - r : 0, yy, 6 + r, 1); } }
   }
   var BEND = ["...kkkk....", "..kkkkkk...", ".kkk..kkk..", ".kk....kk..", ".kk....kk..", "kkkk...kk..", "kkkkk..kk..", ".kkk...kk..", "..k....kk..", ".......kk..", ".......kk.."], AHEAD = [".....k.....", "....kkk....", "...kkkkk...", "..kkkkkkk..", "....kkk....", "....kkk....", "....kkkkkk.", "....kkkkkk.", "....kkk....", "....kkk....", "....kkk...."];
+  var WAY = ["....k....", "...kk....", "..kkk....", ".kkkkkkkk", "kkkkkkkkk", ".kkkkkkkk", "..kkk....", "...kk....", "....k...."];
+  function way(x, y, d, k, c) { WAY.forEach(function (r, j) { for (var i = 0; i < 9; i++) if (r[d < 0 ? i : 8 - i] === "k") frect(x + i * k, y + j * k, k, k, c); }); }      // a clear arrow
   function sign(x, y, dir) {                                         // the yellow road sign: a bend to the left or right, or straight on past a side track
     for (var j = 0; j < 31; j++) { var h = 15 - Math.abs(j - 15); frect(x + 15 - h, y + j, h * 2 + 1, 1, INK); if (h > 1) frect(x + 17 - h, y + j, h * 2 - 3, 1, AMBER); }
     (dir ? BEND : AHEAD).forEach(function (r, b) { for (var a = 0; a < 11; a++) if (r[a] === "k") frect(x + 10 + (dir < 0 ? 10 - a : a), y + 10 + b, 1, 1, INK); });
@@ -854,17 +959,17 @@ window.HTH.startGame = function () {
   }
   function fallPic() {
     var n = G.fallL[G.fallK][0], len = G.fallL[G.fallK][1], t = G.fallT, u = Math.min(1, t / len), d = G.fallD, y0 = 34, y1 = H - 84, WHITE = 0xFFFFFFFF, s, B, k, i;     // d: the side with no rock wall
-    G.film = 0;
+    G.film = 0; if (G.st === "over") { u = 1; t = 9; }
     if (n === "skid" || n === "leap") {                               // the tail slides out, tyres smoking, then nothing under the wheels
-      scene(); var c = T["car-alto"], z = n === "leap" ? 1 - u * .62 : 1, y = H * CARY - (n === "leap" ? H * .36 * u + Math.sin(u * Math.PI) * 26 : 0), X = n === "skid" ? carX() + d * u * u * 30 : (carX() + d * 30) * (1 - u) + (W / 2 + d * 20) * u;      // over the far edge, on the outside
+      view(); var c = T["car-alto"], z = n === "leap" ? 1 - u * .62 : 1, y = H * CARY - (n === "leap" ? H * .36 * u + Math.sin(u * Math.PI) * 26 : 0), X = n === "skid" ? carX() + d * u * u * 30 : (carX() + d * 30) * (1 - u) + (W / 2 + d * 20) * u;      // over the far edge, on the outside
       if (n === "skid") for (k = 0; k < 46; k++) [-32, 30].forEach(function (o) { for (var q = 0; q < 4; q++) shade(Math.round(X + o + q - d * k * u * .8), Math.round(y) - 2 + k); });
-      blit(c, d > 0 ? 0 : 2, X, y, c.fw * z, c.h * z); G.carTop = y - c.h * z; return;
+      if (n === "skid") taxi(X, y); else blit(c, d > 0 ? 0 : 2, X, y, c.fw * z, c.h * z); G.carTop = y - c.h * z; return;
     }
     G.film = 1;
     if (n === "fly") {                                                // up and away past the ridge
       sky += CALM ? 0 : .5; backdrop(Math.round(u * 14)); var e = u * u * (3 - 2 * u), z2 = 1.05 - e * .85, fx = W / 2 + Math.sin(e * 2.6) * 34, fy = H * .74 - e * H * .46;
-      for (k = 1; k < 9; k++) { var e2 = Math.max(0, e - k * .035), q2 = 1.05 - e2 * .85; if (e2 <= 0) break; glow(Math.round(W / 2 + Math.sin(e2 * 2.6) * 34), Math.round(H * .74 - e2 * H * .46 - 12 * q2), Math.max(2, Math.round((3 + k * 1.1) * q2 * 1.6)), 0xFFF0F2F4, .75 - k * .07); }
-      s = T.jet; blit(s, u > .35 && u < .8 ? 2 : (t * 12 | 0) % 2, fx, fy, s.fw * z2, s.h * z2); if (u > .93) star(Math.round(fx), Math.round(fy - 8), Math.sin((u - .93) / .07 * Math.PI) * 11, WHITE); bars(y0, y1); return;
+      for (k = 1; k < 9 && G.st !== "over"; k++) { var e2 = Math.max(0, e - k * .035), q2 = 1.05 - e2 * .85; if (e2 <= 0) break; glow(Math.round(W / 2 + Math.sin(e2 * 2.6) * 34), Math.round(H * .74 - e2 * H * .46 - 12 * q2), Math.max(2, Math.round((3 + k * 1.1) * q2 * 1.6)), 0xFFF0F2F4, .75 - k * .07); }
+      s = T.jet; blit(s, u > .35 && u < .8 ? 2 : (t * 12 | 0) % 2, fx, fy, G.st === "over" ? 0 : s.fw * z2, s.h * z2); if (u > .93) star(Math.round(fx), Math.round(fy - 8), Math.sin((u - .93) / .07 * Math.PI) * 11, WHITE); bars(y0, y1); return;
     }
     var jig = CALM ? 0 : Math.sin(t * 31) * .006;
     if (n === "panic") shot(late((t * 5 | 0) % 2 && !CALM ? "f1b-panic" : "f1a-panic"), between([.5 + jig, .60, 1.25], [.5 - jig, .56, 1.42], u), y0, y1);
@@ -896,16 +1001,17 @@ window.HTH.startGame = function () {
     { f: ["e6a-view", "e6b-view"], at: 1.8, cam: [[.5, .74, 1.35], [.5, .5, 1.0]], cap: ["WIND? CLOUD BASE?", "HE JUST LOOKS UP."] },
     { wx: 1, cap: ["NOT CHINTU BHAI?", "BETTER CHECK THE WEATHER."] }
   ];
-  function showFilm(run) { G = blank("film"); G.run = run && run.st ? run : null; G.cuts = FILM.filter(function (c) { return !c.clean || (G.run && G.run.clean); }); G.t = 0; G.cut = 0; hide(); music(false); filmTune(); }
+  function showFilm(run) { G = blank("film"); G.run = run && run.st ? run : null; G.cuts = FILM.filter(function (c) { return !c.clean || (G.run && G.run.clean); }); G.t = 0; G.cut = 0; hide(); var b = $("g-skip"); if (b) b.hidden = false; music(false); filmTune(); }
   function filmLen(c) { return c.s || Math.max(3.6, c.cap.join("").length / 30 + 2.5); }
   function filmStep(dt) {
     G.t += dt; var c = G.cuts[G.cut]; if (G.t - dt <= 0 && c.snd) sfx(c.snd); if (c.spark && G.t >= c.spark && G.t - dt < c.spark) sfx("spark");
-    if (c.wx) { if (G.t > 2.6 && !G.asked) { G.asked = 1; card("sky"); } return; }                        // the last picture stays: his question to you
+    if (c.wx) { if (G.t > 4.6 && !G.asked) filmAsk(); return; }                        // the last picture stays, and the score comes up over it
     if (G.t >= filmLen(c)) filmNext();
   }
   function filmNext() { if (G.cut < G.cuts.length - 1) { G.cut++; G.t = 0; } }
-  function filmDone() { if (G.st !== "film") return; music(false); if (G.run) { G = G.run; card("won"); return; } G = blank("menu"); card("start"); }
-  function toWeather() { var q = G.at; music(false); if (!q || !EMB || !EMB.weather) { filmDone(); return; } var k = K / DPR; EMB.weather({ x: q.x * k, y: q.y * k, w: 360 * q.sc * k, h: 240 * q.sc * k, top: 34 * k, bottom: (H - 84) * k, wide: W * k }); }
+  function filmAsk() { G.asked = 1; var b = $("g-skip"); if (b) b.hidden = true; card("won"); }
+  function filmSkip() { if (G.st !== "film" || G.asked) return; G.cut = G.cuts.length - 1; G.t = 2; sfx("tick"); filmPic(); filmAsk(); }                       // painted first: the weather button needs to know where the picture is
+  function toWeather() { var q = G.at; music(false); if (!q || !EMB || !EMB.weather) return; var k = K / DPR; EMB.weather({ x: q.x * k, y: q.y * k, w: 360 * q.sc * k, h: 240 * q.sc * k, top: 34 * k, bottom: (H - 84) * k, wide: W * k }); }
   function filmTune() {                                             // slow and open: the ride's chords, half asleep in the evening sun
     if (!AC) return; musicOn = true; var t = AC.currentTime + .1, k = 0, run = G;
     (function sched() { if (G !== run) return; while (t < AC.currentTime + .7) { var ch = [[57, 64, 69, 73], [54, 61, 69, 73], [50, 57, 66, 69], [52, 59, 64, 71]][(k / 8 | 0) % 4], i = k % 8; live.push(tone("triangle", ch[[0, 1, 2, 3, 2, 3, 1, 2][i]] + 12, t, .5, .22)); if (!i) live.push(tone("sine", ch[0] - 12, t, 1.7, .4)); if (k > 15 && i % 4 === 2) live.push(tone("square", [81, 78, 76, 73, 74, 76, 78, 83][(k / 4 | 0) % 8], t, .55, .035)); t += .23; k++; } live = live.slice(-80); loopT = setTimeout(sched, 200); })();
@@ -931,7 +1037,7 @@ window.HTH.startGame = function () {
     if (G.st === "load") return; if (!u32) return;
     if (G.st === "film") { filmPic(); return; }
     if (G.st === "title") { titlePic(); return; }
-    if (G.st === "fall") fallPic(); else { scene(); if (G.st !== "menu") taxi(carX(), Math.round(H * CARY)); }
+    if (G.st === "fall") fallPic(); else if (G.st === "over" && G.fell) fallPic(); else { view(); if (G.st !== "menu") taxi(carX(), Math.round(H * CARY)); }
     if (G.st === "intro" && G.fresh && G.t < 1.25) {                             // the intro's last picture melts into the game
       var t = T.start, u = CALM ? (G.t < .6 ? 0 : 1) : Math.max(0, Math.min(1, (G.t - .35) / .8)), q = Math.round(u * 12) / 12, z = 1 - q * .33, B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], sc = Math.max(W / 180, H / 320) * z, w = 180 * sc, hh = 320 * sc, x0 = W / 2 - w / 2, y0 = H * CARY - 275 * sc * (1 - q) - 275 * sc * q + (H - H * CARY - (320 - 275) * sc) * (1 - q) ;
       still(t, sc, x0, y0, q, B);
@@ -941,7 +1047,7 @@ window.HTH.startGame = function () {
     g.setTransform(1, 0, 0, 1, 0, 0); g.putImageData(img, 0, 0);
     if (G.shake > 0) { var m = Math.ceil(G.shake * 8); g.drawImage(cv, (Math.random() * m * 2 - m) | 0, (Math.random() * m * 2 - m) | 0); }
     if (G.flash > 0) { g.fillStyle = "rgba(255,248,230,.35)"; g.fillRect(0, 0, W, H); }
-    if (G.st === "fall" && G.film) fallWords(); else if (G.st !== "menu") hud();
+    if ((G.st === "fall" || G.fell) && G.film) { if (!G.fell) fallWords(); } else if (G.st !== "menu") hud();
     pops.forEach(function (p) { var k = p.k, yy = p.y; if (!CALM && p.a < .08 && k > 1) k++; if (p.a > (p.big ? 1.2 : .85) && (p.a * 20 | 0) % 2) return; textC(p.t, p.x, yy, k, p.c); });
   }
 
@@ -949,37 +1055,36 @@ window.HTH.startGame = function () {
   function words(el, s, k, c) { var r = document.createElement("canvas"), keep = g, kw = textW(s, k) + 4; r.width = kw; r.height = 7 * k + 4; r.style.width = kw * K / DPR + "px"; r.style.height = (7 * k + 4) * K / DPR + "px"; r.setAttribute("aria-hidden", "true"); g = r.getContext("2d"); text(s, 2, 2, k, c, 0); g = keep; el.textContent = ""; el.appendChild(r); el.setAttribute("aria-label", s.toLowerCase()); }
   function btn(s, cls, fn) { var b = document.createElement("button"); b.type = "button"; b.className = "pb " + (cls || ""); words(b, s, 1 + (cls === "main" ? 1 : 0), cls === "main" || cls === "on" ? INK : CREAM); b.onclick = fn; return b; }
   function line(s, k, c) { var d = document.createElement("div"); d.className = "ln"; d.setAttribute("role", "text"); words(d, s, k, c); return d; }
-  function hide() { $("g-card").hidden = true; }
+  function hide() { $("g-card").hidden = true; var b = $("g-skip"); if (b) b.hidden = true; }
   function row(a, b, c) { var d = document.createElement("div"); d.className = "rw"; d.appendChild(line(a, 1, "#A9B3C7")); d.appendChild(line(b, 1, c || CREAM)); return d; }
   // the game's own link (/g): its picture and words are the game's, not Ride Up's
-  function share(me, won) {
-    var t = (won ? "🏁 Up to Billing in Chintu Bhai's taxi: " : "🚕 " + G.high + " m up the Billing road: ") + Math.floor(G.score).toLocaleString("en-IN") + " points. Beat me?"; if (EMB) t += "\n" + location.origin + "/g";
+  function share(me, won, R) {
+    var t = (won ? "🏁 Up to Billing in Chintu Bhai's taxi: " : "🚕 " + R.high + " m up the Billing road: ") + Math.floor(R.score).toLocaleString("en-IN") + " points. Beat me?"; if (EMB) t += "\n" + location.origin + "/g";
     function copy() { if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { words(me, "COPIED!", 1, MINT); me.classList.remove("main"); }).catch(function () {}); }
     if (navigator.share) navigator.share({ text: t }).catch(function (e) { if (e.name !== "AbortError") copy(); }); else copy();
   }
   function card(kind) {
-    var c = $("g-card"); c.textContent = ""; c.hidden = false; c.className = kind === "sky" ? "card low" : "card";
+    var c = $("g-card"); c.textContent = ""; c.hidden = false; c.className = kind === "won" && G.st === "film" ? "card end" : "card"; var R = G.run && G.run.st ? G.run : G;
     if (kind === "start") {
       c.appendChild(line("HIGHWAY", 3, AMBER)); c.appendChild(line("TO HEAVEN", 3, AMBER)); c.appendChild(line("15.6 KM. 13 HAIRPINS.", 1, CREAM)); c.appendChild(line("GET 4 PILOTS UP TO 2,400 M.", 1, CREAM));
       var m = document.createElement("div"); m.className = "two"; m.setAttribute("role", "group"); m.setAttribute("aria-label", "Speed"); c.appendChild(line("SPEED", 1, AMBER));
       [["easy", "EASY"], ["full", "FAST"]].forEach(function (q) { var b = btn(q[1], mode === q[0] ? "on" : "", function () { mode = q[0]; store("hth_px_mode", mode); card("start"); }); b.setAttribute("aria-pressed", mode === q[0]); m.appendChild(b); }); c.appendChild(m); c.appendChild(line(mode === "easy" ? "SLOWER. ONE BUMP IS FREE." : "FULL CHINTU BHAI SPEED.", 1, CREAM));
       c.appendChild(btn("START", "main", function () { start(0); })); if (high) c.appendChild(line("YOUR HIGHEST: " + high + " M", 1, MINT));
-      c.appendChild(line("SWIPE LEFT, RIGHT, UP TO HOP.", 1, "#A9B3C7")); c.appendChild(line("BENDS: SWIPE THE SIGN'S WAY.", 1, "#A9B3C7"));
-      if (EMB) { var wi = document.createElement("div"); wi.className = film && have(ENDART) ? "two" : ""; wi.appendChild(btn(film && have(ENDART) ? "THE INTRO" : "WATCH THE INTRO", "", EMB.intro)); if (film && have(ENDART)) wi.appendChild(btn("THE ENDING", "", function () { audio(); showFilm(); })); c.appendChild(wi); }
+      c.appendChild(line("SWIPE LEFT, RIGHT, UP TO HOP.", 1, "#A9B3C7")); c.appendChild(line("HAIRPINS: PRESS AND HOLD.", 1, "#A9B3C7"));
+      if (EMB) c.appendChild(btn("WATCH THE INTRO", "", EMB.intro));
     } else if (kind === "pause") {
       c.appendChild(line("PAUSED", 3, AMBER)); c.appendChild(btn("KEEP DRIVING", "main", go)); if (EMB) c.appendChild(btn("BACK TO RIDE UP", "", EMB.close));
-    } else if (kind === "sky") {                                       // over the last picture: the way into the Weather page, or back
-      if (EMB && EMB.weather) c.appendChild(btn("SEE THE WEATHER", "main", toWeather)); c.appendChild(btn(G.run ? "BACK TO MY SCORE" : "BACK TO THE START", "", filmDone));
+    } else if (kind === "won") {                                       // the score, then: post it, play again, or a look at the sky
+      var p = document.createElement("div"), q = document.createElement("div"), tw = document.createElement("div"), n = R.crew.length || R.up; p.className = "hth-sc"; q.className = "hth-sc hth-go"; tw.className = "two";
+      p.appendChild(line("BILLING!", 3, MINT)); p.appendChild(line(n + (n === 1 ? " PILOT FLIES" : " PILOTS FLY") + " TODAY", 1, CREAM)); p.appendChild(line(String(Math.floor(R.score)), 4, AMBER)); p.appendChild(line(R.drifts + " OF " + R.bends + " HAIRPINS. " + R.hops + (R.hops === 1 ? " HOP." : " HOPS."), 1, "#A9B3C7"));
+      if (R.newBest || R.clean) p.appendChild(line(R.clean ? "NOBODY LOST. SHABASH, BHAIYA!" : "YOUR BEST SCORE!", 1, MINT));
+      q.appendChild(btn("POST MY SCORE", "main", function () { share(this, true, R); })); tw.appendChild(btn("PLAY AGAIN", "", function () { start(0); })); if (G.at && EMB && EMB.weather) tw.appendChild(btn("THE WEATHER", "", toWeather)); q.appendChild(tw); c.appendChild(p); c.appendChild(q);
     } else {
-      c.appendChild(line(kind === "won" ? "BILLING!" : "EMPTY TAXI", kind === "won" ? 3 : 2, kind === "won" ? MINT : AMBER)); c.appendChild(line(kind === "won" ? G.crew.length + (G.crew.length === 1 ? " PILOT FLIES" : " PILOTS FLY") + " TODAY" : G.kmLeft.toFixed(1) + " KM SHORT OF BILLING", 1, CREAM));
+      c.appendChild(line("GAME OVER", 3, AMBER)); c.appendChild(line(G.fell ? (G.fallC.dir ? "OFF THE ROAD AT HAIRPIN " + G.fallC.no : "THAT TRACK HAD NO ROAD") : "THE TAXI IS EMPTY", 1, CREAM)); c.appendChild(line(G.kmLeft.toFixed(1) + " KM SHORT OF BILLING", 1, CREAM));
       c.appendChild(row("HEIGHT", G.high + " M", MINT)); if (G.newHigh) c.appendChild(line("YOUR HIGHEST YET!", 1, MINT));
-      [["HAIRPINS", G.drifts + " OF " + G.bends], ["HOPS", String(G.hops)], ["PILOTS PICKED UP", "+" + G.picked], ["CLOSE SHAVES", String(G.shaves)]].forEach(function (r) { c.appendChild(row(r[0], r[1])); });
+      [["HAIRPINS", G.drifts + " OF " + G.bends], ["HOPS", String(G.hops)]].forEach(function (r) { c.appendChild(row(r[0], r[1])); });
       c.appendChild(row("SCORE", String(Math.floor(G.score)), AMBER)); if (G.newBest) c.appendChild(line("YOUR BEST SCORE!", 1, MINT));
-      if (G.clean) c.appendChild(line("NOBODY LOST. SHABASH, BHAIYA!", 1, MINT));
-      var again = btn("PLAY AGAIN", kind === "won" ? "" : "main", function () { start(0); }), post = btn("POST MY SCORE", kind === "won" ? "main" : "", function () { share(this, kind === "won"); }), d = document.createElement("div"), r = G.resume; d.className = "two";
-      if (kind === "won") { c.appendChild(post); d.appendChild(again); if (have(ENDART)) d.appendChild(btn("THE ENDING", "", function () { audio(); showFilm(G); })); }
-      else { c.appendChild(again); if (r) d.appendChild(btn("FROM " + r + " KM", "", function () { start(r); })); words(post, "POST SCORE", 1, CREAM); d.appendChild(post); }
-      c.appendChild(d);
+      var d = document.createElement("div"), r = G.resume; d.className = "two"; c.appendChild(btn("PLAY AGAIN", "main", function () { start(0); })); if (r) d.appendChild(btn("FROM " + r + " KM", "", function () { start(r); })); d.appendChild(btn("POST SCORE", "", function () { share(this, false, G); })); c.appendChild(d);
     }
     var f = c.querySelector("button.main"); if (f) f.focus({ preventScroll: true });
   }
@@ -998,14 +1103,14 @@ window.HTH.startGame = function () {
   document.addEventListener("visibilitychange", function () { if (!running) return; if (document.hidden) { music(false); G.hold = 1; pause(); } else { G.hold = 0; last = performance.now(); if (G.st === "film") filmTune(); } });
   function pause() { if ((G.st !== "play" && G.st !== "intro" && G.st !== "fall") || G.paused) return; G.paused = 1; music(false); card("pause"); }
   function go() { G.paused = 0; G.safe = Math.max(G.safe, 1.5); hide(); last = performance.now(); if (G.st === "play") music(true); }
-  build(); size(); showMute(); addEventListener("resize", function () { size(); });
+  if ($("g-skip")) { words($("g-skip"), "SKIP", 1, CREAM); $("g-skip").onclick = filmSkip; } build(); size(); showMute(); addEventListener("resize", function () { size(); });
   function blank(st) { return { st: st, t: 0, pos: 400 * SEG, speed: 1500, x: 0, lane: 1, crew: [], whip: 0, dir: 0, turned: {}, clock: 0, hop: 0, safe: 0, fur: 0, furT: 0 }; }
   if (EMB) {
     EMB.game = {
       title: function (w) { muted = store("hth_intro_muted") === "1"; if (AC) master.gain.value = muted ? 0 : .16; showMute(); size(); hide(); G = blank("title"); G.from0 = w ? w * DPR / K / 180 : 0; running = true; last = performance.now(); requestAnimationFrame(loop); setTimeout(function () { if (G.st === "title") card("start"); }, w && !CALM ? 750 : 0); },
-      pause: function () { if (G.st === "film") filmDone(); else pause(); }, busy: function () { return (G.st === "film" || G.st === "play" || G.st === "intro" || G.st === "fall") && !G.paused; },
+      pause: function () { if (G.st === "film") filmSkip(); else pause(); }, busy: function () { return ((G.st === "film" && !G.asked) || G.st === "play" || G.st === "intro" || G.st === "fall") && !G.paused; },
       stop: function () { running = false; music(false); hide(); G = blank("title"); }
     }; running = false; load(dress);
   } else load(function () { dress(); G = blank("menu"); if (/[?&]go/.test(location.search)) start(0); else card("start"); last = performance.now(); requestAnimationFrame(loop); });
-  window.__hth = { choices: choices, over: over, film: showFilm, FILM: FILM, FALLS: FALLS, LOST: LOST, late: function () { return have(FALLART) && have(ENDART); }, next: function () { fallNext(); }, WIN: WIN, get G() { return G; }, segs: segs, legEnds: legEnds, get onc() { return onc; }, act: act, start: start, plane: plane, LANES: LANES, update: update, frame: frame, SEG: SEG, N: function () { return N; }, mode: function (m) { mode = m; } };
+  window.__hth = { choices: choices, over: over, end: end, film: showFilm, hold: function (d) { keyd = d; }, BR: BR, FILM: FILM, FALLS: FALLS, LOST: LOST, late: function () { return have(FALLART) && have(ENDART); }, next: function () { fallNext(); }, WIN: WIN, get G() { return G; }, segs: segs, legEnds: legEnds, get onc() { return onc; }, act: act, start: start, plane: plane, LANES: LANES, update: update, frame: frame, SEG: SEG, N: function () { return N; }, mode: function (m) { mode = m; } };
 };
