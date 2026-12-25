@@ -23,7 +23,7 @@ Ride Up is deliberately simple, so anyone can look after it:
 | `index.html` | The whole app: one file of plain HTML, CSS and JavaScript. No build step, no framework. |
 | `art/` | The paintings, sprites and icons the app shows. |
 | `supabase-setup.sql` | The complete database (tables, rules, functions). Run it once on a new Supabase project. |
-| `functions/`, `lib/` | Two tiny Cloudflare Pages Functions that make the WhatsApp link previews for shared rides and plans. |
+| `functions/`, `lib/` | Two tiny Cloudflare Pages Functions that make the WhatsApp link previews for shared rides and plans, and for the game (`/g`, with its own picture `share/game.png`). |
 | `_headers` | Security rules Cloudflare sends with every page. |
 | `.github/` | Issue templates and the job that keeps the free database awake. |
 

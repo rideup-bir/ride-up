@@ -3144,7 +3144,7 @@
         </article>
         <article class="g-page" id="help-game" data-kw="game play highway to heaven billing road hairpin cows offline no signal waiting" data-shot="game">
           <h3>Highway to Heaven</h3>
-          <ol><li>When nobody is going up, or there's no signal, tap <b>Waiting? Highway to Heaven</b>.</li><li>Swipe left or right to change lanes, up to hop a pothole (at the yellow line). At a hairpin or a fork a road sign shows: swipe its way, or do nothing to go straight on. The wrong way takes you over the edge. Pick up the pilots who wave.</li><li>It's the real road to Billing: 15.6 km and 13 hairpins. After one visit it works with no signal.</li></ol>
+          <ol><li>When nobody is going up, or there's no signal, tap <b>Waiting? Highway to Heaven</b>.</li><li>Swipe left or right to change lanes, up to hop a pothole (at the yellow line). At a hairpin or a fork a road sign shows: swipe its way, or do nothing to go straight on. The wrong way takes you over the edge, where Chintu Bhai has a switch for that, but one pilot gets off. Pick up the pilots who wave.</li><li>It's the real road to Billing: 15.6 km and 13 hairpins. After one visit it works with no signal.</li></ol>
         </article>
         <article class="g-page" id="help-start" data-kw="start a ride taxi alto bolero eeco other seats friends time car" data-shot="ride-start">
           <h3>Start a Ride</h3>
@@ -8060,7 +8060,9 @@ if (window.CW_FRAME) {
   function maybeWelcome() {
     var pf = getProfile();
     if ((pf.name && normalizePhone(pf.phone || "")) || loadStored("rideup_welcomed", false) || linkRide) return;
-    setTimeout(function () { if (!openOverlayIds().length) { $("wcName").value = ""; $("wcPhone").value = ""; openSheet("welcomeOverlay"); } }, 700);
+    setTimeout(function hello() {
+      if (document.documentElement.classList.contains("hth-open") || (window.HTH && window.HTH.busy) || currentTab !== "now") { setTimeout(hello, 1000); return; }      // came for the game (/g) or on to Weather: say hello back on Ride, never behind or over it
+      if (!openOverlayIds().length) { $("wcName").value = ""; $("wcPhone").value = ""; openSheet("welcomeOverlay"); } }, 700);
   }
   $("wcGo").onclick = function () {
     var n = $("wcName").value.trim(), ph = normalizePhone($("wcPhone").value);
@@ -9136,17 +9138,23 @@ if (window.CW_FRAME) {
   // ---------- 2.0 GAME: HIGHWAY TO HEAVEN (sheets 70-71) ----------
   // A pixel drive up the real 15.6 km Bir -> Billing road, in Chintu Bhai's Alto. game/play.js and game/art/ load only when the
   // game opens; sw.js keeps them for no signal. The best run stays on this phone only (hth_ keys).
-  var GAME_V = "5";   // raise GAME_V when game/play.js changes, so phones fetch the new one
+  var GAME_V = "6";   // raise GAME_V when game/play.js changes, so phones fetch the new one
   function openGame() {
-    var H = window.HTH = window.HTH || {};
+    var H = window.HTH = window.HTH || {}; H.toWeather = H.toWeather || gameToWeather;
     try { H.ac = H.ac || new (window.AudioContext || window.webkitAudioContext)(); H.ac.resume(); } catch (e) {}   // sound may only start from a tap
     if (H.open) { H.open(); logEvent("game", "open"); return; }
     if (H.busy) return; H.busy = true; toast("Opening the game…");
     function quiet() { try { H.ac.suspend(); } catch (e) {} }
     var sc = document.createElement("script"); sc.src = "game/play.js?v=" + GAME_V;
-    sc.onload = function () { H.busy = false; if (currentTab !== "now" || openOverlayIds().length) { quiet(); return; } H.open(); logEvent("game", "open"); };   // still waiting for it? never over something else
+    sc.onload = function () { H.busy = false; $("toasts").textContent = ""; if (currentTab !== "now" || openOverlayIds().length) { quiet(); return; } H.open(); logEvent("game", "open"); };   // still waiting for it? never over something else
     sc.onerror = function () { H.busy = false; quiet(); sc.remove(); toast("The game needs a signal the first time you open it."); };
     document.head.appendChild(sc);
+  }
+
+  // The end of the game's film shrinks into the picture at the top of Weather: open Weather, wait for that picture, hand it over
+  function gameToWeather(ready) {
+    wx2Tab = "now"; showTab("weather"); renderWx2(); logEvent("game", "weather"); var n = 0;
+    (function look() { var im = document.querySelector("#tab-weather .w2-art:not(.slice) .w2-base"); if (im && im.getBoundingClientRect().width) { ready(im); return; } if (++n > 25) { ready(null); return; } setTimeout(look, 100); })();
   }
 
   // ---------- 2.0 SOS ----------
@@ -9962,6 +9970,12 @@ if (window.CW_FRAME) {
     showTab("now");
     try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
     logEvent("open_link", "ride");
+  })();
+  // "#game" (from a shared game link, /g): straight into Highway to Heaven
+  (function () {
+    if (location.hash !== "#game") return;
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    logEvent("open_link", "game"); setTimeout(openGame, 50);
   })();
   function showLinkedRide() {
     if (!linkRide) return;

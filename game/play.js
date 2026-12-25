@@ -3,7 +3,7 @@
 // All art, music and code are our own (AGPL-3.0, see LICENSE). Nothing here is downloaded until someone taps the bar.
 (function () {
   "use strict";
-  var H = window.HTH = window.HTH || {}, ART = ["s01-tapri", "s01b-tapri", "s03-taxi-stand", "s03b-taxi-stand", "s04-roof", "s04b-roof", "s06-driver-entrance-g", "s06b-driver-entrance-g", "s07a-mirror", "s07b-key", "c1a-chintu-drive", "c1b-chintu-smoke", "s09a-ride", "s09b-swerve", "r1-goats", "r1b-goats", "s11a-pullback", "s11b-pullback", "p1-pothole", "h1-hairpin", "board", "bush", "car-alto", "chai", "charm", "chev", "chute", "cow", "cowlie", "deodar", "e-dusk", "e-sky", "f-alto", "flags", "g-blue", "g-red", "g-yellow", "garland", "goats", "hole", "mile", "p-orange", "p-teal", "p-turban", "pine", "rocks", "shepherd", "stone", "valley", "wall"], GAMEART = {"start": "s11a-pullback", "start2": "s11b-pullback", "c1a": "c1a-chintu-drive", "c1b": "c1b-chintu-smoke", "s07a": "s07a-mirror", "s07b": "s07b-key", "s06a": "s06-driver-entrance-g", "s06b": "s06b-driver-entrance-g"};
+  var H = window.HTH = window.HTH || {}, ART = ["s01-tapri", "s01b-tapri", "s03-taxi-stand", "s03b-taxi-stand", "s04-roof", "s04b-roof", "s06-driver-entrance-g", "s06b-driver-entrance-g", "s07a-mirror", "s07b-key", "c1a-chintu-drive", "c1b-chintu-smoke", "s09a-ride", "s09b-swerve", "r1-goats", "r1b-goats", "s11a-pullback", "s11b-pullback", "p1-pothole", "h1-hairpin", "board", "bush", "car-alto", "chai", "charm", "chev", "cow", "cowlie", "deodar", "f-alto", "flags", "g-blue", "g-red", "g-yellow", "garland", "goats", "hole", "jet", "mile", "p-orange", "p-teal", "p-turban", "pine", "rocks", "shepherd", "stone", "valley", "wall"], GAMEART = {"start": "s11a-pullback", "start2": "s11b-pullback"}, LATE = ["e2a-dizzy", "e2b-dizzy", "e4a-hero", "e4b-hero", "e6a-view", "e6b-view", "f1a-panic", "f1b-panic", "f2a-calm", "f2b-smile", "f3a-switch", "f3b-switch", "f4a-air", "f4b-wings", "f4c-jet", "wx-view"];
   H.img = {};
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   var F = {
@@ -30,7 +30,7 @@
     [["#070B15", 1], [c, 0]].forEach(function (d) { g.fillStyle = d[0]; for (var i = 0; i < s.length; i++) { var b = F[s[i]] || F[" "]; for (var p = 0; p < 35; p++) if (b[p] === "1") g.fillRect(i * 6 + p % 5 + d[1], (p / 5 | 0) + d[1], 1, 1); } });
     el.textContent = ""; el.appendChild(r);
   }
-  var css = document.createElement("style"); css.textContent = "html.hth-open, html.hth-open body { overflow: hidden; overscroll-behavior: none; }\n#hth { position: fixed; inset: 0; z-index: 50; background: #000; color: #F3E6C8; --top: env(safe-area-inset-top, 0px); padding: var(--top) 0 0; font: 700 12px/1.2 \"Courier New\", monospace; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: none; overscroll-behavior: none; }\n#hth [hidden], #hth[hidden] { display: none !important; }\n#hth canvas { image-rendering: pixelated; display: block; }\n#hth button { font: inherit; border-radius: 0; -webkit-tap-highlight-color: transparent; }\n#hth .stage { position: relative; height: 100%; max-width: 430px; max-height: 932px; margin: 0 auto; overflow: hidden; }\n#hth #i-stage { display: grid; place-items: center; line-height: 0; }\n#hth #i-frame { position: relative; }\n#hth .ib { position: absolute; top: 0; right: 0; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: none; border: 0; opacity: .8; cursor: pointer; }\n#hth .ib:hover, #hth .ib:focus-visible { opacity: 1; }\n#hth .ib svg { width: 18px; height: 18px; shape-rendering: crispEdges; }\n#hth #g-stage #g-mute { right: 42px; }\n#hth #hth-x { right: max(0px, calc(50% - 215px)); top: var(--top); z-index: 3; }\n#hth #i-skip { position: absolute; top: 6px; right: 44px; min-height: 30px; letter-spacing: .06em; color: #F3E6C8; background: rgba(0,0,0,.55); border: 2px solid #F3E6C8; padding: 5px 9px; cursor: pointer; line-height: 1.2; }\n#hth #i-skip::after { content: \"\"; position: absolute; inset: -9px -4px; }\n#hth #hth-load { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }\n#hth #hth-bar { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; width: min(260px, 70vw); height: 14px; }\n#hth #hth-bar i { background: #26314F; } #hth #hth-bar i.on { background: #F5B13D; box-shadow: inset 0 -3px 0 #C9801F; }\n#hth #hth-bar i.next { animation: hthb .6s steps(1) infinite; } @keyframes hthb { 50% { background: #F5B13D; } }\n#hth #hth-again { background: #F5B13D; border: 0; padding: 14px 20px; min-height: 46px; cursor: pointer; }\n#hth .card { position: absolute; left: 10px; right: 10px; top: 50%; transform: translateY(-50%); background: rgba(6,9,18,.92); border: 2px solid #F5B13D; padding: 18px 8px; display: flex; flex-direction: column; align-items: center; gap: 11px; max-height: 100%; box-sizing: border-box; overflow-y: auto; }\n#hth .ln { line-height: 0; } #hth .card canvas { max-width: 100%; } #hth .rw { display: flex; justify-content: space-between; width: 100%; max-width: 300px; }\n#hth .two { display: flex; gap: 8px; width: 100%; max-width: 320px; } #hth .two .pb { flex: 1; }\n#hth .pb { min-height: 46px; width: 100%; max-width: 320px; background: #10182B; border: 2px solid #3A4566; display: grid; place-items: center; cursor: pointer; padding: 6px; }\n#hth .pb.main { background: #F5B13D; border-color: #F5B13D; min-height: 54px; } #hth .pb.on { background: #F3E6C8; border-color: #F3E6C8; }\n#hth button:focus-visible { outline: 3px solid #8FE3B0; outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) { #hth #hth-bar i.next { animation: none; } }\n"; document.head.appendChild(css);
+  var css = document.createElement("style"); css.textContent = "html.hth-open, html.hth-open body { overflow: hidden; overscroll-behavior: none; }\n#hth { position: fixed; inset: 0; z-index: 50; background: #000; color: #F3E6C8; --top: env(safe-area-inset-top, 0px); padding: var(--top) 0 0; font: 700 12px/1.2 \"Courier New\", monospace; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: none; overscroll-behavior: none; }\n#hth [hidden], #hth[hidden] { display: none !important; }\n#hth canvas { image-rendering: pixelated; display: block; }\n#hth button { font: inherit; border-radius: 0; -webkit-tap-highlight-color: transparent; }\n#hth .stage { position: relative; height: 100%; max-width: 430px; max-height: 932px; margin: 0 auto; overflow: hidden; }\n#hth #i-stage { display: grid; place-items: center; line-height: 0; }\n#hth #i-frame { position: relative; }\n#hth .ib { position: absolute; top: 0; right: 0; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: none; border: 0; opacity: .8; cursor: pointer; }\n#hth .ib:hover, #hth .ib:focus-visible { opacity: 1; }\n#hth .ib svg { width: 18px; height: 18px; shape-rendering: crispEdges; }\n#hth #g-stage #g-mute { right: 42px; }\n#hth #hth-x { right: max(0px, calc(50% - 215px)); top: var(--top); z-index: 3; }\n#hth #i-skip { position: absolute; top: 6px; right: 44px; min-height: 30px; letter-spacing: .06em; color: #F3E6C8; background: rgba(0,0,0,.55); border: 2px solid #F3E6C8; padding: 5px 9px; cursor: pointer; line-height: 1.2; }\n#hth #i-skip::after { content: \"\"; position: absolute; inset: -9px -4px; }\n#hth #hth-load { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }\n#hth #hth-bar { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; width: min(260px, 70vw); height: 14px; }\n#hth #hth-bar i { background: #26314F; } #hth #hth-bar i.on { background: #F5B13D; box-shadow: inset 0 -3px 0 #C9801F; }\n#hth #hth-bar i.next { animation: hthb .6s steps(1) infinite; } @keyframes hthb { 50% { background: #F5B13D; } }\n#hth #hth-again { background: #F5B13D; border: 0; padding: 14px 20px; min-height: 46px; cursor: pointer; }\n#hth .card { position: absolute; left: 10px; right: 10px; top: 50%; transform: translateY(-50%); background: rgba(6,9,18,.92); border: 2px solid #F5B13D; padding: 18px 8px; display: flex; flex-direction: column; align-items: center; gap: 11px; max-height: 100%; box-sizing: border-box; overflow-y: auto; }\n#hth .card.low { top: auto; bottom: 8px; transform: none; background: none; border: 0; padding: 0; gap: 8px; } #hth .card.low .pb { min-height: 44px; max-width: none; } #hth .card.low .pb.main { min-height: 48px; }\n#hth-melt { position: fixed; inset: 0; z-index: 8001; overflow: hidden; pointer-events: none; background: #06060A; transition: background 1s .1s, opacity .4s; } #hth-melt img { position: absolute; max-width: none; transform-origin: 0 0; image-rendering: pixelated; }\n#hth-melt.go { background: rgba(6,6,10,0); } #hth-melt.go img { transition: transform 1.05s cubic-bezier(.6,0,.2,1), clip-path 1.05s cubic-bezier(.6,0,.2,1); } #hth-melt.off { opacity: 0; }\n#hth .ln { line-height: 0; } #hth .card canvas { max-width: 100%; } #hth .rw { display: flex; justify-content: space-between; width: 100%; max-width: 300px; }\n#hth .two { display: flex; gap: 8px; width: 100%; max-width: 320px; } #hth .two .pb { flex: 1; }\n#hth .pb { min-height: 46px; width: 100%; max-width: 320px; background: #10182B; border: 2px solid #3A4566; display: grid; place-items: center; cursor: pointer; padding: 6px; }\n#hth .pb.main { background: #F5B13D; border-color: #F5B13D; min-height: 54px; } #hth .pb.on { background: #F3E6C8; border-color: #F3E6C8; }\n#hth button:focus-visible { outline: 3px solid #8FE3B0; outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) { #hth #hth-bar i.next { animation: none; } }\n"; document.head.appendChild(css);
   var box = document.createElement("div"); box.id = "hth"; box.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Highway to Heaven, a small driving game");
   box.innerHTML = "<div id=\"hth-load\"><div id=\"hth-word\"></div><div id=\"hth-bar\" role=\"progressbar\" aria-label=\"Loading the game\" aria-valuemin=\"0\" aria-valuemax=\"100\"></div><button id=\"hth-again\" type=\"button\" aria-label=\"Try again\" hidden></button></div>\n<div class=\"stage\" id=\"i-stage\" hidden><div id=\"i-frame\"><canvas id=\"i-cv\" width=\"180\" height=\"320\" role=\"img\" aria-label=\"The intro: a taxi ride from the Bir landing up to Billing\"></canvas></div><button id=\"i-skip\" type=\"button\">SKIP ▸</button><button class=\"ib\" id=\"i-mute\" type=\"button\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path fill=\"#F3E6C8\" d=\"M1 6h3l4-4v12l-4-4H1z\"/><g id=\"i-waves\" fill=\"#F3E6C8\"><rect x=\"10\" y=\"6\" width=\"1\" height=\"4\"/><rect x=\"12\" y=\"4\" width=\"1\" height=\"8\"/><rect x=\"14\" y=\"2\" width=\"1\" height=\"12\"/></g><g id=\"i-cross\" fill=\"#F5B13D\"><rect x=\"10\" y=\"5\" width=\"2\" height=\"2\"/><rect x=\"12\" y=\"7\" width=\"2\" height=\"2\"/><rect x=\"14\" y=\"9\" width=\"2\" height=\"2\"/><rect x=\"14\" y=\"5\" width=\"2\" height=\"2\"/><rect x=\"10\" y=\"9\" width=\"2\" height=\"2\"/></g></svg></button></div>\n<div class=\"stage\" id=\"g-stage\" hidden><canvas id=\"g-cv\" tabindex=\"-1\" aria-label=\"Highway to Heaven. Arrow keys: left and right change lane, up hops.\"></canvas><div class=\"card\" id=\"g-card\" hidden></div><button class=\"ib\" id=\"g-mute\" type=\"button\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path fill=\"#F3E6C8\" d=\"M1 6h3l4-4v12l-4-4H1z\"/><g id=\"g-waves\" fill=\"#F3E6C8\"><rect x=\"10\" y=\"6\" width=\"1\" height=\"4\"/><rect x=\"12\" y=\"4\" width=\"1\" height=\"8\"/><rect x=\"14\" y=\"2\" width=\"1\" height=\"12\"/></g><g id=\"g-cross\" fill=\"#F5B13D\"><rect x=\"10\" y=\"5\" width=\"2\" height=\"2\"/><rect x=\"12\" y=\"7\" width=\"2\" height=\"2\"/><rect x=\"14\" y=\"9\" width=\"2\" height=\"2\"/><rect x=\"14\" y=\"5\" width=\"2\" height=\"2\"/><rect x=\"10\" y=\"9\" width=\"2\" height=\"2\"/></g></svg></button></div>\n<button class=\"ib\" id=\"hth-x\" type=\"button\" aria-label=\"Close the game\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path fill=\"#F3E6C8\" d=\"M2 2h3v2h2v2h2V4h2V2h3v3h-2v2h-2v2h2v2h2v3h-3v-2H9v-2H7v2H5v2H2v-3h2V9h2V7H4V5H2z\"/></svg></button>\n"; document.documentElement.appendChild(box);   // beside <body>: the app turns its body upright by itself
   function $(id) { return document.getElementById(id); }
@@ -51,10 +51,18 @@
     }
     lit(); for (var six = 0; six < 6; six++) more();
   }
+  // the fall and the ending: fetched two at a time once the game is open, so it opens fast on a weak signal
+  var lateOn = 0;
+  function later() {
+    if (lateOn) return; var left = LATE.filter(function (n) { return !H.img[n]; });
+    function next() { var n = left.shift(); if (!n) return; lateOn++; var im = new Image(); im.onload = function () { lateOn--; H.img[n] = im; next(); }; im.onerror = function () { lateOn--; next(); }; im.src = n === "wx-view" ? "art/wx-takeoff-px.webp" : "game/art/" + n + ".webp"; }
+    next(); next();
+  }
+  addEventListener("online", function () { if (made) later(); });
   function lostIt() { label($("hth-word"), "NO SIGNAL", 3, "#F5B13D"); bar.hidden = true; $("hth-again").hidden = false; }
   var made = false;
   function begin() {
-    if (!made) { made = true; Object.keys(GAMEART).forEach(function (k) { H.img[k] = H.img[GAMEART[k]]; }); H.startIntro(); H.startGame(); }
+    if (!made) { made = true; Object.keys(GAMEART).forEach(function (k) { H.img[k] = H.img[GAMEART[k]]; }); H.startIntro(); H.startGame(); } later();
     if (store("hth_intro_seen") === "1") toGame(0); else H.intro();
   }
 
@@ -70,9 +78,9 @@
   };
   function shut() {
     closing = 0; if (!isOpen) return; isOpen = false; if (made) { H.film.stop(true); H.game.stop(); } box.hidden = true; document.documentElement.classList.remove("hth-open"); if (page) page.inert = false;
-    if (H.ac) H.ac.suspend(); if (opener && opener.focus) opener.focus({ preventScroll: true });
+    if (H.ac) H.ac.suspend(); if (opener && opener.focus) opener.focus({ preventScroll: true }); var f = then; then = null; if (f) setTimeout(f, 0);
   }
-  var closing = 0;                                                     // two quick taps must not go back two pages
+  var then = null, closing = 0;                                                     // two quick taps must not go back two pages
   H.close = function () { if (closing) return; if (history.state && history.state.hth) { closing = 1; setTimeout(function () { closing = 0; }, 1500); history.back(); } else shut(); };      // the phone's Back button does the same
   addEventListener("popstate", shut);
   function out() { if (at === "game" && H.game.busy()) H.game.pause(); else H.close(); }               // in the middle of a drive: pause first
@@ -80,6 +88,21 @@
   addEventListener("keydown", function (e) { if (isOpen && e.key === "Escape") { if (at === "intro") H.introDone(); else out(); } });
   document.addEventListener("visibilitychange", function () { if (!isOpen || !H.ac) return; if (document.hidden) H.ac.suspend(); else H.ac.resume(); });
   box.addEventListener("pointerdown", function () { if (H.ac && H.ac.state !== "running") H.ac.resume(); });
+
+  // ---------- the ending's last picture shrinks and lands on the same picture of the Weather page ----------
+  // The app gives H.toWeather(ready): it opens Weather and calls ready(element of the picture, or nothing)
+  H.weather = typeof H.toWeather !== "function" ? null : function (q) {
+    var st = $("g-stage"), r0 = st.getBoundingClientRect(), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, turned = !!rot, v = document.createElement("div"), im = new Image(); v.id = "hth-melt"; im.src = H.img["wx-view"].src; im.alt = ""; v.appendChild(im);
+    im.style.cssText = "left:0;top:0;width:" + q.w + "px;height:" + q.h + "px;transform:translate(" + (r0.left + q.x) + "px," + (r0.top + q.y) + "px)"; if (turned) im.style.display = "none";
+    im.style.clipPath = "inset(" + (q.top - q.y) + "px " + (q.x + q.w - q.wide) + "px " + (q.y + q.h - q.bottom) + "px " + -q.x + "px)"; document.documentElement.appendChild(v);
+    var done = 0; function off() { if (done) return; done = 1; v.classList.add("off"); setTimeout(function () { v.remove(); }, 450); }
+    function land(el) {
+      var b = el && el.getBoundingClientRect(); if (!b || !b.width || calm || turned) { off(); return; }
+      requestAnimationFrame(function () { requestAnimationFrame(function () { v.classList.add("go"); im.style.transform = "translate(" + b.left + "px," + b.top + "px) scale(" + b.width / q.w + "," + b.height / q.h + ")"; im.style.clipPath = "inset(0px 0px 0px 0px)"; setTimeout(off, 1150); }); });
+    }
+    then = function () { H.toWeather(land); }; setTimeout(off, 5000);      // never left standing in the way
+    H.close();
+  };
 
   // ---------- the game never turns with the phone: held sideways, it is turned back so it stays upright on the phone ----------
   var rot = 0;
@@ -412,9 +435,9 @@ window.HTH.startGame = function () {
 
   // ---------- pictures ----------
   var T = {}, ART = { valley: 1, wall: 1, start: 1, "car-alto": 3, "p-teal": 3, "p-turban": 3, "p-orange": 3, deodar: 1, pine: 1, bush: 1, flags: 1, chev: 1, mile: 1, stone: 1, rocks: 1, hole: 1,
-    chai: 1, charm: 1, garland: 1, cow: 2, cowlie: 1, goats: 1, shepherd: 1, "f-alto": 1, board: 1, chute: 3, "e-sky": 1, "e-dusk": 1, "g-red": 1, "g-blue": 1, "g-yellow": 1 };
+    chai: 1, charm: 1, garland: 1, cow: 2, cowlie: 1, goats: 1, shepherd: 1, "f-alto": 1, board: 1, jet: 3, "g-red": 1, "g-blue": 1, "g-yellow": 1 };
   function load(done) {
-    if (EMB) ["start2", "c1a", "c1b", "s07a", "s07b", "s06a", "s06b"].forEach(function (k) { ART[k] = 1; }); var left = Object.keys(ART).length;
+    if (EMB) ["start2"].forEach(function (k) { ART[k] = 1; }); var left = Object.keys(ART).length;
     Object.keys(ART).forEach(function (k) {
       var i = EMB ? EMB.img[k] : new Image(); function use() {
         tmp.width = i.width; tmp.height = i.height; tg.clearRect(0, 0, i.width, i.height); tg.drawImage(i, 0, 0);
@@ -422,6 +445,14 @@ window.HTH.startGame = function () {
         if (!--left) done();
       } if (EMB) { use(); return; } i.onload = use; var tries = 0; i.onerror = function () { if (tries++ < 2) { setTimeout(function () { i.src = "art/" + k + ".png?" + tries; }, 400 * tries); return; } T[k] = { w: 1, h: 1, fw: 1, img: document.createElement("canvas"), d: new Uint32Array(65536) }; if (!--left) done(); }; i.src = "art/" + k + ".png";
     });
+  }
+  var FALLART = ["f1a-panic", "f1b-panic", "f2a-calm", "f2b-smile", "f3a-switch", "f3b-switch", "f4a-air", "f4b-wings", "f4c-jet"], ENDART = ["e2a-dizzy", "e2b-dizzy", "e4a-hero", "e4b-hero", "e6a-view", "e6b-view", "wx-view"];
+  function pix(i) { tmp.width = i.width; tmp.height = i.height; tg.drawImage(i, 0, 0); return { w: i.width, h: i.height, fw: i.width, img: i, d: new Uint32Array(tg.getImageData(0, 0, i.width, i.height).data.buffer.slice(0)) }; }
+  function late(k) { if (!T[k]) { var i = EMB ? EMB.img[k] : null; if (i && i.width) T[k] = pix(i); } return T[k]; }
+  function have(a) { return a.every(late); }
+  function mirror(k, x0, y0, x1, y1) {                              // the same picture the other way round; the TAXI sign (the box) stays readable
+    var t = late(k); if (!t || T[k + "~"]) return T[k + "~"]; var d = new Uint32Array(t.d.length), x, y; for (y = 0; y < t.h; y++) for (x = 0; x < t.w; x++) d[y * t.w + t.w - 1 - x] = t.d[y * t.w + x];
+    for (y = y0; y <= y1; y++) for (x = x0; x <= x1; x++) d[y * t.w + t.w - 1 - x1 + x - x0] = t.d[y * t.w + x]; return (T[k + "~"] = { w: t.w, h: t.h, fw: t.fw, d: d });
   }
   // the world height (game units) each thing has
   var SIZE = { deodar: 2700, pine: 2500, bush: 520, stone: 270, mile: 360, chev: 620, flags: 1900, rocks: 400, hole: 200, cow: 540, cowlie: 430, goats: 540, shepherd: 740, "f-alto": 640, board: 1150,
@@ -513,7 +544,8 @@ window.HTH.startGame = function () {
     up: function (t) { [72, 76, 79, 84].forEach(function (m, j) { tone("square", m, t + j * .06, .13, .12); }); },
     close: function (t) { noise(t, .16, .25, 1800); tone("square", 88, t + .04, .08, .08); },
     hop: function (t) { tone("square", 260, t, .34, .11, 780); }, land: function (t) { noise(t, .12, .35, 300); tone("sine", 130, t, .14, .4, 50); },
-    drift: function (t) { noise(t, .75, .34, 2200); noise(t + .1, .5, .2, 3800); tone("sawtooth", 900, t, .6, .03, 620); }, fall: function (t) { tone("square", 1100, t, 1.0, .1, 170); }, chute: function (t) { noise(t, .28, .6, 500); tone("square", 64, t + .05, .2, .12); tone("square", 71, t + .2, .3, .12); }, window: function (t) { tone("square", 84, t, .07, .1); tone("square", 84, t + .11, .07, .1); }, radio: function (t) { noise(t, .3, .16, 3200); noise(t + .4, .12, .16, 3200); },
+    drift: function (t) { noise(t, .75, .34, 2200); noise(t + .1, .5, .2, 3800); tone("sawtooth", 900, t, .6, .03, 620); }, fall: function (t) { tone("square", 1100, t, 1.0, .1, 170); }, scream: function (t) { [0, .5, 1].forEach(function (d) { tone("sawtooth", 700, t + d, .45, .05, 1050); tone("square", 520, t + d + .05, .42, .05, 840); tone("sawtooth", 930, t + d + .1, .4, .035, 1300); }); }, spark: function (t) { [88, 95, 100].forEach(function (m, j) { tone("triangle", m, t + j * .05, .3, .3); }); }, click: function (t) { noise(t, .03, .8, 2500); tone("square", 180, t, .05, .3); tone("sine", 880, t + .08, .3, .3); },
+    wings: function (t) { [0, .16, .32].forEach(function (d) { noise(t + d, .07, .5, 900); tone("square", 110 + d * 200, t + d, .08, .16); }); }, jet: function (t) { noise(t, 1.9, .55, 260); noise(t + .1, 1.4, .3, 1400); tone("sawtooth", 70, t, 1.8, .22, 210); }, shock: function (t) { [45, 46, 51].forEach(function (m) { tone("sawtooth", m, t, 1.1, .16); }); noise(t, .5, .6, 200); }, roxx: function (t) { [[57, 0], [57, .14], [60, .28], [62, .42], [57, .62], [64, .76], [69, .9]].forEach(function (n) { tone("sawtooth", n[0], t + n[1], .22, .16); tone("sawtooth", n[0] + 7, t + n[1], .22, .12); tone("square", n[0] - 12, t + n[1], .2, .16); }); [0, .28, .62, .9].forEach(function (d) { noise(t + d, .12, .5, 900); }); }, window: function (t) { tone("square", 84, t, .07, .1); tone("square", 84, t + .11, .07, .1); }, radio: function (t) { noise(t, .3, .16, 3200); noise(t + .4, .12, .16, 3200); },
     bump: function (t) { noise(t, .3, .7, 200); tone("sawtooth", 170, t, .35, .3, 50); },
     turn: function (t) { noise(t, .35, .3, 2600); tone("square", 79, t, .1, .1); tone("square", 84, t + .1, .16, .1); },
     horn: function (t) { [0, .2].forEach(function (d) { tone("square", 392, t + d, .15, .13); tone("square", 494, t + d, .15, .13); }); },
@@ -533,7 +565,7 @@ window.HTH.startGame = function () {
   var BACK = ["..kkkkk..", ".khhhhhk.", "khhhhhhhk", "khhhhhhhk", "srrrrrrrs", "krrrrrrrk", ".krrrrrk.", "kccssscck", "kccccccck", "kccccccck", "kccccccck"],
     FACE = ["..kkkkk..", ".khhhhhk.", "khhhhhhhk", "krsssssrk", "ksksssksk", "ksssssssk", ".kskkksk.", "kccssscck", "kccccccck"],
     SCARE = ["..kkkkk..", ".khhhhhk.", "khhhhhhhk", "krsssssrk", "kwksssskw", "ksssssssk", ".kskkksk.", "kccskscck", "kccccccck"];
-  var SEATS = 4, SHOUT = { close: ["SO CLOSE!", "AAAH!", "MY CHAI!", "I SAW THAT COW BLINK!", "WAH, BHAIYA!"], bump: ["I'LL WALK!", "LET ME OUT!", "BYE, BHAIYA!", "I'LL TAKE THE BUS!"], on: ["LET'S GO!", "BILLING, PLEASE!", "SHUKRIYA!", "ROOM FOR ME?"], fur: ["BHAIYA, DHEERE!"], turn: ["WHEEE!", "MY STOMACH!", "HOLD ON!"], fall: ["RESERVE! RESERVE!", "WRONG WAY, BHAIYA!"], fly: ["I'LL FLY FROM HERE!", "THANKS FOR THE LIFT!"] };
+  var SEATS = 4, SHOUT = { close: ["SO CLOSE!", "AAAH!", "MY CHAI!", "I SAW THAT COW BLINK!", "WAH, BHAIYA!"], bump: ["I'LL WALK!", "LET ME OUT!", "BYE, BHAIYA!", "I'LL TAKE THE BUS!"], on: ["LET'S GO!", "BILLING, PLEASE!", "SHUKRIYA!", "ROOM FOR ME?"], fur: ["BHAIYA, DHEERE!"], turn: ["WHEEE!", "MY STOMACH!", "HOLD ON!"], fall: ["RESERVE! RESERVE!", "WRONG WAY, BHAIYA!"], off: ["I'LL WALK, THANKS!", "ONE FLIGHT IS ENOUGH!", "I LAND HERE!"] };
   var WALK = ["kccccccck", "kcccccccs", "scccccck.", ".kccccck.", ".kbbbbbk.", ".kbbkbbk."], LEGS = [[".kbbkbbk.", ".kbk.kbk.", "kbbk.kbbk", "kkk...kkk"], ["..kbbbk..", "..kbbbk..", "..kbbbk..", "..kkkkk.."]];
   function pick(a) { return a[Math.random() * a.length | 0]; }
   function clear(a, n) { for (var i = a; i < a + n; i++) if (segs[i] && segs[i].hit) { segs[i].hit = null; if (segs[i - 11]) segs[i - 11].line = null; } }
@@ -559,23 +591,37 @@ window.HTH.startGame = function () {
     parts.push({ k: "walk", who: who, x: carX() + (G.lane === 2 ? -62 : 46), y: H * CARY - 44, vx: G.lane === 2 ? -16 : 16, vy: 58, a: 1.7 });
     if (!G.crew.length) end(false);
   }
-  // the wrong way at a hairpin or a fork: over the edge, the reserve opens (every pilot carries one), down to the road below
+  // the wrong way at a hairpin or a fork: the taxi skids wide, over the edge, and Chintu Bhai reaches for his switch
+  var LOST = [["YOU LOST THE ROAD.", "CHINTU BHAI FOUND THE SKY."], ["JET, FIRST CLASS.", "THE FARE IS STILL RS 800."], ["WE COULDN'T SHOW A CRASH.", "SO HE ADDED WINGS."], ["BY DAY, A TAXI DRIVER.", "BY NIGHT, ALSO A TAXI DRIVER."], ["DANGER GAVE HIM WINGS.", "CHAI GAVE HIM THE IDEA."], ["AIRSPACE CLEARANCE?", "HE IS THE CLEARANCE."]];
+  var FALLS = { full: [["skid", .6], ["leap", .55], ["panic", 1.9], ["calm", 2.1], ["switch", 1.2], ["wings", 1.9], ["fly", 3.1]], short: [["skid", .6], ["leap", .55], ["calm", 1.5], ["wings", 1.4], ["fly", 2.8]], bare: [["skid", .6], ["leap", .55], ["fly", 2.8]] };
   function over(c) {
-    G.st = "fall"; G.fallT = 0; G.fallC = c; G.falls++; G.mult = 1; G.fur = 0; G.hop = 0; G.vy = 0; G.win = null; music(false); sfx("fall"); buzz(120); say(SHOUT.fall[G.falls % 2], 1.6); pops = [];
+    G.st = "fall"; G.fallT = 0; G.fallK = 0; G.fallC = c; G.fallD = -segs[c.i - 1].side; G.falls++; G.mult = 1; G.fur = 0; G.hop = 0; G.vy = 0; G.win = null; G.drift = 0; music(false); sfx("drift"); buzz(120); say(SHOUT.fall[G.falls % 2], 1.2); pops = [];
+    G.fallL = FALLS[!have(FALLART) ? "bare" : G.falls === 1 ? "full" : "short"]; var n = +(store("hth_px_falls") || 0); G.fallCap = LOST[n % LOST.length]; store("hth_px_falls", String((n + 1) % LOST.length));      // another line each time
     G.spared = G.charm > 0; if (G.spared) G.charm--;
+  }
+  function fallStep(dt) {
+    var p = G.fallL[G.fallK], t0 = G.fallT, t = G.fallT += dt; function at(x) { return t0 < x && t >= x; }
+    if (p[0] === "skid" && Math.random() < dt * 60) smoke(); if (p[0] === "calm" && at(p[1] * .55)) sfx("spark"); if (p[0] === "switch" && at(.5)) { sfx("click"); buzz(30); } if (p[0] === "wings" && at(p[1] * .55)) { sfx("jet"); buzz(80); if (!CALM) G.shake = .5; }
+    if (t >= p[1]) fallNext();
+  }
+  function fallNext() {
+    G.fallT = 0; if (++G.fallK >= G.fallL.length) { landed(); return; } var n = G.fallL[G.fallK][0]; parts = []; pops = []; G.say = null;
+    sfx({ leap: "fall", panic: "scream", calm: "tick", switch: "tick", wings: "wings", fly: "jet" }[n]);
   }
   function landed() {
     var c = G.fallC, k = choices.indexOf(c), prev = k > 0 ? choices[k - 1].i + 6 : 0, to = Math.max(prev, G.from, c.i - 170); G.pos = to * SEG; G.st = "play"; G.whip = 0; G.dir = 0; G.speed = 1200; G.safe = 2.4; G.lane = 1; G.x = 0; G.shake = CALM ? 0 : .4; delete G.turned[c.i]; c.gone = 0;
     clear(to, 45); onc = onc.filter(function (o) { return o.z / SEG < to || o.z / SEG > to + 70; }); sfx("land"); for (var d = 0; d < 12; d++) puff();
+    if (G.spared) pop("NIMBU-MIRCHI KEPT YOUR PILOT", MINT, 1, W / 2, H * .44, 1);
+    else { var who = G.crew.pop(); G.lost++; pop("-1 PILOT", RED, 2, W / 2, H * .50, 1); parts.push({ k: "walk", who: who, x: carX() + 46, y: H * CARY - 44, vx: 16, vy: 58, a: 1.7 }); if (G.crew.length) say(pick(SHOUT.off), 1.8); }
     if (!G.crew.length) { end(false); return; } music(true); pop("BACK ON THE ROAD", CREAM, 1, W / 2, H * .30, 1);
   }
   function end(won) {
     var ps = Math.max(plane(), G.top), km = toGo(ps); G.st = won ? "won" : "over"; G.endT = 0; G.kmLeft = won ? 0 : km; G.done = (Math.min(TOTAL, ps * MPS) - G.from * MPS) / 1000; music(false); beat = .1; sfx(won ? "win" : "over");
     G.high = height(Math.min(ps, N - 61)); G.newHigh = G.high > high; if (G.newHigh) { high = G.high; store("hth_px_high", String(high)); }
-    G.clean = won && !G.from && mode === "full" && !G.lost && G.crew.length === SEATS; if (G.clean) { film = true; store("hth_film", "1"); }
+    G.clean = won && !G.from && mode === "full" && !G.lost && G.crew.length === SEATS; if (won) { film = true; store("hth_film", "1"); }
     if (won) G.score += G.crew.length * 500; G.newBest = G.score > best; if (G.newBest) { best = G.score; store("hth_px_best", String(best)); }
     G.resume = won ? 0 : G.check;
-    var run = G; setTimeout(function () { if (G !== run || !running) return; if (G.clean) showFilm(run); else card(won ? "won" : "over"); }, CALM ? 600 : won ? 3000 : 1500);
+    var run = G; setTimeout(function () { if (G !== run || !running) return; card(won ? "won" : "over"); }, CALM ? 600 : won ? 3000 : 1500);
   }
   function plane() { return (G.pos + CARZ) / SEG | 0; }
 
@@ -587,11 +633,7 @@ window.HTH.startGame = function () {
     if (G.st === "intro") { var was = G.t; G.t += dt; var n0 = G.fresh ? 1.3 : 9.2; if (G.t > n0) { var a = (was - n0) / .55 | 0, b = (G.t - n0) / .55 | 0; if (a !== b || was <= n0) { if (b < 3) { pop(String(3 - b), CREAM, 5, W / 2, H * .34, 1); sfx("tick"); } else { pop("CHALO!", AMBER, 4, W / 2, H * .34, 1); sfx("go"); G.st = "play"; music(true); } } } G.speed = 900; G.pos += G.speed * dt; return; }
     if (G.st === "over" || G.st === "won") { G.endT += dt; G.speed *= Math.pow(G.st === "won" ? .45 : .1, dt); if (plane() < N - 12) G.pos += G.speed * dt; return; }
     if (G.st === "film") { filmStep(dt); return; }
-    if (G.st === "fall") {
-      var f0 = G.fallT; G.fallT += dt; var at = function (x) { return f0 < x && G.fallT >= x; }; if (at(.95)) { sfx("chute"); pop("RESERVE!", MINT, 3, W / 2, H * .8, 1); }
-      if (at(2)) { if (G.spared) pop("NIMBU-MIRCHI SAVED YOUR PILOT", MINT, 1, W / 2, H * .8, 1); else { G.crew.pop(); G.lost++; G.flew = 2; pop("-1 PILOT", RED, 2, W / 2, H * .8, 1); say(pick(SHOUT.fly), 1.6); sfx("up"); } }
-      if (G.fallT >= 3.7) landed(); return;
-    }
+    if (G.st === "fall") { fallStep(dt); return; }
     if (G.st !== "play") return;
     var fur = G.furT > 0; if (fur) { G.furT -= dt; if (G.furT <= 0) { G.fur = 0; beat = .1; } }
     G.speed += (G.max * (fur ? 1.4 : 1) * (1 + (plane() / N) * (mode === "easy" ? .45 : .7)) - G.speed) * Math.min(1, dt * 1.3); var old = plane(); G.pos += G.speed * dt; G.safe = Math.max(0, G.safe - dt);
@@ -655,10 +697,11 @@ window.HTH.startGame = function () {
   cv.addEventListener("pointermove", function (e) { if (!down || moved) return; var p = pt(e), dx = p.x - sx, dy = p.y - sy; if (Math.abs(dx) > 24 && Math.abs(dx) > Math.abs(dy)) { act(dx > 0 ? 1 : -1); moved = true; } else if (dy < -24) { act(0); moved = true; } });
   cv.addEventListener("pointerup", function (e) { if (down && !moved) { var f; if (EMB && EMB.pt) f = (pt(e).x - cv.offsetLeft - cv.offsetParent.offsetLeft) / cv.offsetWidth; else { var r = cv.getBoundingClientRect(); f = (e.clientX - r.left) / r.width; } act(f < .36 ? -1 : f > .64 ? 1 : 0); } down = false; });
   cv.addEventListener("pointercancel", function () { down = false; });
-  addEventListener("keydown", function (e) { var d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: 0, " ": 0 }[e.key]; if (d === undefined || G.paused || (G.st !== "play" && G.st !== "film")) return; e.preventDefault(); act(d); });
+  addEventListener("keydown", function (e) { var d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: 0, " ": 0 }[e.key]; if (d === undefined || G.paused || (G.st !== "play" && G.st !== "film" && G.st !== "fall")) return; e.preventDefault(); act(d); });
   function act(d) {
     if (G.paused) return;
-    if (G.st === "film") { if (G.t > .4) { if (G.cut < FILM.length - 1) { G.cut++; G.t = 0; } else filmDone(); } return; }
+    if (G.st === "film") { if (G.t > .4) filmNext(); return; }
+    if (G.st === "fall") { if (G.fallT > .35 && G.fallK > 1) fallNext(); return; }                  // seen it before? a tap moves on
     if (G.st !== "play") return; if (d === 0) { if (G.late) { G.late = null; jump(); hopped(false); return; } if (G.hop <= 0) jump(); else G.buf = .2; return; }
     if (G.win) { if (G.win.pick == null) { var w = G.win; w.pick = d; w.when = (plane() - w.a) / (WIN - 10); sfx("chai", 4); } return; }
     G.lane = Math.max(0, Math.min(2, G.lane + d));
@@ -793,55 +836,96 @@ window.HTH.startGame = function () {
     for (var j = 0; j < 31; j++) { var h = 15 - Math.abs(j - 15); frect(x + 15 - h, y + j, h * 2 + 1, 1, INK); if (h > 1) frect(x + 17 - h, y + j, h * 2 - 3, 1, AMBER); }
     (dir ? BEND : AHEAD).forEach(function (r, b) { for (var a = 0; a < 11; a++) if (r[a] === "k") frect(x + 10 + (dir < 0 ? 10 - a : a), y + 10 + b, 1, 1, INK); });
   }
-  function still(t, sc, x0, y0, q, B) { for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) { if (q && B[(y & 3) * 4 + (x & 3)] < q * 16) continue; var sx_ = (x - x0) / sc | 0, sy_ = (y - y0) / sc | 0; if (sx_ < 0 || sx_ > 179 || sy_ < 0 || sy_ > 319 || x < x0 || y < y0) continue; u32[y * W + x] = t.d[sy_ * 180 + sx_]; } }
+  function still(t, sc, x0, y0, q, B) { for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) { if (q && B[(y & 3) * 4 + (x & 3)] < q * 16) continue; if (x < x0 || y < y0) continue; var sx_ = (x - x0) / sc | 0, sy_ = (y - y0) / sc | 0; if (sx_ >= t.w || sy_ >= t.h) continue; u32[y * W + x] = t.d[sy_ * t.w + sx_]; } }
+  var MELT = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  // a film picture inside the black bars: m = [middle x, middle y, zoom]. Gives back where it stands, so sparkles and names can sit on it
+  function shot(t, m, y0, y1) {
+    var sc = Math.max(W / t.w, (y1 - y0) / t.h) * m[2], w = t.w * sc, h = t.h * sc, x = Math.min(0, Math.max(W - w, W / 2 - m[0] * w)), y = Math.min(y0, Math.max(y1 - h, (y0 + y1) / 2 - m[1] * h)); still(t, sc, x, y, 0); return { x: x, y: y, sc: sc, X: function (a) { return Math.round(x + a * sc); }, Y: function (b) { return Math.round(y + b * sc); } };
+  }
+  function bars(y0, y1) { for (var yy = 0; yy < H; yy++) if (yy < y0 || yy >= y1) u32.fill(0xFF080606, yy * W, yy * W + W); }
+  function px(x, y, c) { if (x >= 0 && y >= 0 && x < W && y < H) u32[y * W + x] = c; }
+  function star(x, y, r, c) { r = Math.round(r); for (var i = -r; i <= r; i++) { var a = Math.abs(i), n = a < r * .35 ? 1 : 0; for (var j = -n; j <= n; j++) { px(x + i, y + j, c); px(x + j, y + i, c); } } }
+  function glow(x, y, r, c, f) { for (var j = -r; j <= r; j++) for (var i = -r; i <= r; i++) { var d = Math.sqrt(i * i + j * j) / r; if (d < 1 && MELT[((y + j) & 3) * 4 + ((x + i) & 3)] / 16 > d + 1 - f) px(x + i, y + j, c); } }
+  function between(a, b, u) { return a.map(function (v, i) { return v + (b[i] - v) * u; }); }
+  function caption(c, y1, t, up) { var left = Math.floor(t * 34); c.forEach(function (l, q) { if (left > 0) text(l.slice(0, left), W / 2 - textW(l, 1) / 2, y1 + (up ? 6 + q * 12 : 18 + q * 15), 1, CREAM); left -= l.length; }); }
   function titlePic() {                                              // the cinema bars open: the intro's last picture grows to fill the screen, wheels still turning
     var u = CALM || !G.from0 ? 1 : Math.round(Math.min(1, G.t / .6) * 12) / 12, full = Math.max(W / 180, H / 320), sc = G.from0 ? G.from0 + (full - G.from0) * u : full, y0 = (H - 320 * sc) * (.5 + .5 * u);
     u32.fill(0xFF000000); still(CALM || (G.t * 6 | 0) % 2 === 0 ? T.start : T.start2, sc, W / 2 - 90 * sc, y0, 0); g.setTransform(1, 0, 0, 1, 0, 0); g.putImageData(img, 0, 0);
   }
-  function fallPic() {                                              // over the edge: a leap past the parapet, then down under the reserve
-    var t = G.fallT, d = G.fallC.dir || -G.fallC.valley;
-    if (t < .55) { scene(); var u = t / .55, c = T["car-alto"], k = 1 - u * .5, y = H * CARY - (H * (CARY - .47)) * u - Math.sin(u * Math.PI) * 34; blit(c, 1, carX() + d * u * 16, y, c.fw * k, c.h * k); G.carTop = y - c.h * k; return; }
-    var a = t - .55, open = t >= .95, sway = CALM ? 0 : Math.sin(a * 2.4) * (open ? 9 : 2), X = Math.round(W / 2 + sway), Y = Math.round(open ? H * .60 + (t - .95) * 15 + (t > 3.45 ? (t - 3.45) * 260 : 0) : H * .30 + a * H * .75);
-    sky += .12; backdrop(-Math.round(a * 16)); var ch = T.chute;
-    [[.62, 118, 60], [1, 60, 96]].forEach(function (r, m) { for (var n = 0; n < 7; n++) { var s0 = T[(n + m) % 3 ? "deodar" : "pine"], tw = s0.fw * r[0] * (.8 + (n * 37 % 5) * .09); blit(s0, 0, n * 34 - 10 + m * 15, H + r[1] + (n * 53 % 40) - Math.max(0, a - .2) * r[2] * .75 + 60, tw, tw * s0.h / s0.fw, n % 2, m ? 0 : 1); } });   // treetops coming up
-    if (open) { var f = t < 1.08 ? 0 : t < 1.22 ? 1 : 2, w = [40, 100, 156][f]; blit(ch, f, X + Math.round(sway * .7), Y - 84, f ? w : 120, Math.round(104 * (f ? w / 120 : 1.1))); }
-    taxi(X, Y);
-    if (G.flew && t > 2) { var q = t - 2, s = T["g-red"], z = Math.max(.9, 2.6 - q * 1.1); blit(s, 0, X + 40 + q * 40, Y - 70 - q * 70, s.w * z, s.h * z); }
+  function fallPic() {
+    var n = G.fallL[G.fallK][0], len = G.fallL[G.fallK][1], t = G.fallT, u = Math.min(1, t / len), d = G.fallD, y0 = 34, y1 = H - 84, WHITE = 0xFFFFFFFF, s, B, k, i;     // d: the side with no rock wall
+    G.film = 0;
+    if (n === "skid" || n === "leap") {                               // the tail slides out, tyres smoking, then nothing under the wheels
+      scene(); var c = T["car-alto"], z = n === "leap" ? 1 - u * .62 : 1, y = H * CARY - (n === "leap" ? H * .36 * u + Math.sin(u * Math.PI) * 26 : 0), X = n === "skid" ? carX() + d * u * u * 30 : (carX() + d * 30) * (1 - u) + (W / 2 + d * 20) * u;      // over the far edge, on the outside
+      if (n === "skid") for (k = 0; k < 46; k++) [-32, 30].forEach(function (o) { for (var q = 0; q < 4; q++) shade(Math.round(X + o + q - d * k * u * .8), Math.round(y) - 2 + k); });
+      blit(c, d > 0 ? 0 : 2, X, y, c.fw * z, c.h * z); G.carTop = y - c.h * z; return;
+    }
+    G.film = 1;
+    if (n === "fly") {                                                // up and away past the ridge
+      sky += CALM ? 0 : .5; backdrop(Math.round(u * 14)); var e = u * u * (3 - 2 * u), z2 = 1.05 - e * .85, fx = W / 2 + Math.sin(e * 2.6) * 34, fy = H * .74 - e * H * .46;
+      for (k = 1; k < 9; k++) { var e2 = Math.max(0, e - k * .035), q2 = 1.05 - e2 * .85; if (e2 <= 0) break; glow(Math.round(W / 2 + Math.sin(e2 * 2.6) * 34), Math.round(H * .74 - e2 * H * .46 - 12 * q2), Math.max(2, Math.round((3 + k * 1.1) * q2 * 1.6)), 0xFFF0F2F4, .75 - k * .07); }
+      s = T.jet; blit(s, u > .35 && u < .8 ? 2 : (t * 12 | 0) % 2, fx, fy, s.fw * z2, s.h * z2); if (u > .93) star(Math.round(fx), Math.round(fy - 8), Math.sin((u - .93) / .07 * Math.PI) * 11, WHITE); bars(y0, y1); return;
+    }
+    var jig = CALM ? 0 : Math.sin(t * 31) * .006;
+    if (n === "panic") shot(late((t * 5 | 0) % 2 && !CALM ? "f1b-panic" : "f1a-panic"), between([.5 + jig, .60, 1.25], [.5 - jig, .56, 1.42], u), y0, y1);
+    if (n === "calm") {
+      s = u > .45 ? "f2b-smile" : "f2a-calm"; B = shot(late(s), between([.5, .44, 1.12], [.5, .47, 1.6], CALM ? 1 : Math.round(u * 24) / 24), y0, y1);
+      k = (t - len * .55) / .5; if (k > 0 && k < 1) star(B.X(109), B.Y(146), Math.sin(k * Math.PI) * 17, WHITE); k -= .35; if (k > 0 && k < 1) star(B.X(66), B.Y(144), Math.sin(k * Math.PI) * 10, WHITE);
+    }
+    if (n === "switch") { B = shot(late(t > .5 ? "f3b-switch" : "f3a-switch"), between([.32, .50, 1.35], [.28, .50, 1.6], u), y0, y1); if (t > .5 && (CALM || (t * 8 | 0) % 2)) glow(B.X(50), B.Y(155), 20, 0xFF3C5AFF, .8); }
+    if (n === "wings") {
+      k = u < .28 ? "f4a-air" : u < .55 ? "f4b-wings" : "f4c-jet"; s = d > 0 ? mirror(k, 100, 116, 117, 124) : late(k); B = shot(s, between([.5, .46 + jig, 1.1], [.5, .46 - jig, 1.3], u), y0, y1);
+      if (u >= .55) { var fl = function (a) { return B.X(d > 0 ? 179 - a : a); }; for (i = 0; i < 26; i++) { var a = Math.random(); px(fl(142 + a * 30), B.Y(158 + (Math.random() - .5) * 5 * (1 - a) + a * 2), a < .35 ? 0xFFFFF4E0 : a < .7 ? 0xFF46B4FF : 0xFF3264F0); } if (u < .62) glow(fl(142), B.Y(158), 34, WHITE, 1 - (u - .55) * 9); }
+    }
+    bars(y0, y1);
   }
-  // ---------- the closing film: only after a perfect trip ----------
+  function fallWords() {
+    var n = G.fallL[G.fallK][0], t = G.fallT, y1 = H - 84; if (!G.film) return;
+    if (n === "panic") { textC(["AAAAAH!", "AAAAAAAH!"][(t * 4 | 0) % 2], W / 2, y1 + 20, 3, AMBER); } if (n === "calm") caption(["CHINTU BHAI?", "..."], y1, t); if (n === "switch") caption(["HE HAS A SWITCH", "FOR THAT."], y1, t + .2); if (n === "wings") textC(t > G.fallL[G.fallK][1] * .55 ? "WHOOSH!" : "CLICK. CLACK.", W / 2, y1 + 22, t > G.fallL[G.fallK][1] * .55 ? 3 : 2, AMBER); if (n === "fly") caption(G.fallCap, y1, t);
+  }
+  // ---------- the ending: four dizzy pilots, one hero, and a look at the sky ----------
+  // at = second when the second picture takes over; fps = the two pictures take turns; who = names for the state of each head
   var FILM = [
-    { f: ["c1a", "c1b"], at: 1.5, cam: [[.62, .52, 1.15], [.64, .50, 1.32]], cap: ["BILLING. 2,400 METRES.", "13 HAIRPINS. NOBODY LOST."] },
-    { f: ["s07b", "s07a"], at: 2.1, cam: [[.36, .40, 1.25], [.32, .42, 1.42]], cap: ["SIR, YOU CAN LET GO", "OF THE HANDLE NOW."] },
-    { f: ["e-sky"], cam: [[.55, .62, 1.0], [.6, .38, 1.12]], cap: ["ONE BY ONE THEY RUN,", "AND THE GROUND LETS GO."], fly: 1 },
-    { f: ["e-sky"], cam: [[.62, .30, 1.7], [.66, .26, 1.5]], cap: ["THIS IS WHAT", "THE ROAD IS FOR."], fly: 2 },
-    { f: ["e-dusk"], cam: [[.5, .60, 1.12], [.5, .5, 1.0]], cap: ["SUNSET. EVERYONE IS DOWN.", "THEN THE RADIO WAKES UP."], fly: 3 },
-    { black: 1, big: ["KRRK...", "BHAIYA?"], cap: ["ONE MORE FLIGHT", "TOMORROW MORNING?"], snd: "radio" },
-    { f: ["s06b"], cam: [[.5, .40, 1.9], [.5, .37, 2.3]], cap: ["HE NEVER SAYS NO."] },
-    { f: ["e-dusk"], cam: [[.5, .5, 1.0], [.5, .46, 1.0]], title: 1, s: 5.5 }
+    { f: ["e2a-dizzy"], cam: [[.54, .36, 2.1], [.52, .40, 1.7]], cap: ["BILLING. 2,400 METRES.", "EVERYBODY OUT. SLOWLY."] },
+    { f: ["e2a-dizzy", "e2b-dizzy"], fps: 2, cam: [[.5, .66, 1.5], [.5, .68, 1.2]], sway: 1, cap: ["GYROS TOPPLED. HORIZON GONE.", "INNER EARS IN A SPIRAL DIVE."] },
+    { f: ["e2a-dizzy", "e2b-dizzy"], fps: 1.5, cam: [[.5, .74, 1.16], [.5, .74, 1.16]], sway: 1, s: 5.4, who: [["WINGOVER", 38, 156], ["FULL STALL", 74, 198], ["PARKED", 107, 160], ["READY TO LAUNCH", 140, 298]], cap: ["FOUR WINGS IN THE BAGS.", "FOUR HEADS IN AUTOROTATION."] },
+    { f: ["e2b-dizzy"], cam: [[.5, .68, 1.3], [.5, .68, 1.36]], big: ["PILOT PEOPLE", "SHOCK."], s: 2.3, snd: "shock" },
+    { f: ["e4a-hero", "e4b-hero"], at: 1.7, cam: [[.5, .30, 1.7], [.5, .40, 1.08]], big: ["CHINTU BHAI", "ROXX!"], s: 4.4, snd: "roxx", petals: 1 },
+    { f: ["e4b-hero"], cam: [[.5, .27, 2.0], [.5, .26, 2.5]], cap: ["13 HAIRPINS. PULSE: 61.", "BRAKES: STILL A RUMOUR."], petals: 1, spark: 1.4 },
+    { black: 1, clean: 1, big: ["KRRK...", "BHAIYA?"], cap: ["NOBODY LOST! ONE MORE", "RIDE TOMORROW MORNING?"], snd: "radio" },                // only after a trip that lost nobody
+    { f: ["e6a-view", "e6b-view"], at: 1.8, cam: [[.5, .74, 1.35], [.5, .5, 1.0]], cap: ["WIND? CLOUD BASE?", "HE JUST LOOKS UP."] },
+    { wx: 1, cap: ["NOT CHINTU BHAI?", "BETTER CHECK THE WEATHER."] }
   ];
-  function showFilm(run) { G = blank("film"); G.run = run && run.st ? run : null; G.t = 0; G.cut = 0; hide(); music(false); filmTune(); }
-  function filmLen(c) { return c.s || Math.max(3.4, c.cap.join("").length / 30 + 2.3); }
-  function filmStep(dt) { G.t += dt; var c = FILM[G.cut]; if (G.t - dt <= 0 && c.snd) sfx(c.snd); if (G.t >= filmLen(c)) { if (G.cut < FILM.length - 1) { G.cut++; G.t = 0; } else filmDone(); } }
-  function filmDone() { if (G.st !== "film") return; music(false); if (G.run) { G = G.run; card("won"); return; } G = blank("menu"); card("film"); }
+  function showFilm(run) { G = blank("film"); G.run = run && run.st ? run : null; G.cuts = FILM.filter(function (c) { return !c.clean || (G.run && G.run.clean); }); G.t = 0; G.cut = 0; hide(); music(false); filmTune(); }
+  function filmLen(c) { return c.s || Math.max(3.6, c.cap.join("").length / 30 + 2.5); }
+  function filmStep(dt) {
+    G.t += dt; var c = G.cuts[G.cut]; if (G.t - dt <= 0 && c.snd) sfx(c.snd); if (c.spark && G.t >= c.spark && G.t - dt < c.spark) sfx("spark");
+    if (c.wx) { if (G.t > 2.6 && !G.asked) { G.asked = 1; card("sky"); } return; }                        // the last picture stays: his question to you
+    if (G.t >= filmLen(c)) filmNext();
+  }
+  function filmNext() { if (G.cut < G.cuts.length - 1) { G.cut++; G.t = 0; } }
+  function filmDone() { if (G.st !== "film") return; music(false); if (G.run) { G = G.run; card("won"); return; } G = blank("menu"); card("start"); }
+  function toWeather() { var q = G.at; music(false); if (!q || !EMB || !EMB.weather) { filmDone(); return; } var k = K / DPR; EMB.weather({ x: q.x * k, y: q.y * k, w: 360 * q.sc * k, h: 240 * q.sc * k, top: 34 * k, bottom: (H - 84) * k, wide: W * k }); }
   function filmTune() {                                             // slow and open: the ride's chords, half asleep in the evening sun
     if (!AC) return; musicOn = true; var t = AC.currentTime + .1, k = 0, run = G;
     (function sched() { if (G !== run) return; while (t < AC.currentTime + .7) { var ch = [[57, 64, 69, 73], [54, 61, 69, 73], [50, 57, 66, 69], [52, 59, 64, 71]][(k / 8 | 0) % 4], i = k % 8; live.push(tone("triangle", ch[[0, 1, 2, 3, 2, 3, 1, 2][i]] + 12, t, .5, .22)); if (!i) live.push(tone("sine", ch[0] - 12, t, 1.7, .4)); if (k > 15 && i % 4 === 2) live.push(tone("square", [81, 78, 76, 73, 74, 76, 78, 83][(k / 4 | 0) % 8], t, .55, .035)); t += .23; k++; } live = live.slice(-80); loopT = setTimeout(sched, 200); })();
   }
   function filmPic() {
-    var c = FILM[G.cut], n = filmLen(c), u = Math.min(1, G.t / n), y0 = 34, y1 = H - 84, B = null; u32.fill(0xFF080606);
+    var c = G.cuts[G.cut], y0 = 34, y1 = H - 84, B = null, n = c.wx ? 2.6 : filmLen(c), u = Math.min(1, G.t / n), t = null, i, a; u32.fill(0xFF080606);
     if (c.f) {
-      var t = T[c.f[c.at && G.t >= c.at ? 1 : 0]]; if (t) {
-        var st = CALM ? 0 : Math.round(u * n * 12) / (n * 12), m = [0, 1, 2].map(function (q) { return c.cam[0][q] + (c.cam[1][q] - c.cam[0][q]) * st; }), fit = Math.max(W / 180, (y1 - y0) / 320), sc = fit * m[2], w = 180 * sc, h = 320 * sc, x = Math.min(0, Math.max(W - w, W / 2 - m[0] * w)), y = Math.min(y0, Math.max(y1 - h, (y0 + y1) / 2 - m[1] * h));
-        still(t, sc, x, y, 0);
-      }
-      if (c.fly) for (var i = 0; i < (c.fly === 2 ? 2 : 4); i++) { var a = G.t - i * .55; if (a < 0) continue; var s = T[["g-red", "g-blue", "g-yellow"][i % 3]], z = c.fly === 1 ? Math.max(.9, 2.8 - a * .5) : c.fly === 2 ? 1.2 : .8; blit(s, 0, c.fly === 1 ? W * (.2 + i * .2) + Math.sin(a + i) * 10 : W * (.15 + i * .24) + a * 5, c.fly === 1 ? y1 + 30 - a * 78 : y0 + 60 + i * 26 + (c.fly === 3 ? a * 5 : -a * 4), s.w * z, s.h * z); }
-      for (var yy = 0; yy < H; yy++) if (yy < y0 || yy >= y1) u32.fill(0xFF080606, yy * W, yy * W + W);
+      a = c.fps ? (CALM ? 0 : (G.t * c.fps | 0) % 2) : c.at && G.t >= c.at ? 1 : 0; t = late(c.f[a] || c.f[0]); var st = CALM ? 1 : Math.round(u * n * 12) / (n * 12), m = between(c.cam[0], c.cam[1], st); if (c.sway && !CALM) { m[0] += Math.sin(G.t * 1.7) * .035; m[1] += Math.sin(G.t * 2.3) * .008; m[2] += .06; }
+      if (t) B = shot(t, m, y0, y1);
+    } else if (c.wx && late("wx-view") && (t = late("e6b-view"))) {      // the Weather page's own picture, exactly behind the last frame: the five melt away
+      B = shot(t, [.5, .5, 1], y0, y1); var w = T["wx-view"], k = B.sc * 320 / w.h; G.at = { x: B.x - .3625 * w.w * k, y: B.y, sc: k }; still(w, k, G.at.x, G.at.y, CALM ? 0 : Math.max(0, 1 - Math.max(0, G.t - .3) / 1.1), MELT);
+      for (i = 0; i < 4; i++) { a = (G.t - 1.6 - i * 1.5) % 14; if (a < 0) continue; var s = T[["g-red", "g-blue", "g-yellow"][i % 3]], z = Math.max(.35, 1.5 - a * .13); blit(s, 0, W * (.62 - i * .1) + Math.sin(a * .7 + i) * 16, y0 + (y1 - y0) * .80 - a * 13, s.w * z, s.h * z); }       // they run, one by one
     }
-    g.setTransform(1, 0, 0, 1, 0, 0); g.putImageData(img, 0, 0);
-    if (c.title) { textC("HIGHWAY", W / 2, y0 + 40, 3, AMBER); textC("TO HEAVEN", W / 2, y0 + 68, 3, AMBER); if (G.t > 1.2) textC("THE END", W / 2, y1 + 14, 2, CREAM); if (G.t > 2.2) textC("TILL TOMORROW MORNING", W / 2, y1 + 38, 1, "#A9B3C7"); }
-    if (c.big) c.big.forEach(function (b, q) { if (G.t > q * .7) textC(b, W / 2, H * .36 + q * 30, 3, q ? AMBER : CREAM); });
-    if (c.cap) { var left = Math.floor((G.t - (c.big ? 1.2 : .15)) * 30); c.cap.forEach(function (l, q) { if (left > 0) text(l.slice(0, left), W / 2 - textW(l, 1) / 2, y1 + 18 + q * 15, 1, CREAM); left -= l.length; }); }
-    text("TAP: NEXT", W - 60, H - 14, 1, "#6C7690");
+    if (B && c.who && !CALM) [[36, 172], [72, 217], [108, 178], [146, 191]].forEach(function (p, j) { for (var q = 0; q < 3; q++) { var r = G.t * 3 + q * 2.1 + j; star(B.X(p[0]) + Math.round(Math.cos(r) * 15), B.Y(p[1]) - 10 + Math.round(Math.sin(r) * 4), 1.6 + q % 2, col(AMBER)); } });
+    if (c.petals && !CALM) for (i = 0; i < 16; i++) { a = (G.t * (22 + i % 5 * 5) + i * 47) % (y1 - y0); var fx = Math.round((i * 59 % W) + Math.sin(G.t * 2 + i) * 6); px(fx, y0 + (a | 0), 0xFF2882F0); px(fx + 1, y0 + (a | 0), 0xFF3CA0FF); px(fx, y0 + (a | 0) + 1, 0xFF1E64DC); }
+    if (B && c.spark) { a = (G.t - c.spark) / .6; if (a > 0 && a < 1) star(B.X(101), B.Y(84), Math.sin(a * Math.PI) * 18, 0xFFFFFFFF); }
+    bars(y0, y1); g.setTransform(1, 0, 0, 1, 0, 0); g.putImageData(img, 0, 0);
+    if (B && c.who) c.who.forEach(function (p, j) { if (G.t > .4 + j * .75) textC(p[0], B.X(p[1]), B.Y(p[2]) - 14, 1, j === 3 ? MINT : CREAM); });
+    if (c.big) c.big.forEach(function (b, q) { if (G.t > q * .7) textC(b, W / 2, (c.black ? H * .36 : y1 + 10) + q * 28, 3, q ? AMBER : CREAM); });
+    if (c.cap) caption(c.cap, c.wx ? y0 + 6 : y1, G.t - (c.big ? 1.2 : c.wx ? 1.2 : .15), c.wx); if (!c.wx) text("TAP: NEXT", W - 60, H - 14, 1, "#6C7690");
   }
   function frame() {
     if (G.st === "load") return; if (!u32) return;
@@ -857,7 +941,7 @@ window.HTH.startGame = function () {
     g.setTransform(1, 0, 0, 1, 0, 0); g.putImageData(img, 0, 0);
     if (G.shake > 0) { var m = Math.ceil(G.shake * 8); g.drawImage(cv, (Math.random() * m * 2 - m) | 0, (Math.random() * m * 2 - m) | 0); }
     if (G.flash > 0) { g.fillStyle = "rgba(255,248,230,.35)"; g.fillRect(0, 0, W, H); }
-    if (G.st !== "menu") hud();
+    if (G.st === "fall" && G.film) fallWords(); else if (G.st !== "menu") hud();
     pops.forEach(function (p) { var k = p.k, yy = p.y; if (!CALM && p.a < .08 && k > 1) k++; if (p.a > (p.big ? 1.2 : .85) && (p.a * 20 | 0) % 2) return; textC(p.t, p.x, yy, k, p.c); });
   }
 
@@ -867,27 +951,35 @@ window.HTH.startGame = function () {
   function line(s, k, c) { var d = document.createElement("div"); d.className = "ln"; d.setAttribute("role", "text"); words(d, s, k, c); return d; }
   function hide() { $("g-card").hidden = true; }
   function row(a, b, c) { var d = document.createElement("div"); d.className = "rw"; d.appendChild(line(a, 1, "#A9B3C7")); d.appendChild(line(b, 1, c || CREAM)); return d; }
+  // the game's own link (/g): its picture and words are the game's, not Ride Up's
+  function share(me, won) {
+    var t = (won ? "🏁 Up to Billing in Chintu Bhai's taxi: " : "🚕 " + G.high + " m up the Billing road: ") + Math.floor(G.score).toLocaleString("en-IN") + " points. Beat me?"; if (EMB) t += "\n" + location.origin + "/g";
+    function copy() { if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { words(me, "COPIED!", 1, MINT); me.classList.remove("main"); }).catch(function () {}); }
+    if (navigator.share) navigator.share({ text: t }).catch(function (e) { if (e.name !== "AbortError") copy(); }); else copy();
+  }
   function card(kind) {
-    var c = $("g-card"); c.textContent = ""; c.hidden = false;
+    var c = $("g-card"); c.textContent = ""; c.hidden = false; c.className = kind === "sky" ? "card low" : "card";
     if (kind === "start") {
       c.appendChild(line("HIGHWAY", 3, AMBER)); c.appendChild(line("TO HEAVEN", 3, AMBER)); c.appendChild(line("15.6 KM. 13 HAIRPINS.", 1, CREAM)); c.appendChild(line("GET 4 PILOTS UP TO 2,400 M.", 1, CREAM));
       var m = document.createElement("div"); m.className = "two"; m.setAttribute("role", "group"); m.setAttribute("aria-label", "Speed"); c.appendChild(line("SPEED", 1, AMBER));
       [["easy", "EASY"], ["full", "FAST"]].forEach(function (q) { var b = btn(q[1], mode === q[0] ? "on" : "", function () { mode = q[0]; store("hth_px_mode", mode); card("start"); }); b.setAttribute("aria-pressed", mode === q[0]); m.appendChild(b); }); c.appendChild(m); c.appendChild(line(mode === "easy" ? "SLOWER. ONE BUMP IS FREE." : "FULL CHINTU BHAI SPEED.", 1, CREAM));
-      c.appendChild(btn("DRIVE", "main", function () { start(0); })); if (high) c.appendChild(line("YOUR HIGHEST: " + high + " M", 1, MINT));
+      c.appendChild(btn("START", "main", function () { start(0); })); if (high) c.appendChild(line("YOUR HIGHEST: " + high + " M", 1, MINT));
       c.appendChild(line("SWIPE LEFT, RIGHT, UP TO HOP.", 1, "#A9B3C7")); c.appendChild(line("BENDS: SWIPE THE SIGN'S WAY.", 1, "#A9B3C7"));
-      if (EMB) { var wi = document.createElement("div"); wi.className = film ? "two" : ""; wi.appendChild(btn(film ? "INTRO" : "WATCH THE INTRO", "", EMB.intro)); if (film) wi.appendChild(btn("THE END FILM", "", function () { audio(); showFilm(); })); c.appendChild(wi); }
+      if (EMB) { var wi = document.createElement("div"); wi.className = film && have(ENDART) ? "two" : ""; wi.appendChild(btn(film && have(ENDART) ? "THE INTRO" : "WATCH THE INTRO", "", EMB.intro)); if (film && have(ENDART)) wi.appendChild(btn("THE ENDING", "", function () { audio(); showFilm(); })); c.appendChild(wi); }
     } else if (kind === "pause") {
       c.appendChild(line("PAUSED", 3, AMBER)); c.appendChild(btn("KEEP DRIVING", "main", go)); if (EMB) c.appendChild(btn("BACK TO RIDE UP", "", EMB.close));
-    } else if (kind === "film") {
-      c.appendChild(line("CHINTU BHAI", 2, AMBER)); c.appendChild(line("LETS YOU HOLD THE KEYS.", 1, CREAM)); c.appendChild(btn("DRIVE AGAIN", "main", function () { start(0); })); c.appendChild(btn("BACK TO THE START", "", function () { card("start"); }));
+    } else if (kind === "sky") {                                       // over the last picture: the way into the Weather page, or back
+      if (EMB && EMB.weather) c.appendChild(btn("SEE THE WEATHER", "main", toWeather)); c.appendChild(btn(G.run ? "BACK TO MY SCORE" : "BACK TO THE START", "", filmDone));
     } else {
       c.appendChild(line(kind === "won" ? "BILLING!" : "EMPTY TAXI", kind === "won" ? 3 : 2, kind === "won" ? MINT : AMBER)); c.appendChild(line(kind === "won" ? G.crew.length + (G.crew.length === 1 ? " PILOT FLIES" : " PILOTS FLY") + " TODAY" : G.kmLeft.toFixed(1) + " KM SHORT OF BILLING", 1, CREAM));
       c.appendChild(row("HEIGHT", G.high + " M", MINT)); if (G.newHigh) c.appendChild(line("YOUR HIGHEST YET!", 1, MINT));
-      [["HAIRPINS DRIFTED", G.drifts + " OF " + G.bends], ["HOPS", String(G.hops)], ["PILOTS PICKED UP", "+" + G.picked], ["CLOSE SHAVES", String(G.shaves)]].forEach(function (r) { c.appendChild(row(r[0], r[1])); });
+      [["HAIRPINS", G.drifts + " OF " + G.bends], ["HOPS", String(G.hops)], ["PILOTS PICKED UP", "+" + G.picked], ["CLOSE SHAVES", String(G.shaves)]].forEach(function (r) { c.appendChild(row(r[0], r[1])); });
       c.appendChild(row("SCORE", String(Math.floor(G.score)), AMBER)); if (G.newBest) c.appendChild(line("YOUR BEST SCORE!", 1, MINT));
-      if (kind === "won") c.appendChild(line(G.clean ? "NOBODY LOST. SHABASH, BHAIYA!" : "LOSE NOBODY, ON FAST: A FILM.", 1, G.clean ? MINT : "#A9B3C7"));       // what a perfect trip needs, said plainly
-      c.appendChild(btn("DRIVE AGAIN", "main", function () { start(0); })); var d = document.createElement("div"); d.className = "two"; if (kind === "over" && G.resume) { var r = G.resume; d.appendChild(btn("FROM " + r + " KM", "", function () { start(r); })); }
-      d.appendChild(btn("TELL A FRIEND", "", function () { var t = (kind === "won" ? "I got " + G.crew.length + " pilots up to Billing" : "I got to " + G.high + " m on the Billing road") + " in Highway to Heaven: " + Math.floor(G.score) + ". Can you do better?", me = this; function copy() { if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { words(me, "COPIED!", 1, MINT); }).catch(function () {}); } if (EMB) t += " " + location.origin + "/"; if (navigator.share) navigator.share({ text: t }).catch(function (e) { if (e.name !== "AbortError") copy(); }); else copy(); })); c.appendChild(d);
+      if (G.clean) c.appendChild(line("NOBODY LOST. SHABASH, BHAIYA!", 1, MINT));
+      var again = btn("PLAY AGAIN", kind === "won" ? "" : "main", function () { start(0); }), post = btn("POST MY SCORE", kind === "won" ? "main" : "", function () { share(this, kind === "won"); }), d = document.createElement("div"), r = G.resume; d.className = "two";
+      if (kind === "won") { c.appendChild(post); d.appendChild(again); if (have(ENDART)) d.appendChild(btn("THE ENDING", "", function () { audio(); showFilm(G); })); }
+      else { c.appendChild(again); if (r) d.appendChild(btn("FROM " + r + " KM", "", function () { start(r); })); words(post, "POST SCORE", 1, CREAM); d.appendChild(post); }
+      c.appendChild(d);
     }
     var f = c.querySelector("button.main"); if (f) f.focus({ preventScroll: true });
   }
@@ -915,5 +1007,5 @@ window.HTH.startGame = function () {
       stop: function () { running = false; music(false); hide(); G = blank("title"); }
     }; running = false; load(dress);
   } else load(function () { dress(); G = blank("menu"); if (/[?&]go/.test(location.search)) start(0); else card("start"); last = performance.now(); requestAnimationFrame(loop); });
-  window.__hth = { choices: choices, film: showFilm, FILM: FILM, WIN: WIN, get G() { return G; }, segs: segs, legEnds: legEnds, get onc() { return onc; }, act: act, start: start, plane: plane, LANES: LANES, update: update, frame: frame, SEG: SEG, N: function () { return N; }, mode: function (m) { mode = m; } };
+  window.__hth = { choices: choices, over: over, film: showFilm, FILM: FILM, FALLS: FALLS, LOST: LOST, late: function () { return have(FALLART) && have(ENDART); }, next: function () { fallNext(); }, WIN: WIN, get G() { return G; }, segs: segs, legEnds: legEnds, get onc() { return onc; }, act: act, start: start, plane: plane, LANES: LANES, update: update, frame: frame, SEG: SEG, N: function () { return N; }, mode: function (m) { mode = m; } };
 };

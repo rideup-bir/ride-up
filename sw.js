@@ -22,7 +22,7 @@ self.addEventListener("fetch", function (e) {
   // the page: fresh when online (and kept), the kept copy when offline
   if (r.mode === "navigate" && u.origin === location.origin) {
     // a shared link's page forwards into the app by itself: never swap it for the app's page (its pictures and the ride would be missing)
-    if (u.pathname !== "/") { e.respondWith(fetch(r).catch(function () { return Response.redirect("/", 302); })); return; }
+    if (u.pathname !== "/") { e.respondWith(fetch(r).catch(function () { return Response.redirect(u.pathname === "/g" ? "/#game" : "/", 302); })); return; }
     var net = fetch(r).then(function (res) {
       if (res.ok && res.type === "basic") { var cp = res.clone(); caches.open(CACHE).then(function (c) { c.put("/", cp); }); }   // only the app itself, never a shared link's page
       return res;
