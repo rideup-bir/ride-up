@@ -198,15 +198,19 @@
   (function step() { if (n < 10) { bar.children[n++].className = "on"; setTimeout(step, still ? 0 : 140); } else bar.children[10].className = "blink"; })();
 
   // ---------- tap the bar: LOADING, then the intro, then the game (all in game/play.js, fetched only now) ----------
-  $("play").onclick = function () {
+  var GAME_V = "9";   // raise it when game/play.js changes, so phones fetch the new one
+  function play() {
     var H = window.HTH = window.HTH || {}, hint = $("playHint");
     try { H.ac = H.ac || new (window.AudioContext || window.webkitAudioContext)(); H.ac.resume(); } catch (e) {}   // sound may only start from a tap
     if (H.open) return H.open(); if (H.busy) return; H.busy = true; pixelText(hint, "STARTING...", 2, COL.amber);
-    var s = document.createElement("script"); s.src = "game/play.js";
+    var s = document.createElement("script"); s.src = "game/play.js?v=" + GAME_V;
     s.onload = function () { H.busy = false; pixelText(hint, hint.dataset.t, 2, COL.amber); H.open(); };
     s.onerror = function () { H.busy = false; s.remove(); pixelText(hint, "NO SIGNAL. TRY AGAIN", 2, COL.amber); };
     document.body.appendChild(s);
-  };
+  }
+  $("play").onclick = play;
+  // "#game" (from the game's shared link, /g): straight into the game
+  if (location.hash === "#game") { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} play(); }
 
   // ---------- weather now: Open-Meteo, Billing take-off and Bir landing (the same spots as the app) ----------
   // 9x9 pixel icons: . empty, a amber, c cream, g grey, b blue
